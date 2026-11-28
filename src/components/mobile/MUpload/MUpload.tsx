@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
-import Icon from '../../pc/Icon/Icon';
+import Icon from '../../shared/Icon/Icon';
 import type { MUploadFile, MUploadProps } from './types';
 
 import './MUpload.less';

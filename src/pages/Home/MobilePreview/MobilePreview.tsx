@@ -1,4 +1,4 @@
-import Icon from '../../../components/pc/Icon/Icon';
+import Icon from '../../../components/shared/Icon/Icon';
 import { MAlert, MButton, MInput } from '../../../components/mobile';
 import IPhoneFrame from '../../Components/IPhoneFrame/IPhoneFrame';
 import './MobilePreview.css';

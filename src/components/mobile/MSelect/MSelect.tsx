@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
-import Icon from '../../pc/Icon/Icon';
+import Icon from '../../shared/Icon/Icon';
 import type { CSSProperties, ReactNode } from 'react';
 
 import './MSelect.less';

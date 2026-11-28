@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, NavLink, Link, useLocation, useParams, useSearchParams, Outlet, Navigate } from 'react-router-dom';
 
-import Icon from '../components/pc/Icon/Icon';
+import Icon from '../components/shared/Icon/Icon';
 import { menuGroups, designMenuGroups, mobileMenuGroups } from './menuConfig';
 import type { MenuGroup } from './menuConfig';
 import DesignIntroductionPage from '../pages/Design/Introduction';

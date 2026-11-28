@@ -11,6 +11,8 @@
   "include": [
     "src/index.ts",
     "src/types/index.ts",
+    "src/components/shared/**/*.ts",
+    "src/components/shared/**/*.tsx",
     "src/components/pc/**/index.ts",
     "src/components/pc/**/*.tsx",
     "src/components/mobile/**/index.ts",

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
-import Icon from '../../pc/Icon/Icon';
+import Icon from '../../shared/Icon/Icon';
 import type { CascaderOption } from '../../../types';
 import type { MCascaderProps } from './types';
 

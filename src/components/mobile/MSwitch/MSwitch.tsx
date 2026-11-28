@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import classNames from 'classnames';
-import Icon from '../../pc/Icon/Icon';
+import Icon from '../../shared/Icon/Icon';
 import type { MSwitchProps } from './types';
 
 import './MSwitch.less';

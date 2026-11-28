@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import { Icon } from '../../pc';
+import Icon from '../../shared/Icon/Icon';
 import type { BaseButtonProps } from '../../../types';
 import './MButton.less';
 

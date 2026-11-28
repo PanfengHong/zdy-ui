@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import Icon from '../../../components/pc/Icon/Icon';
+import Icon from '../../../components/shared/Icon/Icon';
 import { getNonInfoGroups, mobileMenuGroups, mobileTotalComponents } from '../../../routes/menuConfig';
 import DocsContent from '../DocsContent/DocsContent';
 import './Overview.css';

@@ -1,5 +1,5 @@
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
-import Icon from '../../pc/Icon/Icon';
+import Icon from '../../shared/Icon/Icon';
 import MInput from './MInput';
 
 const mInputDemo: DemoConfig = {
