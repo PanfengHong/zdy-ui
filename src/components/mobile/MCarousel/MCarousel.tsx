@@ -3,10 +3,12 @@ import type {
   CSSProperties,
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
-  PointerEvent as ReactPointerEvent,
   TransitionEvent as ReactTransitionEvent
 } from 'react';
 import classNames from 'classnames';
+import { useDragClickGuard } from '../../../hooks/useDragClickGuard';
+import { useLatest } from '../../../hooks/useLatest';
+import { usePointerDrag } from '../../../hooks/usePointerDrag';
 import type { MCarouselProps } from './types';
 
 import './MCarousel.less';
@@ -36,7 +38,6 @@ const MCarousel = ({
   const initialIndex = Math.min(Math.max(defaultActiveIndex, 0), Math.max(count - 1, 0));
   const [activeIndex, setActiveIndex] = useState(isLoop ? initialIndex + 1 : initialIndex);
   const [dragOffset, setDragOffset] = useState(0);
-  const [dragging, setDragging] = useState(false);
   const [disableTransition, setDisableTransition] = useState(false);
   const [paused, setPaused] = useState(false);
 
@@ -45,10 +46,9 @@ const MCarousel = ({
   const displayIndex = count > 0 ? ((realIndex % count) + count) % count : 0;
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef({ startX: 0, moved: false });
   const widthRef = useRef(0);
-  const nextRef = useRef<() => void>(() => {});
   const reportedRef = useRef(initialIndex);
+  const dragClickGuard = useDragClickGuard();
 
   const goTo = useCallback(
     (target: number) => {
@@ -87,10 +87,7 @@ const MCarousel = ({
 
   const next = useCallback(() => step(1), [step]);
   const prev = useCallback(() => step(-1), [step]);
-
-  useEffect(() => {
-    nextRef.current = next;
-  });
+  const nextRef = useLatest(next);
 
   // 自动播放；触摸时暂停（pauseOnTouch）
   useEffect(() => {
@@ -98,7 +95,7 @@ const MCarousel = ({
 
     const timer = window.setInterval(() => nextRef.current(), interval);
     return () => window.clearInterval(timer);
-  }, [autoplay, count, interval, paused]);
+  }, [autoplay, count, interval, paused, nextRef]);
 
   // 无动画跳转：克隆页 ↔ 真实页之间无缝衔接
   const jumpTo = useCallback((index: number) => {
@@ -129,63 +126,50 @@ const MCarousel = ({
     }
   };
 
-  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (count <= 1) return;
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
+  const pointerDrag = usePointerDrag({
+    enabled: count > 1,
+    axis: 'x',
+    minDistance: 0,
+    onStart: (_state, event) => {
+      dragClickGuard.reset();
+      widthRef.current = containerRef.current?.clientWidth ?? 0;
+      setDragOffset(0);
+      if (pauseOnTouch) setPaused(true);
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+    },
+    onMove: (state) => {
+      if (Math.abs(state.dx) > 4) dragClickGuard.markDragged();
 
-    dragRef.current = { startX: event.clientX, moved: false };
-    widthRef.current = containerRef.current?.clientWidth ?? 0;
-    setDragging(true);
-    setDragOffset(0);
-    if (pauseOnTouch) setPaused(true);
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-  };
-
-  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragging) return;
-
-    let offset = event.clientX - dragRef.current.startX;
-    if (Math.abs(offset) > 4) dragRef.current.moved = true;
-
-    // 非循环时首尾拖动加阻尼，避免拖出空白
-    if (!isLoop) {
-      if ((realIndex === 0 && offset > 0) || (realIndex === count - 1 && offset < 0)) {
-        offset *= 0.35;
+      let offset = state.dx;
+      // 非循环时首尾拖动加阻尼，避免拖出空白
+      if (!isLoop) {
+        if ((realIndex === 0 && offset > 0) || (realIndex === count - 1 && offset < 0)) {
+          offset *= 0.35;
+        }
       }
+
+      setDragOffset(offset);
+    },
+    onEnd: (state) => {
+      if (pauseOnTouch) setPaused(false);
+
+      const width = widthRef.current || containerRef.current?.clientWidth || 0;
+      const threshold = Math.max(40, width * 0.15);
+
+      if (state.dx <= -threshold) step(1);
+      else if (state.dx >= threshold) step(-1);
+
+      setDragOffset(0);
+    },
+    onCancel: () => {
+      setDragOffset(0);
+      if (pauseOnTouch) setPaused(false);
     }
-
-    setDragOffset(offset);
-  };
-
-  const finishDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragging) return;
-
-    setDragging(false);
-    if (pauseOnTouch) setPaused(false);
-
-    const width = widthRef.current || containerRef.current?.clientWidth || 0;
-    const threshold = Math.max(40, width * 0.15);
-    const offset = event.clientX - dragRef.current.startX;
-
-    if (offset <= -threshold) step(1);
-    else if (offset >= threshold) step(-1);
-
-    setDragOffset(0);
-  };
-
-  const cancelDrag = () => {
-    if (!dragging) return;
-    setDragging(false);
-    setDragOffset(0);
-    if (pauseOnTouch) setPaused(false);
-  };
+  });
 
   // 拖动结束后拦截一次点击，避免误触幻灯片内的链接/按钮
   const handleClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
-    if (!dragRef.current.moved) return;
-    event.preventDefault();
-    event.stopPropagation();
-    dragRef.current.moved = false;
+    dragClickGuard.onClickCapture(event);
   };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -227,7 +211,7 @@ const MCarousel = ({
     effect === 'slide'
       ? {
           transform: `translateX(calc(${-activeIndex * 100}% + ${dragOffset}px))`,
-          transition: dragging || disableTransition
+          transition: pointerDrag.dragging || disableTransition
             ? 'none'
             : 'transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1)'
         }
@@ -242,7 +226,7 @@ const MCarousel = ({
         'zdy-mobile-carousel',
         `zdy-mobile-carousel--${effect}`,
         {
-          'zdy-mobile-carousel--dragging': dragging,
+          'zdy-mobile-carousel--dragging': pointerDrag.dragging,
           'zdy-mobile-carousel--single': count <= 1
         },
         className
@@ -252,10 +236,7 @@ const MCarousel = ({
       aria-roledescription="carousel"
       aria-label="轮播"
       tabIndex={count > 1 ? 0 : -1}
-      onPointerDown={effect === 'slide' ? handlePointerDown : undefined}
-      onPointerMove={effect === 'slide' ? handlePointerMove : undefined}
-      onPointerUp={effect === 'slide' ? finishDrag : undefined}
-      onPointerCancel={effect === 'slide' ? cancelDrag : undefined}
+      onPointerDown={effect === 'slide' ? pointerDrag.onPointerDown : undefined}
       onClickCapture={effect === 'slide' ? handleClickCapture : undefined}
       onKeyDown={handleKeyDown}
     >

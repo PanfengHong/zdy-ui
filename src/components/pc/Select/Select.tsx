@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import ReactDOM from 'react-dom';
 import classNames from 'classnames';
+import { useClickOutside } from '../../../hooks/useClickOutside';
 import type { BaseSelectProps } from './types';
 import Icon from '../Icon/Icon';
 
@@ -62,13 +63,13 @@ const Select = ({
     };
   }, [isOpen, updateDropdownPosition]);
 
-  const handleChange = (value: string) => {
+  const handleChange = useCallback((value: string) => {
     if (!isControlled) {
       setInternalValue(value);
     }
     onChange?.(value);
     setIsOpen(false);
-  };
+  }, [isControlled, onChange]);
 
   const handleToggle = () => {
     if (!disabled) {
@@ -76,34 +77,34 @@ const Select = ({
     }
   };
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (selectRef.current && !selectRef.current.contains(target) && !target.closest('.zdy-select-dropdown')) {
-        setIsOpen(false);
-      }
-    };
+  useClickOutside(selectRef, () => setIsOpen(false), {
+    enabled: isOpen,
+    ignoreSelector: '.zdy-select-dropdown'
+  });
 
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
 
       const selectedIndex = options.findIndex(opt => opt.value === currentValue);
       
       switch (e.key) {
-        case 'ArrowDown':
+        case 'ArrowDown': {
           e.preventDefault();
           const nextIndex = (selectedIndex + 1) % options.length;
           if (!options[nextIndex]?.disabled) {
             handleChange(options[nextIndex].value);
           }
           break;
-        case 'ArrowUp':
+        }
+        case 'ArrowUp': {
           e.preventDefault();
           const prevIndex = selectedIndex === -1 ? options.length - 1 : (selectedIndex - 1 + options.length) % options.length;
           if (!options[prevIndex]?.disabled) {
             handleChange(options[prevIndex].value);
           }
           break;
+        }
         case 'Enter':
           e.preventDefault();
           setIsOpen(false);
@@ -115,11 +116,9 @@ const Select = ({
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, currentValue, options, handleChange]);

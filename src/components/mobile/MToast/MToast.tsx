@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import classNames from 'classnames';
+import { useLatest } from '../../../hooks/useLatest';
 
 import './MToast.less';
 import type { MToastConfig, MToastPosition, MToastProps, MToastType } from './types';
@@ -152,10 +153,7 @@ const ToastItemView = ({ config, className, style, onClose }: ToastItemViewProps
   const timeout = duration ?? (type === 'loading' ? 0 : DEFAULT_DURATION);
   const [closing, setClosing] = useState(false);
 
-  const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
+  const onCloseRef = useLatest(onClose);
 
   useEffect(() => {
     if (!timeout) return;
@@ -168,7 +166,7 @@ const ToastItemView = ({ config, className, style, onClose }: ToastItemViewProps
       window.clearTimeout(closingTimer);
       window.clearTimeout(closeTimer);
     };
-  }, [timeout]);
+  }, [timeout, onCloseRef]);
 
   return (
     <ToastPanel

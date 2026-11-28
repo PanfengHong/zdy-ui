@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import classNames from 'classnames';
+import { useCheckboxGroupState, useCheckboxSingleState } from '../../shared/Checkbox/useCheckbox';
 import type { CheckboxOption } from '../../../types';
 
 import './MCheckbox.less';
@@ -73,23 +74,12 @@ const CheckboxGroup = ({
   className = '',
   style
 }: MobileCheckboxGroupProps) => {
-  const [internalValue, setInternalValue] = useState<string[]>(defaultValue ?? []);
-
-  const isControlled = valueProp !== undefined;
-  const currentValue = isControlled ? valueProp : internalValue;
-
-  const handleToggle = (id: string, checked: boolean) => {
-    if (disabled) return;
-
-    const nextValue = checked
-      ? [...currentValue, id]
-      : currentValue.filter((item) => item !== id);
-
-    if (!isControlled) {
-      setInternalValue(nextValue);
-    }
-    onChange?.(nextValue);
-  };
+  const { currentValue, handleToggle } = useCheckboxGroupState({
+    value: valueProp,
+    defaultValue,
+    disabled,
+    onChange
+  });
 
   return (
     <div
@@ -120,25 +110,19 @@ const CheckboxGroup = ({
 /** 单个用法 */
 const CheckboxSingle = ({
   value: valueProp,
-  defaultValue = false,
+  defaultValue,
   onChange,
   disabled = false,
   children,
   className = '',
   style
 }: MobileCheckboxSingleProps) => {
-  const [internalValue, setInternalValue] = useState(defaultValue);
-
-  const isControlled = valueProp !== undefined;
-  const isChecked = isControlled ? valueProp : internalValue;
-
-  const handleToggle = (value: boolean) => {
-    if (disabled) return;
-    if (!isControlled) {
-      setInternalValue(value);
-    }
-    onChange?.(value);
-  };
+  const { isChecked, handleToggle } = useCheckboxSingleState({
+    value: valueProp,
+    defaultValue,
+    disabled,
+    onChange
+  });
 
   if (children === undefined || children === null) return null;
 

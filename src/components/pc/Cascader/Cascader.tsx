@@ -7,6 +7,8 @@ import type {
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import Icon from '../Icon/Icon';
+import { useClickOutside } from '../../../hooks/useClickOutside';
+import { useEscapeKey } from '../../../hooks/useEscapeKey';
 import type { CascaderOption, CascaderProps } from './types';
 
 import './Cascader.less';
@@ -183,30 +185,11 @@ const Cascader = ({
     };
   }, [open, activePath, updateDropdownPosition]);
 
-  // 点击外部或按 ESC 关闭
-  useEffect(() => {
-    if (!open) return;
-
-    const handleMouseDown = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (triggerRef.current?.contains(target)) return;
-      if (dropdownRef.current?.contains(target)) return;
-      setOpen(false);
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-
-    document.addEventListener('mousedown', handleMouseDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handleMouseDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [open]);
+  useClickOutside([triggerRef, dropdownRef], () => setOpen(false), { enabled: open });
+  useEscapeKey(open, () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  });
 
   const labels = currentPath.map(option => option.label);
   const hasFullPath = currentPath.length > 0 && currentPath.length === currentValue.length;

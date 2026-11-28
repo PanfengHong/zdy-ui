@@ -2,6 +2,8 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import Icon from '../../shared/Icon/Icon';
+import { useBodyScrollLock } from '../../../hooks/useBodyScrollLock';
+import { useEscapeKey } from '../../../hooks/useEscapeKey';
 import type { CascaderOption } from '../../../types';
 import type { MCascaderProps } from './types';
 
@@ -113,25 +115,8 @@ const MCascader = ({
     if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
   }, []);
 
-  // 支持 ESC 关闭
-  useEffect(() => {
-    if (!mounted) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeSheet();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  });
-
-  // 非内联模式下锁定页面滚动
-  useEffect(() => {
-    if (!mounted || inline) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [mounted, inline]);
+  useEscapeKey(mounted, closeSheet);
+  useBodyScrollLock(mounted, inline);
 
   const commitValue = (values: string[], close: boolean) => {
     const selectedOptions = getOptionPath(options, values);

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
+import { useBodyScrollLock } from '../../../hooks/useBodyScrollLock';
+import { useEscapeKey } from '../../../hooks/useEscapeKey';
 
 import './MDialog.less';
 import type { MDialogProps } from './types';
@@ -47,27 +49,8 @@ const MDialog = ({
     onClose?.();
   };
 
-  // 支持 ESC 关闭
-  useEffect(() => {
-    if (!open || !keyboard) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      if (!isControlled) setInnerVisible(false);
-      onClose?.();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [open, keyboard, isControlled, onClose]);
-
-  // 非内联模式下锁定页面滚动
-  useEffect(() => {
-    if (!open || inline) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [open, inline]);
+  useEscapeKey(open && keyboard, close);
+  useBodyScrollLock(open, inline);
 
   if (!rendered) return null;
 

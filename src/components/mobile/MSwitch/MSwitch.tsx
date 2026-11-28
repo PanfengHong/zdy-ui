@@ -1,13 +1,13 @@
-import { useState } from 'react';
 import classNames from 'classnames';
 import Icon from '../../shared/Icon/Icon';
+import { useSwitchState } from '../../shared/Switch/useSwitch';
 import type { MSwitchProps } from './types';
 
 import './MSwitch.less';
 
 const MSwitch = ({
-  checked: checkedProp,
-  defaultChecked = false,
+  checked,
+  defaultChecked,
   onChange,
   disabled = false,
   loading = false,
@@ -18,18 +18,14 @@ const MSwitch = ({
   className = '',
   style
 }: MSwitchProps) => {
-  const [innerChecked, setInnerChecked] = useState(defaultChecked);
-  const isControlled = checkedProp !== undefined;
-  const isChecked = isControlled ? checkedProp : innerChecked;
+  const { isChecked, handleClick } = useSwitchState({
+    checked,
+    defaultChecked,
+    disabled,
+    loading,
+    onChange
+  });
   const isRow = label !== undefined && label !== null;
-
-  const handleClick = () => {
-    if (disabled || loading) return;
-
-    const nextChecked = !isChecked;
-    if (!isControlled) setInnerChecked(nextChecked);
-    onChange?.(nextChecked);
-  };
 
   return (
     <button

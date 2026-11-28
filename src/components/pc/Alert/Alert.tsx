@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import classNames from 'classnames';
-import type { BaseAlertProps, AlertType } from './types';
+import type { BaseAlertProps } from './types';
 import Icon from '../Icon/Icon';
-
+import { ALERT_ICON_COLOR, useAlertDismiss } from '../../shared/Alert/useAlert';
 
 import './Alert.less';
 
@@ -17,19 +17,7 @@ const Alert: React.FC<BaseAlertProps> = ({
   style,
   children
 }) => {
-  const [isVisible, setIsVisible] = useState(true);
-
-  const handleClose = () => {
-    setIsVisible(false);
-    onClose?.();
-  };
-
-  const iconColorMap: Record<AlertType, string> = {
-    success: '#52c41a',
-    info: '#1890ff',
-    warning: '#faad14',
-    error: '#f5222d'
-  };
+  const { isVisible, handleClose } = useAlertDismiss(onClose);
 
   if (!isVisible) return null;
 
@@ -45,7 +33,7 @@ const Alert: React.FC<BaseAlertProps> = ({
       style={style}
     >
       {showIcon && (
-        <span className="zdy-alert-icon" style={{ color: iconColorMap[type] }}>
+        <span className="zdy-alert-icon" style={{ color: ALERT_ICON_COLOR[type] }}>
           {type === 'success' && (<Icon type="confirm" size={16} />)}
           {type === 'info' && (<Icon type="info" size={16} />)}
           {type === 'warning' && (<Icon type="warning" size={16} />)}

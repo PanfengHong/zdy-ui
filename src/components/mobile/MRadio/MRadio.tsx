@@ -1,5 +1,6 @@
-import React, { useId, useState } from 'react';
+import React from 'react';
 import classNames from 'classnames';
+import { useRadioGroupState, useRadioSingleState } from '../../shared/Radio/useRadio';
 import type { RadioOption } from '../../../types';
 
 import './MRadio.less';
@@ -78,20 +79,13 @@ const RadioGroup = ({
   className = '',
   style
 }: MobileRadioGroupProps) => {
-  const [internalValue, setInternalValue] = useState(defaultValue);
-  const autoName = useId();
-  const groupName = name ?? autoName;
-
-  const isControlled = valueProp !== undefined;
-  const currentValue = isControlled ? valueProp : internalValue;
-
-  const handleSelect = (id: string) => {
-    if (disabled) return;
-    if (!isControlled) {
-      setInternalValue(id);
-    }
-    onChange?.(id);
-  };
+  const { currentValue, groupName, handleSelect } = useRadioGroupState({
+    value: valueProp,
+    defaultValue,
+    disabled,
+    name,
+    onChange
+  });
 
   return (
     <div
@@ -123,7 +117,7 @@ const RadioGroup = ({
 /** 单个用法 */
 const RadioSingle = ({
   value: valueProp,
-  defaultValue = false,
+  defaultValue,
   onChange,
   disabled = false,
   name,
@@ -131,18 +125,12 @@ const RadioSingle = ({
   className = '',
   style
 }: MobileRadioSingleProps) => {
-  const [internalValue, setInternalValue] = useState(defaultValue);
-
-  const isControlled = valueProp !== undefined;
-  const isChecked = isControlled ? valueProp : internalValue;
-
-  const handleSelect = () => {
-    if (disabled || isChecked) return;
-    if (!isControlled) {
-      setInternalValue(true);
-    }
-    onChange?.(true);
-  };
+  const { isChecked, handleSelect } = useRadioSingleState({
+    value: valueProp,
+    defaultValue,
+    disabled,
+    onChange
+  });
 
   if (children === undefined || children === null) return null;
 

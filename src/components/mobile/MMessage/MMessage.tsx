@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { CSSProperties, FC, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import classNames from 'classnames';
+import { useLatest } from '../../../hooks/useLatest';
 
 import './MMessage.less';
 import type {
@@ -148,10 +149,7 @@ const MessageItemView = ({ config, className, style, onClose }: MessageItemViewP
   const { duration = DEFAULT_DURATION } = config;
   const [closing, setClosing] = useState(false);
 
-  const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
+  const onCloseRef = useLatest(onClose);
 
   useEffect(() => {
     if (!duration) return;
@@ -164,7 +162,7 @@ const MessageItemView = ({ config, className, style, onClose }: MessageItemViewP
       window.clearTimeout(closingTimer);
       window.clearTimeout(closeTimer);
     };
-  }, [duration]);
+  }, [duration, onCloseRef]);
 
   return (
     <MessagePanel

@@ -1,30 +1,24 @@
-import { useState } from 'react';
 import classNames from 'classnames';
+import { useSwitchState } from '../../shared/Switch/useSwitch';
 import type { BaseSwitchProps } from './types';
 
 import './Switch.less';
 
 const Switch = ({
-  checked: checkedProp,
-  defaultChecked = false,
+  checked,
+  defaultChecked,
   onChange,
   disabled = false,
   size = 'medium',
   className,
   style
 }: BaseSwitchProps) => {
-  const [internalChecked, setInternalChecked] = useState(defaultChecked);
-  const isControlled = checkedProp !== undefined;
-  const isChecked = isControlled ? checkedProp : internalChecked;
-
-  const handleClick = () => {
-    if (disabled) return;
-    const newValue = !isChecked;
-    if (!isControlled) {
-      setInternalChecked(newValue);
-    }
-    onChange?.(newValue);
-  };
+  const { isChecked, handleClick } = useSwitchState({
+    checked,
+    defaultChecked,
+    disabled,
+    onChange
+  });
 
   return (
     <div

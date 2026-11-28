@@ -1,5 +1,6 @@
-import React, { useId, useState } from 'react';
+import React from 'react';
 import classNames from 'classnames';
+import { useRadioGroupState, useRadioSingleState } from '../../shared/Radio/useRadio';
 import type { BaseRadioProps, RadioGroupProps, RadioSingleProps } from './types';
 
 import './Radio.less';
@@ -70,20 +71,13 @@ const RadioGroup = ({
   className,
   style
 }: RadioGroupProps) => {
-  const [internalValue, setInternalValue] = useState(defaultValue);
-  const autoName = useId();
-  const groupName = name ?? autoName;
-
-  const isControlled = valueProp !== undefined;
-  const currentValue = isControlled ? valueProp : internalValue;
-
-  const handleSelect = (id: string) => {
-    if (disabled) return;
-    if (!isControlled) {
-      setInternalValue(id);
-    }
-    onChange?.(id);
-  };
+  const { currentValue, groupName, handleSelect } = useRadioGroupState({
+    value: valueProp,
+    defaultValue,
+    disabled,
+    name,
+    onChange
+  });
 
   const kind = kindOf(optionType);
 
@@ -110,7 +104,7 @@ const RadioGroup = ({
  */
 const RadioSingle = ({
   value: valueProp,
-  defaultValue = false,
+  defaultValue,
   onChange,
   optionType = 'default',
   disabled = false,
@@ -119,19 +113,12 @@ const RadioSingle = ({
   className,
   style
 }: RadioSingleProps) => {
-  const [internalValue, setInternalValue] = useState(defaultValue);
-
-  const isControlled = valueProp !== undefined;
-  const isChecked = isControlled ? valueProp : internalValue;
-
-  // 单选：已选中时点击不产生变化，且不能取消选中
-  const handleSelect = () => {
-    if (disabled || isChecked) return;
-    if (!isControlled) {
-      setInternalValue(true);
-    }
-    onChange?.(true);
-  };
+  const { isChecked, handleSelect } = useRadioSingleState({
+    value: valueProp,
+    defaultValue,
+    disabled,
+    onChange
+  });
 
   if (children === undefined || children === null) return null;
 

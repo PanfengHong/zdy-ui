@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
+import { useDragClickGuard } from '../../../hooks/useDragClickGuard';
+import { usePointerDrag } from '../../../hooks/usePointerDrag';
 import type {
   CSSProperties,
   MouseEvent as ReactMouseEvent,
-  PointerEvent as ReactPointerEvent,
   ReactNode
 } from 'react';
 
@@ -52,18 +53,12 @@ const MSwipeAction = ({
   const [actionsWidth, setActionsWidth] = useState(0);
   // 内容区当前位移，范围 [-actionsWidth, 0]
   const [offset, setOffset] = useState(0);
-  const [dragging, setDragging] = useState(false);
   const [opened, setOpened] = useState(false);
 
   const offsetRef = useRef(0);
   const openedRef = useRef(false);
-  const dragRef = useRef({
-    startX: 0,
-    startY: 0,
-    base: 0,
-    axis: '' as '' | 'x' | 'y',
-    moved: false
-  });
+  const baseRef = useRef(0);
+  const dragClickGuard = useDragClickGuard();
 
   const syncOffset = (value: number) => {
     offsetRef.current = value;
@@ -101,58 +96,39 @@ const MSwipeAction = ({
       syncOffset(0);
       onClose?.();
     }
-  }, [disabled]);
+  }, [disabled, onClose]);
 
-  // 拖动过程中监听全局事件
-  useEffect(() => {
-    if (!dragging) return;
-
-    const handleMove = (event: PointerEvent) => {
-      const state = dragRef.current;
-      const dx = event.clientX - state.startX;
-      const dy = event.clientY - state.startY;
-
-      // 首次移动时判定方向：水平滑动才接管，垂直滑动交还给页面滚动
-      if (!state.axis) {
-        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        state.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-        if (state.axis === 'y') return;
+  const finishDrag = () => {
+    const shouldOpen = offsetRef.current <= -actionsWidth * threshold;
+    if (shouldOpen !== openedRef.current) {
+      syncOpened(shouldOpen);
+      if (shouldOpen) {
+        onOpen?.();
+      } else {
+        onClose?.();
       }
-      if (state.axis !== 'x') return;
+    }
+    syncOffset(shouldOpen ? -actionsWidth : 0);
+  };
 
-      let next = state.base + dx;
+  const pointerDrag = usePointerDrag({
+    enabled: !disabled && actionsWidth > 0,
+    axis: 'x',
+    minDistance: 6,
+    onStart: () => {
+      baseRef.current = openedRef.current ? -actionsWidth : 0;
+      dragClickGuard.reset();
+    },
+    onMove: (state) => {
+      let next = baseRef.current + state.dx;
       if (next > 0) next = 0;
       if (next < -actionsWidth) next = -actionsWidth;
-      if (Math.abs(dx) > 6) state.moved = true;
+      if (Math.abs(state.dx) > 6) dragClickGuard.markDragged();
       syncOffset(next);
-    };
-
-    const handleUp = () => {
-      const state = dragRef.current;
-      setDragging(false);
-      if (state.axis !== 'x') return;
-
-      const shouldOpen = offsetRef.current <= -actionsWidth * threshold;
-      if (shouldOpen !== openedRef.current) {
-        syncOpened(shouldOpen);
-        if (shouldOpen) {
-          onOpen?.();
-        } else {
-          onClose?.();
-        }
-      }
-      syncOffset(shouldOpen ? -actionsWidth : 0);
-    };
-
-    window.addEventListener('pointermove', handleMove);
-    window.addEventListener('pointerup', handleUp);
-    window.addEventListener('pointercancel', handleUp);
-    return () => {
-      window.removeEventListener('pointermove', handleMove);
-      window.removeEventListener('pointerup', handleUp);
-      window.removeEventListener('pointercancel', handleUp);
-    };
-  }, [dragging, actionsWidth, threshold]);
+    },
+    onEnd: finishDrag,
+    onCancel: finishDrag
+  });
 
   // 展开状态下点击空白处收起
   useEffect(() => {
@@ -168,28 +144,11 @@ const MSwipeAction = ({
 
     document.addEventListener('pointerdown', handleDocPointerDown);
     return () => document.removeEventListener('pointerdown', handleDocPointerDown);
-  }, [opened]);
-
-  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (disabled || actionsWidth === 0) return;
-    dragRef.current = {
-      startX: event.clientX,
-      startY: event.clientY,
-      base: openedRef.current ? -actionsWidth : 0,
-      axis: '',
-      moved: false
-    };
-    setDragging(true);
-  };
+  }, [opened, onClose]);
 
   // 拖动结束后拦截一次点击，避免误触内容；展开时点击内容先收起
   const handleContentClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
-    if (dragRef.current.moved) {
-      dragRef.current.moved = false;
-      event.preventDefault();
-      event.stopPropagation();
-      return;
-    }
+    if (dragClickGuard.onClickCapture(event)) return;
     if (openedRef.current) {
       syncOpened(false);
       syncOffset(0);
@@ -237,10 +196,10 @@ const MSwipeAction = ({
 
       <div
         className={classNames('zdy-mobile-swipe-action-content', {
-          'zdy-mobile-swipe-action-content--dragging': dragging
+          'zdy-mobile-swipe-action-content--dragging': pointerDrag.dragging
         })}
         style={{ transform: `translateX(${offset}px)` }}
-        onPointerDown={handlePointerDown}
+        onPointerDown={pointerDrag.onPointerDown}
         onClickCapture={handleContentClickCapture}
       >
         {children}

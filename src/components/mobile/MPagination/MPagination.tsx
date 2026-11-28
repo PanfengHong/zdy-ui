@@ -3,6 +3,7 @@ import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent }
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import Icon from '../../shared/Icon/Icon';
+import { usePointerDrag } from '../../../hooks/usePointerDrag';
 import type { MPaginationProps } from './types';
 
 import './MPagination.less';
@@ -13,13 +14,6 @@ const SWIPE_THRESHOLD = 48;
 const ANIMATION_DURATION = 220;
 
 type PanelType = 'page' | 'size';
-
-interface DragState {
-  startX: number;
-  startY: number;
-  axis: '' | 'x' | 'y';
-  pointerId: number;
-}
 
 const MPagination = ({
   current,
@@ -57,7 +51,6 @@ const MPagination = ({
 
   const stripRef = useRef<HTMLDivElement>(null);
   const activePageRef = useRef<HTMLButtonElement>(null);
-  const dragRef = useRef<DragState | null>(null);
   const suppressClickUntilRef = useRef(0);
   const closeTimerRef = useRef<number | null>(null);
 
@@ -191,45 +184,28 @@ const MPagination = ({
   };
 
   // ====== 手势翻页：先判定方向，只接管水平滑动，垂直滑动交还页面滚动 ======
+  const pointerDrag = usePointerDrag({
+    enabled: swipeable && !disabled && !mountedPanel,
+    axis: 'x',
+    minDistance: 8,
+    axisRatio: 1.2,
+    onEnd: (state) => {
+      if (state.axis !== 'x') return;
+      const dx = state.dx;
+      if (Math.abs(dx) < SWIPE_THRESHOLD) return;
+
+      // 滑动结束后浏览器仍可能补发一次 click，这里拦截避免误触按钮
+      suppressClickUntilRef.current = Date.now() + 400;
+
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  });
+
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     // 新一轮触摸开始，清除上一次滑动遗留的点击拦截
     suppressClickUntilRef.current = 0;
-    if (!swipeable || disabled || mountedPanel) return;
-    dragRef.current = {
-      startX: event.clientX,
-      startY: event.clientY,
-      axis: '',
-      pointerId: event.pointerId
-    };
-  };
-
-  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId || drag.axis) return;
-
-    const dx = event.clientX - drag.startX;
-    const dy = event.clientY - drag.startY;
-    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-    drag.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
-  };
-
-  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current;
-    dragRef.current = null;
-    if (!drag || drag.pointerId !== event.pointerId || drag.axis !== 'x') return;
-
-    const dx = event.clientX - drag.startX;
-    if (Math.abs(dx) < SWIPE_THRESHOLD) return;
-
-    // 滑动结束后浏览器仍可能补发一次 click，这里拦截避免误触按钮
-    suppressClickUntilRef.current = Date.now() + 400;
-
-    if (dx < 0) goNext();
-    else goPrev();
-  };
-
-  const handlePointerCancel = () => {
-    dragRef.current = null;
+    pointerDrag.onPointerDown(event);
   };
 
   const handleClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
@@ -348,9 +324,6 @@ const MPagination = ({
         role="navigation"
         aria-label="分页"
         onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerCancel}
         onClickCapture={handleClickCapture}
       >
         {showTotal && (
