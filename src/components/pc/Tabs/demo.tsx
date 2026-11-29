@@ -100,6 +100,7 @@ const tabsDemo: DemoConfig = {
     { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'tabKey', desc: '标签唯一标识', type: 'string', default: '-' },
     { prop: 'title', desc: '标签标题', type: 'ReactNode', default: '-' },
+    { prop: 'disabled', desc: '是否禁用该标签页', type: 'boolean', default: 'false' },
     { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
     { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],

@@ -6,6 +6,8 @@ export type TabsType = 'default' | 'capsule' | 'pill';
 export interface TabPaneProps extends BaseComponentProps {
   tabKey: string;
   title: React.ReactNode;
+  /** 是否禁用该标签页 */
+  disabled?: boolean;
   children?: React.ReactNode;
 }
 

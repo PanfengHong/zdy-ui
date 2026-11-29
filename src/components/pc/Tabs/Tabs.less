@@ -56,6 +56,15 @@
       color: var(--zdy-color-primary);
       font-weight: 500;
     }
+
+    &--disabled {
+      color: @text-color-disabled;
+      cursor: not-allowed;
+
+      &:hover {
+        color: @text-color-disabled;
+      }
+    }
   }
 
   &-content {
