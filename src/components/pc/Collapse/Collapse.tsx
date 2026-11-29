@@ -1,74 +1,35 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React from 'react';
 import classNames from 'classnames';
 import type { CollapseProps, CollapsePanelProps } from './types';
+import { useCollapseHeight } from '../../shared/Collapse/useCollapseHeight';
+import { useCollapseState } from '../../shared/Collapse/useCollapseState';
 import Icon from '../Icon/Icon';
 
 import './Collapse.less';
 
-// 将 activeKey 标准化为数组
-const toArray = (activeKey: string[] | string | undefined): string[] => {
-  if (activeKey === undefined || activeKey === null) return [];
-  if (Array.isArray(activeKey)) return activeKey.map(String);
-  return [String(activeKey)];
-};
-
 const CollapsePanel: React.FC<CollapsePanelProps> = () => null;
 
-interface PanelContentType {
-  panelKey: string;
-  header?: React.ReactNode;
-  disabled?: boolean;
-  extra?: React.ReactNode;
-  forceRender?: boolean;
-  showArrow?: boolean;
-  collapsible?: CollapsePanelProps['collapsible'];
-  children?: React.ReactNode;
-}
+type PanelContentType = CollapsePanelProps;
 
 const PanelContent: React.FC<{
   panel: PanelContentType;
   isActive: boolean;
   expandIcon?: React.ReactNode;
   expandIconPosition: 'start' | 'end';
-  destroyInactivePanel: boolean;
+  shouldRender: boolean;
   onToggle: (key: string) => void;
-}> = ({ panel, isActive, expandIcon, expandIconPosition, destroyInactivePanel, onToggle }) => {
+}> = ({ panel, isActive, expandIcon, expandIconPosition, shouldRender, onToggle }) => {
   const {
     panelKey,
     header,
     disabled,
     extra,
-    forceRender,
     showArrow = true,
     collapsible = 'header',
     children,
   } = panel;
 
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [contentHeight, setContentHeight] = useState<number | undefined>(isActive ? undefined : 0);
-
-  // 测量内容高度并应用动画
-  useEffect(() => {
-    const el = contentRef.current;
-    if (!el) return;
-    if (isActive) {
-      const scrollH = el.scrollHeight;
-      setContentHeight(scrollH);
-      // 动画结束后设置为 auto 以适应内容变化
-      const timer = window.setTimeout(() => {
-        if (contentRef.current) setContentHeight(undefined);
-      }, 300);
-      return () => window.clearTimeout(timer);
-    } else {
-      // 折叠前先固定当前高度，再下一帧设为 0 以触发过渡
-      const scrollH = el.scrollHeight;
-      setContentHeight(scrollH);
-      const raf = window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => setContentHeight(0));
-      });
-      return () => window.cancelAnimationFrame(raf);
-    }
-  }, [isActive]);
+  const { contentRef, contentHeight, hidden } = useCollapseHeight(isActive, 300);
 
   const showArrowIcon = showArrow && collapsible !== false;
   const isDisabled = disabled || collapsible === 'disabled';
@@ -91,9 +52,7 @@ const PanelContent: React.FC<{
     <Icon type="right" size={14} color="currentColor" />
   );
 
-  // 渲染内容
-  const shouldRenderChildren = isActive || forceRender || !destroyInactivePanel;
-  const childrenNode = shouldRenderChildren ? children : null;
+  const childrenNode = shouldRender || !hidden ? children : null;
 
   return (
     <div
@@ -129,10 +88,11 @@ const PanelContent: React.FC<{
       </div>
       <div
         ref={contentRef}
-        className={classNames('zdy-collapse-content', { 'zdy-collapse-content--hidden': !isActive && contentHeight === 0 })}
+        className={classNames('zdy-collapse-content', { 'zdy-collapse-content--hidden': hidden })}
         style={{
           height: contentHeight === undefined ? 'auto' : contentHeight,
         }}
+        aria-hidden={hidden}
       >
         <div className="zdy-collapse-content-box">{childrenNode}</div>
       </div>
@@ -156,38 +116,13 @@ const Collapse: React.FC<CollapseProps> & {
   style,
   children,
 }) => {
-  const [activeKeys, setActiveKeys] = useState<string[]>(() => toArray(defaultActiveKey));
-
-  // 受控模式
-  const isControlled = activeKey !== undefined;
-  useEffect(() => {
-    if (isControlled) {
-      let keys = toArray(activeKey);
-      // 手风琴模式下只保留第一个
-      if (accordion && keys.length > 1) {
-        keys = keys.slice(0, 1);
-      }
-      setActiveKeys(keys);
-    }
-  }, [activeKey, accordion, isControlled]);
-
-  const handleToggle = useCallback(
-    (key: string) => {
-      let nextKeys: string[];
-      if (accordion) {
-        nextKeys = activeKeys.includes(key) ? [] : [key];
-      } else {
-        nextKeys = activeKeys.includes(key)
-          ? activeKeys.filter((k) => k !== key)
-          : [...activeKeys, key];
-      }
-      if (!isControlled) {
-        setActiveKeys(nextKeys);
-      }
-      onChange?.(nextKeys);
-    },
-    [activeKeys, accordion, isControlled, onChange]
-  );
+  const { isActive, toggle, shouldRender } = useCollapseState({
+    activeKey,
+    defaultActiveKey,
+    accordion,
+    destroyInactivePanel,
+    onChange
+  });
 
   // 提取所有 Panel 子节点
   const panels: PanelContentType[] = [];
@@ -215,17 +150,20 @@ const Collapse: React.FC<CollapseProps> & {
       })}
       style={style}
     >
-      {panels.map((panel) => (
-        <PanelContent
-          key={panel.panelKey}
-          panel={panel}
-          isActive={activeKeys.includes(panel.panelKey)}
-          expandIcon={expandIcon}
-          expandIconPosition={expandIconPosition}
-          destroyInactivePanel={destroyInactivePanel}
-          onToggle={handleToggle}
-        />
-      ))}
+      {panels.map(panel => {
+        const active = isActive(panel.panelKey);
+        return (
+          <PanelContent
+            key={panel.panelKey}
+            panel={panel}
+            isActive={active}
+            shouldRender={shouldRender(panel, active)}
+            expandIcon={expandIcon}
+            expandIconPosition={expandIconPosition}
+            onToggle={toggle}
+          />
+        );
+      })}
     </div>
   );
 };

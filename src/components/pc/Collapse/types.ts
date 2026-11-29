@@ -1,19 +1,15 @@
-import React from 'react';
 import type { BaseComponentProps } from '../../../types';
+import type {
+  CollapseExpandIconPosition,
+  CollapsePanelBaseProps
+} from '../../shared/Collapse/types';
 
-export type CollapseExpandIconPosition = 'start' | 'end';
-export type CollapseCollapsible = 'header' | 'disabled' | false;
+export type {
+  CollapseExpandIconPosition,
+  CollapseCollapsible
+} from '../../shared/Collapse/types';
 
-export interface CollapsePanelProps extends BaseComponentProps {
-  panelKey: string;
-  header?: React.ReactNode;
-  disabled?: boolean;
-  extra?: React.ReactNode;
-  forceRender?: boolean;
-  showArrow?: boolean;
-  collapsible?: CollapseCollapsible;
-  children?: React.ReactNode;
-}
+export type CollapsePanelProps = CollapsePanelBaseProps;
 
 export interface CollapseProps extends BaseComponentProps {
   activeKey?: string[] | string;

@@ -1,4 +1,121 @@
 @import '../../../styles/variables.less';
+
 .zdy-mobile-collapse {
-  // 组件样式
+  box-sizing: border-box;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  background: var(--zdy-bg-light);
+  border-radius: @border-radius-lg;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+
+  &--bordered {
+    border: 1px solid @border-color-split;
+
+    > .zdy-mobile-collapse-item + .zdy-mobile-collapse-item {
+      border-top: 1px solid @border-color-split;
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    border: none;
+
+    > .zdy-mobile-collapse-item + .zdy-mobile-collapse-item {
+      border-top: none;
+    }
+
+    .zdy-mobile-collapse-header,
+    .zdy-mobile-collapse-content-box {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+.zdy-mobile-collapse-item {
+  &--disabled {
+    .zdy-mobile-collapse-header,
+    .zdy-mobile-collapse-arrow {
+      color: @text-color-disabled;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.zdy-mobile-collapse-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  color: @text-color;
+  cursor: default;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &--clickable {
+    cursor: pointer;
+
+    &:active {
+      background: @background-color-hover;
+    }
+
+    &:focus-visible {
+      outline: 2px solid @primary-color;
+      outline-offset: -2px;
+    }
+  }
+
+  &--end {
+    .zdy-mobile-collapse-header-text {
+      flex: 1;
+    }
+  }
+}
+
+.zdy-mobile-collapse-header-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zdy-mobile-collapse-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: @text-color-secondary;
+  transition: transform 0.22s ease;
+
+  &--active {
+    transform: rotate(90deg);
+  }
+}
+
+.zdy-mobile-collapse-extra {
+  margin-left: 8px;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+}
+
+.zdy-mobile-collapse-content {
+  overflow: hidden;
+  transition: height 0.22s ease;
+
+  &--hidden {
+    display: none;
+  }
+}
+
+.zdy-mobile-collapse-content-box {
+  padding: 4px 16px 16px;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-base;
+  line-height: 1.6;
 }
