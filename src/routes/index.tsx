@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Routes, Route, NavLink, Link, useLocation, useParams, useSearchParams, Outlet, Navigate } from 'react-router-dom';
 
 import Icon from '../components/shared/Icon/Icon';
@@ -14,6 +14,7 @@ import OverviewPage from '../pages/Components/Overview/Overview';
 import PlatformSwitch from '../pages/Components/PlatformSwitch/PlatformSwitch';
 import ChangelogPage from '../pages/Changelog';
 import ComponentDemoPage from '../pages/Components/Demo/Demo';
+import AppsPage from '../pages/Apps';
 import HomePage from '../pages/Home';
 import AdminLayout from '../pages/Admin/AdminLayout';
 import AdminLoginPage from '../pages/Admin/Login';
@@ -30,42 +31,25 @@ const TopHeader = () => {
   const isChangelog = location.pathname.startsWith('/changelog');
   const isComponents = location.pathname.startsWith('/components');
   const isHome = location.pathname === '/';
+  const isApps = location.pathname.startsWith('/apps');
   // 主页：初始与 Hero 融为一体，滚动后切换为玻璃拟态悬浮
-  const [scrolled, setScrolled] = useState(false);
-  // 管理后台入口浮层
-  const [adminPanelOpen, setAdminPanelOpen] = useState(false);
-  const adminEntryRef = useRef<HTMLDivElement>(null);
+  const [scrolledState, setScrolledState] = useState(false);
 
   useEffect(() => {
-    if (!adminPanelOpen) return;
-    const handleClickOutside = (event: MouseEvent) => {
-      if (adminEntryRef.current && !adminEntryRef.current.contains(event.target as Node)) {
-        setAdminPanelOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [adminPanelOpen]);
-
-  useEffect(() => {
-    setAdminPanelOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (!isHome) {
-      setScrolled(false);
-      return;
-    }
+    if (!isHome) return;
     // 主页滚动发生在 .app-content 容器内，使用捕获阶段监听
     const onScroll = (e: Event) => {
       const target = e.target as HTMLElement | Document;
       const top = target instanceof HTMLElement ? target.scrollTop : window.scrollY;
-      setScrolled(top > 8);
+      setScrolledState(top > 8);
     };
     window.addEventListener('scroll', onScroll, true);
     onScroll({ target: document.querySelector('.home-content') } as unknown as Event);
     return () => window.removeEventListener('scroll', onScroll, true);
   }, [isHome]);
+
+  // 非主页直接由 isHome 派生为 false，无需在 effect 中同步重置状态。
+  const scrolled = isHome && scrolledState;
 
   const headerClass = [
     'app-top-header',
@@ -106,26 +90,12 @@ const TopHeader = () => {
             >
               日志
             </NavLink>
-            <div className="app-admin-entry" ref={adminEntryRef}>
-              <button
-                type="button"
-                className={`app-top-header-nav-item ${adminPanelOpen ? 'active' : ''}`}
-                aria-expanded={adminPanelOpen}
-                onClick={() => setAdminPanelOpen((open) => !open)}
-              >
-                应用
-              </button>
-              {adminPanelOpen && (
-                <div className="app-admin-panel">
-                  <Link className="app-admin-card" to="/admin">
-                    <span className="app-admin-card-icon">
-                      <Icon type="monitor" size={22} />
-                    </span>
-                    <span className="app-admin-card-label">中后台管理系统</span>
-                  </Link>
-                </div>
-              )}
-            </div>
+            <NavLink
+              className={`app-top-header-nav-item ${isApps ? 'active' : ''}`}
+              to="/apps"
+            >
+              应用
+            </NavLink>
           </nav>
           <a
             className="app-top-header-github"
@@ -239,6 +209,22 @@ const ChangelogLayout = () => {
   );
 };
 
+// ============== 应用中心布局（独立页面，无侧边栏） ==============
+const AppsLayout = () => {
+  return (
+    <div className="app-container">
+      <TopHeader />
+      <div className="docs-page">
+        <div className="docs-container">
+          <main className="app-main app-main--docs">
+            <Outlet />
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // ============== 组件页面布局（含侧边栏） ==============
 const MainLayout = () => {
   const [searchParams] = useSearchParams();
@@ -307,6 +293,11 @@ const AppRoutes = () => {
       {/* 主页 - 无侧边栏 */}
       <Route element={<HomeLayout />}>
         <Route path="/" element={<HomePage />} />
+      </Route>
+
+      {/* 应用中心 - 独立页面，无侧边栏 */}
+      <Route element={<AppsLayout />}>
+        <Route path="/apps" element={<AppsPage />} />
       </Route>
 
       {/* 设计页面 - 含侧边栏 */}

@@ -1,0 +1,138 @@
+.apps-page {
+  display: flex;
+  align-items: center;
+  min-height: 100%;
+  padding: 48px 24px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(24, 144, 255, 0.08), transparent 55%),
+    #fff;
+}
+
+.apps-page-inner {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+  transform: translateY(-24px);
+}
+
+.apps-page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border: 1px solid rgba(24, 144, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1677ff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.apps-page-title {
+  margin: 20px 0 12px;
+  color: #1a1a2e;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.apps-page-desc {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.apps-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 640px;
+  margin: 48px auto 0;
+}
+
+.apps-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-height: 260px;
+  padding: 34px 32px 28px;
+  border: 1px solid #e6edf5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.apps-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(24, 144, 255, 0.45);
+  box-shadow: 0 22px 48px rgba(22, 119, 255, 0.16);
+}
+
+.apps-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #e6f4ff, #d9f7f5);
+  color: #1677ff;
+}
+
+.apps-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.apps-card-title {
+  color: #1a1a2e;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.apps-card-desc {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.apps-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  color: #1677ff;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .apps-page {
+    padding: 32px 16px;
+  }
+
+  .apps-page-inner {
+    transform: translateY(-12px);
+  }
+
+  .apps-page-title {
+    font-size: 32px;
+  }
+
+  .apps-card-list {
+    margin-top: 36px;
+  }
+
+  .apps-card {
+    min-height: 240px;
+    padding: 28px 24px 24px;
+  }
+}

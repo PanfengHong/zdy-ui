@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React from 'react';
 import classNames from 'classnames';
+import { useListPagination } from '../../shared/List/useListPagination';
 import type { BaseListProps, ListItemProps } from './types';
 
 import './List.less';
@@ -18,27 +19,15 @@ const List: React.FC<BaseListProps> = ({
   className,
   style,
 }) => {
-  const [currentPage, setCurrentPage] = useState(1);
+  const {
+    paginationConfig,
+    totalPages,
+    current,
+    pagedDataSource,
+    handlePageChange
+  } = useListPagination({ dataSource, pagination });
 
   const isGrid = !!grid;
-
-  const paginationConfig = pagination === false ? null : pagination;
-  const pageSize = paginationConfig?.pageSize || 10;
-  const total = paginationConfig?.total ?? dataSource?.length ?? 0;
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const current = Math.min(currentPage, totalPages);
-
-  const pagedDataSource = useMemo(() => {
-    if (!dataSource) return [];
-    if (!paginationConfig) return dataSource;
-    const start = (current - 1) * pageSize;
-    return dataSource.slice(start, start + pageSize);
-  }, [dataSource, paginationConfig, current, pageSize]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-    paginationConfig?.onChange?.(page, pageSize);
-  };
 
   const renderSkeleton = () => (
     <div className="zdy-list-loading">
