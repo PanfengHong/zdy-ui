@@ -1,4 +1,260 @@
 @import '../../../styles/variables.less';
-.zdy-mobile-menu {
-  // 组件样式
+
+.zdy-mobile-menu-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1200;
+
+  // 内联模式：铺满最近的定位父级，用于手机预览等受限容器
+  &--inline {
+    position: absolute;
+  }
+}
+
+.zdy-mobile-menu-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(15, 23, 42, 0.45);
+  animation: zdy-mobile-menu-fade-in 0.22s ease;
+}
+
+.zdy-mobile-menu-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(82%, 320px);
+  max-width: 100%;
+  background: var(--zdy-bg-light);
+  box-shadow: @shadow-md;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  animation: zdy-mobile-menu-slide-in-left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zdy-mobile-menu-root--placement-left .zdy-mobile-menu-panel {
+  left: 0;
+}
+
+.zdy-mobile-menu-root--placement-right .zdy-mobile-menu-panel {
+  right: 0;
+  animation-name: zdy-mobile-menu-slide-in-right;
+}
+
+.zdy-mobile-menu-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 6px 8px 6px 20px;
+  border-bottom: 1px solid @border-color-split;
+}
+
+.zdy-mobile-menu-title {
+  color: @text-color;
+  font-size: @mobile-font-size-large;
+  font-weight: 600;
+}
+
+.zdy-mobile-menu-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: @text-color-secondary;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: @background-color-hover;
+    color: @text-color;
+  }
+}
+
+.zdy-mobile-menu-list,
+.zdy-mobile-menu-submenu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zdy-mobile-menu-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.zdy-mobile-menu-item,
+.zdy-mobile-menu-submenu-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 20px;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: @background-color-hover;
+  }
+}
+
+.zdy-mobile-menu-item--selected,
+.zdy-mobile-menu-submenu--selected > .zdy-mobile-menu-submenu-title {
+  background: @primary-color-light;
+  color: @primary-color;
+  font-weight: 600;
+}
+
+.zdy-mobile-menu-item--danger {
+  color: @error-color;
+}
+
+.zdy-mobile-menu-item--disabled,
+.zdy-mobile-menu-submenu--disabled > .zdy-mobile-menu-submenu-title {
+  color: @text-color-disabled;
+  cursor: not-allowed;
+
+  &:active {
+    background: transparent;
+  }
+}
+
+.zdy-mobile-menu-item-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  font-size: 1.1em;
+}
+
+.zdy-mobile-menu-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zdy-mobile-menu-submenu-title {
+  border-bottom: 1px solid @border-color-split;
+}
+
+.zdy-mobile-menu-submenu-arrow {
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.zdy-mobile-menu-submenu--open > .zdy-mobile-menu-submenu-title .zdy-mobile-menu-submenu-arrow {
+  transform: rotate(45deg);
+}
+
+.zdy-mobile-menu-submenu-list {
+  background: @background-color-hover;
+
+  .zdy-mobile-menu-item {
+    padding-left: 52px;
+  }
+}
+
+// 退出动画：按滑出方向分别播放
+.zdy-mobile-menu-root--closing {
+  .zdy-mobile-menu-mask {
+    animation: zdy-mobile-menu-fade-out 0.22s ease forwards;
+  }
+
+  .zdy-mobile-menu-panel {
+    animation: zdy-mobile-menu-slide-out-left 0.22s ease forwards;
+  }
+
+  &.zdy-mobile-menu-root--placement-right .zdy-mobile-menu-panel {
+    animation-name: zdy-mobile-menu-slide-out-right;
+  }
+}
+
+@keyframes zdy-mobile-menu-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zdy-mobile-menu-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zdy-mobile-menu-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes zdy-mobile-menu-slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes zdy-mobile-menu-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes zdy-mobile-menu-slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
 }

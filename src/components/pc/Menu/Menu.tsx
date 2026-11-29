@@ -1,18 +1,15 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React from 'react';
 import classNames from 'classnames';
 import type { MenuProps, MenuItemProps, SubMenuProps, MenuMode, MenuTheme } from './types';
+import { useMenuState } from '../../shared/Menu/useMenuState';
+import type { MenuStateContextValue } from '../../shared/Menu/types';
 import Icon from '../Icon/Icon';
 
 import './Menu.less';
 
-interface MenuContextType {
+interface MenuContextType extends MenuStateContextValue {
   mode: MenuMode;
   theme: MenuTheme;
-  selectedKeys: string[];
-  openKeys: string[];
-  inlineCollapsed: boolean;
-  onSelect: (key: string) => void;
-  onOpenChange: (keys: string[]) => void;
 }
 
 const MenuContext = React.createContext<MenuContextType | null>(null);
@@ -33,8 +30,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
   style,
   children
 }) => {
-  const { mode, theme, selectedKeys, onSelect, inlineCollapsed } = useMenuContext();
-  const isSelected = selectedKeys.includes(itemKey);
+  const { mode, theme, isSelected, onSelect, inlineCollapsed } = useMenuContext();
 
   const handleClick = () => {
     if (disabled) return;
@@ -63,7 +59,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
         `zdy-menu-item--${mode}`,
         `zdy-menu-item--theme-${theme}`,
         {
-          'zdy-menu-item--selected': isSelected,
+          'zdy-menu-item--selected': isSelected(itemKey),
           'zdy-menu-item--disabled': disabled,
           'zdy-menu-item--danger': danger,
           'zdy-menu-item--collapsed': inlineCollapsed && mode === 'inline'
@@ -87,22 +83,21 @@ const SubMenu: React.FC<SubMenuProps> = ({
   style,
   children
 }) => {
-  const { mode, theme, openKeys, onOpenChange, selectedKeys, onSelect, inlineCollapsed } = useMenuContext();
-  const isOpen = openKeys.includes(itemKey);
-  const hasSelectedChild = React.Children.toArray(children).some(child => {
-    if (!React.isValidElement(child)) return false;
-    const childProps = child.props as MenuItemProps;
-    return childProps.itemKey && selectedKeys.includes(childProps.itemKey);
-  });
+  const {
+    mode,
+    theme,
+    isOpen,
+    hasSelectedChild,
+    onSelect,
+    toggleOpenKey,
+    inlineCollapsed
+  } = useMenuContext();
 
   const handleTitleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (disabled) return;
     if (mode === 'inline') {
-      const newOpenKeys = isOpen
-        ? openKeys.filter(k => k !== itemKey)
-        : [...openKeys, itemKey];
-      onOpenChange(newOpenKeys);
+      toggleOpenKey(itemKey);
     }
   };
 
@@ -112,7 +107,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
 
   const renderChildren = () => {
     if (inlineCollapsed && mode === 'inline') {
-      if (!isOpen) return null;
+      if (!isOpen(itemKey)) return null;
       return (
         <ul className="zdy-menu-sub zdy-menu-sub--inline zdy-menu-sub--collapsed">
           {React.Children.map(children, child => {
@@ -134,7 +129,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
           className={classNames(
             'zdy-menu-sub',
             'zdy-menu-sub--inline',
-            { 'zdy-menu-sub--open': isOpen }
+            { 'zdy-menu-sub--open': isOpen(itemKey) }
           )}
         >
           {React.Children.map(children, child => {
@@ -151,7 +146,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
           className={classNames(
             'zdy-menu-sub',
             'zdy-menu-sub--vertical',
-            { 'zdy-menu-sub--open': isOpen }
+            { 'zdy-menu-sub--open': isOpen(itemKey) }
           )}
         >
           {React.Children.map(children, child => {
@@ -168,7 +163,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
           className={classNames(
             'zdy-menu-sub',
             'zdy-menu-sub--horizontal',
-            { 'zdy-menu-sub--open': isOpen }
+            { 'zdy-menu-sub--open': isOpen(itemKey) }
           )}
         >
           {React.Children.map(children, child => {
@@ -190,7 +185,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
           'zdy-menu-submenu--inline-collapsed',
           `zdy-menu-submenu--theme-${theme}`,
           {
-            'zdy-menu-submenu--open': isOpen,
+            'zdy-menu-submenu--open': isOpen(itemKey),
             'zdy-menu-submenu--disabled': disabled
           },
           className
@@ -201,7 +196,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
           className={classNames(
             'zdy-menu-submenu-title',
             'zdy-menu-submenu-title--inline-collapsed',
-            { 'zdy-menu-submenu-title--selected': hasSelectedChild }
+            { 'zdy-menu-submenu-title--selected': hasSelectedChild(children) }
           )}
           onClick={handleTitleClick}
         >
@@ -219,7 +214,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
         `zdy-menu-submenu--${mode}`,
         `zdy-menu-submenu--theme-${theme}`,
         {
-          'zdy-menu-submenu--open': isOpen,
+          'zdy-menu-submenu--open': isOpen(itemKey),
           'zdy-menu-submenu--disabled': disabled
         },
         className
@@ -230,7 +225,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
         className={classNames(
           'zdy-menu-submenu-title',
           `zdy-menu-submenu-title--${mode}`,
-          { 'zdy-menu-submenu-title--selected': hasSelectedChild }
+          { 'zdy-menu-submenu-title--selected': hasSelectedChild(children) }
         )}
         onClick={handleTitleClick}
       >
@@ -255,40 +250,34 @@ const Menu: React.FC<MenuProps> & {
   defaultSelectedKeys = [],
   openKeys: controlledOpenKeys,
   defaultOpenKeys = [],
-  inlineCollapsed: controlledInlineCollapsed = false,
+  inlineCollapsed: controlledInlineCollapsed,
   onSelect,
   onOpenChange,
   className = '',
   style,
   children
 }) => {
-  const [internalSelectedKeys, setInternalSelectedKeys] = useState<string[]>(defaultSelectedKeys);
-  const [internalOpenKeys, setInternalOpenKeys] = useState<string[]>(defaultOpenKeys);
-  const [internalInlineCollapsed, setInternalInlineCollapsed] = useState(controlledInlineCollapsed);
+  const menuState = useMenuState({
+    selectedKeys: controlledSelectedKeys,
+    defaultSelectedKeys,
+    openKeys: controlledOpenKeys,
+    defaultOpenKeys,
+    inlineCollapsed: controlledInlineCollapsed,
+    onSelect,
+    onOpenChange
+  });
 
-  const selectedKeys = controlledSelectedKeys ?? internalSelectedKeys;
-  const openKeys = controlledOpenKeys ?? internalOpenKeys;
-  const inlineCollapsed = controlledInlineCollapsed ?? internalInlineCollapsed;
-
-  useEffect(() => {
-    if (controlledInlineCollapsed !== undefined) {
-      setInternalInlineCollapsed(controlledInlineCollapsed);
-    }
-  }, [controlledInlineCollapsed]);
-
-  const handleSelect = useCallback((key: string) => {
-    if (controlledSelectedKeys === undefined) {
-      setInternalSelectedKeys([key]);
-    }
-    onSelect?.(key);
-  }, [controlledSelectedKeys, onSelect]);
-
-  const handleOpenChange = useCallback((keys: string[]) => {
-    if (controlledOpenKeys === undefined) {
-      setInternalOpenKeys(keys);
-    }
-    onOpenChange?.(keys);
-  }, [controlledOpenKeys, onOpenChange]);
+  const {
+    selectedKeys,
+    openKeys,
+    inlineCollapsed,
+    isSelected,
+    isOpen,
+    hasSelectedChild,
+    onSelect: handleSelect,
+    onOpenChange: handleOpenChange,
+    toggleOpenKey
+  } = menuState;
 
   const contextValue: MenuContextType = {
     mode,
@@ -296,8 +285,12 @@ const Menu: React.FC<MenuProps> & {
     selectedKeys,
     openKeys,
     inlineCollapsed,
+    isSelected,
+    isOpen,
+    hasSelectedChild,
     onSelect: handleSelect,
-    onOpenChange: handleOpenChange
+    onOpenChange: handleOpenChange,
+    toggleOpenKey
   };
 
   const rootClass = classNames(

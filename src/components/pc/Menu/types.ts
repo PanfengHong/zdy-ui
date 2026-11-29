@@ -1,25 +1,15 @@
-import React from 'react';
 import type { BaseComponentProps } from '../../../types';
+import type {
+  MenuItemBaseProps,
+  MenuMode,
+  MenuTheme,
+  SubMenuBaseProps
+} from '../../shared/Menu/types';
 
-export type MenuMode = 'vertical' | 'horizontal' | 'inline';
-export type MenuTheme = 'light' | 'dark';
+export type { MenuMode, MenuTheme } from '../../shared/Menu/types';
 
-export interface MenuItemProps extends BaseComponentProps {
-  itemKey: string;
-  icon?: React.ReactNode;
-  disabled?: boolean;
-  danger?: boolean;
-  onClick?: () => void;
-  children?: React.ReactNode;
-}
-
-export interface SubMenuProps extends BaseComponentProps {
-  itemKey: string;
-  icon?: React.ReactNode;
-  title: React.ReactNode;
-  disabled?: boolean;
-  children?: React.ReactNode;
-}
+export type MenuItemProps = MenuItemBaseProps;
+export type SubMenuProps = SubMenuBaseProps;
 
 export interface MenuProps extends BaseComponentProps {
   mode?: MenuMode;
