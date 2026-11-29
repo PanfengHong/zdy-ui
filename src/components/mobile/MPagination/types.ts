@@ -3,7 +3,8 @@ import type { BaseComponentProps } from '../../../types';
 
 // compact：上一页 / 当前页 / 下一页，点击中间页码弹出跳转面板
 // number：可横向滚动的页码条，适合需要直接选页的场景
-export type MPaginationMode = 'compact' | 'number';
+// simple：上一页 / 页码摘要 / 下一页文本按钮，MList 复用此形态
+export type MPaginationMode = 'compact' | 'number' | 'simple';
 
 export interface MPaginationProps extends BaseComponentProps {
   /** 当前页数（受控） */
@@ -30,6 +31,8 @@ export interface MPaginationProps extends BaseComponentProps {
   disabled?: boolean;
   /** 弹层内联渲染：相对最近的定位父级铺满（用于手机预览等受限容器） */
   inline?: boolean;
+  /** 只有一页时隐藏整个分页器 */
+  hideOnSinglePage?: boolean;
   /** 点击遮罩是否关闭弹层 */
   closeOnMaskClick?: boolean;
   /** 页码改变回调 */

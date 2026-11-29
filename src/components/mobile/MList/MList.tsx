@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import MPagination from '../MPagination';
 import { useListPagination } from '../../shared/List/useListPagination';
 import type { ListItemProps, MListProps } from './types';
 
@@ -21,8 +22,8 @@ const MList = ({
   const {
     paginationConfig,
     total,
-    totalPages,
     current,
+    pageSize,
     pagedDataSource,
     handlePageChange
   } = useListPagination({ dataSource, pagination });
@@ -124,28 +125,16 @@ const MList = ({
     >
       {header && <div className="zdy-mobile-list-header">{header}</div>}
       <div className="zdy-mobile-list-body">{children ?? renderBody()}</div>
-      {paginationConfig && !loading && totalPages > 1 && (
-        <div className="zdy-mobile-list-pagination">
-          <button
-            type="button"
-            className="zdy-mobile-list-pagination-btn"
-            disabled={current <= 1}
-            onClick={() => handlePageChange(current - 1)}
-          >
-            上一页
-          </button>
-          <span className="zdy-mobile-list-pagination-text">
-            {current} / {totalPages} · 共 {total} 条
-          </span>
-          <button
-            type="button"
-            className="zdy-mobile-list-pagination-btn"
-            disabled={current >= totalPages}
-            onClick={() => handlePageChange(current + 1)}
-          >
-            下一页
-          </button>
-        </div>
+      {paginationConfig && !loading && (
+        <MPagination
+          mode="simple"
+          swipeable={false}
+          current={current}
+          pageSize={pageSize}
+          total={total}
+          hideOnSinglePage
+          onChange={page => handlePageChange(page)}
+        />
       )}
       {footer && <div className="zdy-mobile-list-footer">{footer}</div>}
     </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
+import Pagination from '../Pagination/Pagination';
 import { useListPagination } from '../../shared/List/useListPagination';
 import type { BaseListProps, ListItemProps } from './types';
 
@@ -21,8 +22,9 @@ const List: React.FC<BaseListProps> = ({
 }) => {
   const {
     paginationConfig,
-    totalPages,
+    total,
     current,
+    pageSize,
     pagedDataSource,
     handlePageChange
   } = useListPagination({ dataSource, pagination });
@@ -180,83 +182,6 @@ const List: React.FC<BaseListProps> = ({
     );
   };
 
-  const renderPagination = () => {
-    if (!paginationConfig || totalPages <= 1) return null;
-
-    const pages: React.ReactNode[] = [];
-    const maxVisible = 7;
-
-    if (totalPages <= maxVisible) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(
-          <button
-            key={i}
-            className={classNames('zdy-list-pagination-item', {
-              'zdy-list-pagination-item--active': i === current,
-            })}
-            onClick={() => handlePageChange(i)}
-          >
-            {i}
-          </button>
-        );
-      }
-    } else {
-      pages.push(
-        <button
-          key="prev"
-          className="zdy-list-pagination-item zdy-list-pagination-item--nav"
-          disabled={current <= 1}
-          onClick={() => handlePageChange(current - 1)}
-        >
-          ‹
-        </button>
-      );
-
-      const start = Math.max(1, current - 2);
-      const end = Math.min(totalPages, start + 4);
-      const adjustedStart = Math.max(1, end - 4);
-
-      if (adjustedStart > 1) {
-        pages.push(<span key="start-ellipsis" className="zdy-list-pagination-ellipsis">...</span>);
-      }
-
-      for (let i = adjustedStart; i <= end; i++) {
-        pages.push(
-          <button
-            key={i}
-            className={classNames('zdy-list-pagination-item', {
-              'zdy-list-pagination-item--active': i === current,
-            })}
-            onClick={() => handlePageChange(i)}
-          >
-            {i}
-          </button>
-        );
-      }
-
-      if (end < totalPages) {
-        pages.push(<span key="end-ellipsis" className="zdy-list-pagination-ellipsis">...</span>);
-      }
-
-      pages.push(
-        <button
-          key="next"
-          className="zdy-list-pagination-item zdy-list-pagination-item--nav"
-          disabled={current >= totalPages}
-          onClick={() => handlePageChange(current + 1)}
-        >
-          ›
-        </button>
-      );
-    }
-
-    return (
-      <div className="zdy-list-pagination">
-        {pages}
-      </div>
-    );
-  };
-
   const renderContent = () => {
     if (loading) return renderSkeleton();
 
@@ -298,7 +223,16 @@ const List: React.FC<BaseListProps> = ({
       <div className="zdy-list-body">
         {children ? children : renderContent()}
       </div>
-      {paginationConfig && !loading && renderPagination()}
+      {paginationConfig && !loading && (
+        <Pagination
+          mode="list"
+          hideOnSinglePage
+          current={current}
+          pageSize={pageSize}
+          total={total}
+          onChange={handlePageChange}
+        />
+      )}
       {footer && <div className="zdy-list-footer">{footer}</div>}
     </div>
   );

@@ -107,6 +107,67 @@
     list-style: none;
   }
 
+  // ======== List 模式：承接 List 原有的分页按钮样式 ========
+  &--list {
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 16px 24px;
+    border-top: 1px solid @border-color-split;
+
+    .zdy-pagination-pager-list {
+      gap: 4px;
+    }
+
+    .zdy-pagination-pager,
+    .zdy-pagination-prev,
+    .zdy-pagination-next {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 8px;
+      border: 1px solid @border-color;
+      border-radius: @border-radius-sm;
+      background: #fff;
+      color: @text-color;
+      font-size: @pc-font-size-base;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+
+      &:hover:not(:disabled):not(.zdy-pagination-pager--active) {
+        border-color: var(--zdy-color-primary);
+        color: var(--zdy-color-primary);
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+    }
+
+    .zdy-pagination-pager--active,
+    .zdy-pagination-pager--active:hover:not(:disabled) {
+      border-color: var(--zdy-color-primary);
+      background: var(--zdy-color-primary);
+      color: #fff;
+      cursor: default;
+      opacity: 1;
+    }
+
+    .zdy-pagination-prev--nav,
+    .zdy-pagination-next--nav {
+      min-width: 32px;
+      padding: 0 4px;
+      font-size: 18px;
+    }
+
+    .zdy-pagination-ellipsis {
+      min-width: 32px;
+      height: 32px;
+      color: @text-color-secondary;
+      letter-spacing: normal;
+    }
+  }
+
   // ======== 总数显示 ========
   &-total-text {
     color: @text-color-secondary;

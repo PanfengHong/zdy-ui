@@ -6,7 +6,8 @@ import React, {
   useLayoutEffect,
 } from "react";
 import classNames from "classnames";
-import type { TableProps, TableColumn, TablePaginationConfig } from "./types";
+import type { TableProps, TableColumn, TableRecord } from "./types";
+import { useTablePagination } from "../../shared/Table/useTablePagination";
 import Popover from "../Popover/Popover";
 import Pagination from "../Pagination/Pagination";
 import Icon from "../Icon/Icon";
@@ -110,9 +111,10 @@ const Table: React.FC<TableProps> = ({
     : internalSelectedKeys;
 
   const getRowKey = useCallback(
-    (record: any, index: number): string | number => {
-      if (record[rowKey] !== undefined && record[rowKey] !== null) {
-        return record[rowKey];
+    (record: TableRecord, index: number): string | number => {
+      const value = record[rowKey];
+      if (value !== undefined && value !== null) {
+        return value as string | number;
       }
       return index;
     },
@@ -158,7 +160,7 @@ const Table: React.FC<TableProps> = ({
   );
 
   const handleRowCheck = useCallback(
-    (record: any, index: number, checked: boolean) => {
+    (record: TableRecord, index: number, checked: boolean) => {
       if (!rowSelection) return;
       const key = getRowKey(record, index);
       if (rowSelection.type === "radio") {
@@ -226,7 +228,7 @@ const Table: React.FC<TableProps> = ({
       paginationEnabled && !isRemotePagination
         ? (safePageCurrent - 1) * pageSize
         : 0;
-    let globalFrom = from + pageOffset;
+    const globalFrom = from + pageOffset;
     let globalInsert = indicator + pageOffset;
     if (globalFrom < globalInsert) globalInsert -= 1;
     if (globalFrom === globalInsert) return;
@@ -242,57 +244,19 @@ const Table: React.FC<TableProps> = ({
     setDropIndicator(null);
   };
 
-  // -------- 分页 --------
-  const pageConfig: TablePaginationConfig | null =
-    pagination && typeof pagination === "object" ? pagination : {};
-  const paginationEnabled = pagination !== false && pagination !== undefined && pagination !== null;
-  // 显式传 total → 服务端模式（dataSource 已是当前页数据，不再切片）
-  const isRemotePagination = pageConfig.total !== undefined;
-
-  const [innerPageCurrent, setInnerPageCurrent] = useState(
-    pageConfig.current ?? pageConfig.defaultCurrent ?? 1,
-  );
-  const [innerPageSize, setInnerPageSize] = useState(
-    pageConfig.pageSize ?? pageConfig.defaultPageSize ?? 10,
-  );
-  const pageCurrent = pageConfig.current ?? innerPageCurrent;
-  const pageSize = pageConfig.pageSize ?? innerPageSize;
-  const pageTotal = pageConfig.total ?? dataSource.length;
-  const totalPages = Math.max(1, Math.ceil(pageTotal / pageSize));
-
-  // 数据收缩（如删除最后一页的数据）时，自动回退到有效页码
-  const safePageCurrent = Math.min(pageCurrent, totalPages);
-
-  const handlePageChange = useCallback(
-    (page: number, size: number) => {
-      if (pageConfig.current === undefined) setInnerPageCurrent(page);
-      if (pageConfig.pageSize === undefined) setInnerPageSize(size);
-      pageConfig.onChange?.(page, size);
-    },
-    [pageConfig],
-  );
-
-  const handlePageSizeChange = useCallback(
-    (current: number, size: number) => {
-      if (pageConfig.current === undefined) setInnerPageCurrent(current);
-      if (pageConfig.pageSize === undefined) setInnerPageSize(size);
-      pageConfig.onShowSizeChange?.(current, size);
-    },
-    [pageConfig],
-  );
-
-  // 当前页渲染数据（服务端模式直接使用 dataSource）
-  const displayData = useMemo(() => {
-    if (!paginationEnabled || isRemotePagination) return dataSource;
-    const start = (safePageCurrent - 1) * pageSize;
-    return dataSource.slice(start, start + pageSize);
-  }, [
+  // -------- 分页（共享数据层，分页 UI 仍由 PC 端渲染） --------
+  const {
+    pageConfig,
     paginationEnabled,
     isRemotePagination,
-    dataSource,
     safePageCurrent,
     pageSize,
-  ]);
+    pageTotal,
+    pageRange,
+    displayData,
+    handlePageChange,
+    handlePageSizeChange
+  } = useTablePagination({ dataSource, pagination });
 
   // -------- 操作菜单 --------
   const [openMenuKey, setOpenMenuKey] = useState<string | number | null>(null);
@@ -495,7 +459,7 @@ const Table: React.FC<TableProps> = ({
 
   const renderBodyCell = (
     def: CellDef,
-    row: any,
+    row: TableRecord,
     rowIndex: number,
     rowKeyVal: string | number,
     isSelected: boolean,
@@ -549,7 +513,7 @@ const Table: React.FC<TableProps> = ({
             rowIndex,
           )
         : col.dataIndex
-          ? row[col.dataIndex]
+          ? (row[col.dataIndex] as React.ReactNode)
           : null;
     } else if (def.kind === "actions") {
       content = (
@@ -618,13 +582,6 @@ const Table: React.FC<TableProps> = ({
   };
 
   // 分页栏左侧总数文案
-  const pageRange: [number, number] =
-    pageTotal === 0
-      ? [0, 0]
-      : [
-          (safePageCurrent - 1) * pageSize + 1,
-          Math.min(safePageCurrent * pageSize, pageTotal),
-        ];
   const totalNode = paginationEnabled
     ? pageConfig.showTotal === null
       ? null

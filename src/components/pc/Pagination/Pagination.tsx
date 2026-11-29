@@ -1,7 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import classNames from 'classnames';
 import type { PaginationProps } from './types';
 import Icon from '../Icon/Icon';
+import { usePagination } from '../../shared/Pagination/usePagination';
+import type { PaginationConfig } from '../../shared/Pagination/types';
 
 import './Pagination.less';
 
@@ -40,39 +42,53 @@ const Pagination: React.FC<PaginationProps> = ({
   size = 'default',
   disabled = false,
   simple = false,
+  mode = 'default',
+  hideOnSinglePage = false,
   onChange,
   onShowSizeChange,
   className = '',
   style
 }) => {
-  const [internalCurrent, setInternalCurrent] = useState(defaultCurrent);
-  const [internalPageSize, setInternalPageSize] = useState(defaultPageSize);
+  // 与 PC Table / List 共用同一套分页状态逻辑。
+  const paginationConfig = useMemo<PaginationConfig>(
+    () => ({
+      current: controlledCurrent,
+      defaultCurrent,
+      pageSize: controlledPageSize,
+      defaultPageSize,
+      total,
+      onChange,
+      onShowSizeChange
+    }),
+    [controlledCurrent, defaultCurrent, controlledPageSize, defaultPageSize, total, onChange, onShowSizeChange]
+  );
+
+  const {
+    safePageCurrent: current,
+    pageSize,
+    totalPages,
+    pageRange,
+    handlePageChange: updatePage,
+    handlePageSizeChange: updatePageSize
+  } = usePagination({ pagination: paginationConfig });
+
   const [jumperValue, setJumperValue] = useState('');
+  const [rangeStart, rangeEnd] = pageRange;
 
-  const current = controlledCurrent ?? internalCurrent;
-  const pageSize = controlledPageSize ?? internalPageSize;
+  // 所有 hooks 调用完成后再决定单页隐藏，避免条件 hook。
+  if (hideOnSinglePage && totalPages <= 1) return null;
 
-  const totalPages = useMemo(() => Math.max(1, Math.ceil(total / pageSize)), [total, pageSize]);
-
-  const handleChange = (page: number, size: number) => {
-    const clampedPage = Math.min(Math.max(1, page), totalPages);
-    if (controlledCurrent === undefined) {
-      setInternalCurrent(clampedPage);
-    }
-    onChange?.(clampedPage, size);
+  const handleChange = (page: number, nextSize: number = pageSize) => {
+    if (!Number.isFinite(page)) return;
+    updatePage(page, nextSize);
   };
 
   const handlePageSizeChange = (newSize: number) => {
-    const newTotalPages = Math.max(1, Math.ceil(total / newSize));
-    const newCurrent = Math.min(current, newTotalPages);
-    if (controlledPageSize === undefined) {
-      setInternalPageSize(newSize);
-    }
-    if (controlledCurrent === undefined) {
-      setInternalCurrent(newCurrent);
-    }
-    onShowSizeChange?.(newCurrent, newSize);
-    onChange?.(newCurrent, newSize);
+    const nextTotalPages = Math.max(1, Math.ceil(total / newSize));
+    const nextPage = Math.min(current, nextTotalPages);
+    updatePageSize(nextPage, newSize);
+    // 保持原有行为：条数变化同时触发 onShowSizeChange 与 onChange。
+    updatePage(nextPage, newSize);
   };
 
   const goPrev = () => {
@@ -94,17 +110,116 @@ const Pagination: React.FC<PaginationProps> = ({
   };
 
   const pageList = getPageList(current, totalPages);
-
-  // 计算当前数据范围
-  const rangeStart = total === 0 ? 0 : (current - 1) * pageSize + 1;
-  const rangeEnd = Math.min(current * pageSize, total);
+  const isListMode = mode === 'list';
+  const showListNav = isListMode && totalPages > 7;
 
   const rootClass = classNames(
     'zdy-pagination',
     `zdy-pagination--${size}`,
-    { 'zdy-pagination--disabled': disabled },
+    {
+      'zdy-pagination--disabled': disabled,
+      'zdy-pagination--list': isListMode
+    },
     className
   );
+
+  const renderPagers = () => pageList.map((page, index) => {
+    if (page === '...') {
+      return isListMode ? (
+        <span key={`ellipsis-${index}`} className="zdy-pagination-ellipsis">...</span>
+      ) : (
+        <li key={`ellipsis-${index}`} className="zdy-pagination-ellipsis">•••</li>
+      );
+    }
+
+    const pageNum = page as number;
+    const pagerClass = classNames('zdy-pagination-pager', {
+      'zdy-pagination-pager--active': pageNum === current
+    });
+    const handlePagerClick = () => pageNum !== current && handleChange(pageNum, pageSize);
+
+    return isListMode ? (
+      <button
+        type="button"
+        key={pageNum}
+        className={pagerClass}
+        disabled={disabled}
+        onClick={handlePagerClick}
+      >
+        {pageNum}
+      </button>
+    ) : (
+      <li key={pageNum} className={pagerClass} onClick={handlePagerClick}>
+        {pageNum}
+      </li>
+    );
+  });
+
+  const sizeChanger = showSizeChanger && (
+    <select
+      className="zdy-pagination-size-changer"
+      value={pageSize}
+      onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+      disabled={disabled}
+    >
+      {pageSizeOptions.map((opt) => (
+        <option key={opt} value={opt}>
+          {opt} 条/页
+        </option>
+      ))}
+    </select>
+  );
+
+  const quickJumper = showQuickJumper && (
+    <span className="zdy-pagination-quick-jumper">
+      跳至
+      <input
+        type="text"
+        value={jumperValue}
+        onChange={(e) => setJumperValue(e.target.value)}
+        onKeyDown={handleJumperKeyDown}
+        disabled={disabled}
+        className="zdy-pagination-quick-jumper-input"
+      />
+      页
+    </span>
+  );
+
+  // ====== List 模式：承接 PC List 原有的页码按钮 + 文本导航 ======
+  if (isListMode) {
+    return (
+      <div className={rootClass} style={style}>
+        {showTotal && (
+          <span className="zdy-pagination-total-text">
+            {showTotal(total, [rangeStart, rangeEnd])}
+          </span>
+        )}
+        {showListNav && (
+          <button
+            type="button"
+            className="zdy-pagination-prev zdy-pagination-prev--nav"
+            onClick={goPrev}
+            disabled={disabled || current <= 1}
+          >
+            ‹
+          </button>
+        )}
+        <div className="zdy-pagination-pager-list">{renderPagers()}</div>
+        {showListNav && (
+          <button
+            type="button"
+            className="zdy-pagination-next zdy-pagination-next--nav"
+            onClick={goNext}
+            disabled={disabled || current >= totalPages}
+          >
+            ›
+          </button>
+        )}
+        {sizeChanger}
+        {quickJumper}
+      </div>
+    );
+  }
 
   // ====== 简洁模式 ======
   if (simple) {
@@ -164,27 +279,7 @@ const Pagination: React.FC<PaginationProps> = ({
 
       {/* 页码列表 */}
       <ul className="zdy-pagination-pager-list">
-        {pageList.map((page, index) => {
-          if (page === '...') {
-            return (
-              <li key={`ellipsis-${index}`} className="zdy-pagination-ellipsis">
-                •••
-              </li>
-            );
-          }
-          const pageNum = page as number;
-          return (
-            <li
-              key={pageNum}
-              className={classNames('zdy-pagination-pager', {
-                'zdy-pagination-pager--active': pageNum === current
-              })}
-              onClick={() => pageNum !== current && handleChange(pageNum, pageSize)}
-            >
-              {pageNum}
-            </li>
-          );
-        })}
+        {renderPagers()}
       </ul>
 
       {/* 下一页 */}
@@ -196,37 +291,8 @@ const Pagination: React.FC<PaginationProps> = ({
         <Icon type="right" size={14} color="currentColor" />
       </button>
 
-      {/* 每页条数选择器 */}
-      {showSizeChanger && (
-        <select
-          className="zdy-pagination-size-changer"
-          value={pageSize}
-          onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-          disabled={disabled}
-        >
-          {pageSizeOptions.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt} 条/页
-            </option>
-          ))}
-        </select>
-      )}
-
-      {/* 快速跳转 */}
-      {showQuickJumper && (
-        <span className="zdy-pagination-quick-jumper">
-          跳至
-          <input
-            type="text"
-            value={jumperValue}
-            onChange={(e) => setJumperValue(e.target.value)}
-            onKeyDown={handleJumperKeyDown}
-            disabled={disabled}
-            className="zdy-pagination-quick-jumper-input"
-          />
-          页
-        </span>
-      )}
+      {sizeChanger}
+      {quickJumper}
     </div>
   );
 };

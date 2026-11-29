@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import Pagination from './Pagination';
@@ -79,6 +80,25 @@ const SimplePaginationDemo = () => {
   );
 };
 
+const ListModePaginationDemo = () => {
+  const [current, setCurrent] = useState(5);
+
+  return (
+    <>
+      <div style={{ marginBottom: 12 }}>
+        <span>当前页：</span>
+        <strong style={{ color: '#1890ff' }}>{current}</strong>
+      </div>
+      <Pagination
+        mode="list"
+        total={90}
+        current={current}
+        onChange={(page) => setCurrent(page)}
+      />
+    </>
+  );
+};
+
 const paginationDemo: DemoConfig = {
   demos: [
     {
@@ -137,6 +157,11 @@ const paginationDemo: DemoConfig = {
       render: <SimplePaginationDemo />,
     },
     {
+      title: 'List 模式',
+      code: `<Pagination\n  mode="list"\n  total={90}\n  current={current}\n  onChange={(page) => setCurrent(page)}\n/>`,
+      render: <ListModePaginationDemo />,
+    },
+    {
       title: '禁用状态',
       code: `<Pagination total={50} disabled defaultCurrent={3} />`,
       render: <Pagination total={50} disabled defaultCurrent={3} />,
@@ -154,6 +179,8 @@ const paginationDemo: DemoConfig = {
     { prop: 'pageSizeOptions', desc: '指定每页可以显示多少条', type: 'number[]', default: '[10, 20, 50, 100]' },
     { prop: 'size', desc: '尺寸', type: "'default' | 'small'", default: "'default'" },
     { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
+    { prop: 'mode', desc: '分页器形态；list 模式承接 List 的分页按钮样式', type: "'default' | 'list'", default: "'default'" },
+    { prop: 'hideOnSinglePage', desc: '只有一页时隐藏整个分页器', type: 'boolean', default: 'false' },
     { prop: 'simple', desc: '简洁模式', type: 'boolean', default: 'false' },
     { prop: 'onChange', desc: '页码改变的回调', type: '(page, pageSize) => void', default: '-' },
     { prop: 'onShowSizeChange', desc: 'pageSize 变化的回调', type: '(current, size) => void', default: '-' },

@@ -65,6 +65,35 @@
   }
 }
 
+// 简洁模式：承接 MList 原有的上一页 / 下一页文本按钮形态
+.zdy-mobile-pagination--simple {
+  padding: 8px 12px;
+  border-top: 1px solid @border-color-split;
+
+  .zdy-mobile-pagination-nav {
+    width: auto;
+    min-width: 72px;
+    padding: 0 10px;
+    border-color: @border-color;
+    border-radius: @border-radius;
+    font-size: @mobile-font-size-base;
+
+    &:disabled {
+      background: #fff;
+      opacity: 0.6;
+    }
+  }
+
+  .zdy-mobile-pagination-simple-text {
+    flex: 1;
+    min-width: 0;
+    color: @text-color-secondary;
+    font-size: @mobile-font-size-small;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+}
+
 // 紧凑模式：点击页码从底部弹出跳转面板
 .zdy-mobile-pagination-current {
   flex: none;

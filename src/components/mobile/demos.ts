@@ -28,6 +28,7 @@ import MWatermarkDemo from './MWatermark/demo';
 import MGridDemo from './MGrid/demo';
 import MLayoutDemo from './MLayout/demo';
 import MListDemo from './MList/demo';
+import MTableDemo from './MTable/demo';
 
 // 各移动端组件 demo 配置的统一注册表
 export const mobileDemoConfigs: Record<string, DemoConfig> = {
@@ -58,5 +59,6 @@ export const mobileDemoConfigs: Record<string, DemoConfig> = {
   MWatermark: MWatermarkDemo,
   MGrid: MGridDemo,
   MLayout: MLayoutDemo,
-  MList: MListDemo
+  MList: MListDemo,
+  MTable: MTableDemo
 };

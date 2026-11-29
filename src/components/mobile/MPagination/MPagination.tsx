@@ -4,6 +4,8 @@ import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import Icon from '../../shared/Icon/Icon';
 import { usePointerDrag } from '../../../hooks/usePointerDrag';
+import { usePagination } from '../../shared/Pagination/usePagination';
+import type { PaginationConfig } from '../../shared/Pagination/types';
 import type { MPaginationProps } from './types';
 
 import './MPagination.less';
@@ -28,21 +30,35 @@ const MPagination = ({
   showTotal,
   disabled = false,
   inline = false,
+  hideOnSinglePage = false,
   closeOnMaskClick = true,
   onChange,
   onShowSizeChange,
   className = '',
   style
 }: MPaginationProps) => {
-  const isCurrentControlled = current !== undefined;
-  const isPageSizeControlled = pageSize !== undefined;
+  // 与 MList / MTable 共享同一套页码与条数状态逻辑。
+  const paginationConfig = useMemo<PaginationConfig>(
+    () => ({
+      current,
+      defaultCurrent,
+      pageSize,
+      defaultPageSize,
+      total,
+      onChange,
+      onShowSizeChange
+    }),
+    [current, defaultCurrent, pageSize, defaultPageSize, total, onChange, onShowSizeChange]
+  );
 
-  const [innerCurrent, setInnerCurrent] = useState(defaultCurrent);
-  const [innerPageSize, setInnerPageSize] = useState(defaultPageSize);
-
-  const currentPageSize = pageSize ?? innerPageSize;
-  const totalPages = Math.max(1, Math.ceil(total / currentPageSize));
-  const activePage = Math.min(Math.max(1, current ?? innerCurrent), totalPages);
+  const {
+    safePageCurrent: activePage,
+    pageSize: currentPageSize,
+    totalPages,
+    pageRange,
+    handlePageChange,
+    handlePageSizeChange
+  } = usePagination({ pagination: paginationConfig });
 
   const [openPanel, setOpenPanel] = useState<PanelType | null>(null);
   const [mountedPanel, setMountedPanel] = useState<PanelType | null>(null);
@@ -66,17 +82,7 @@ const MPagination = ({
       .sort((a, b) => a - b);
   }, [activePage, totalPages]);
 
-  const rangeStart = total === 0 ? 0 : (activePage - 1) * currentPageSize + 1;
-  const rangeEnd = Math.min(activePage * currentPageSize, total);
-
-  // 非受控模式下，数据总量或每页条数变化后修正越界的当前页（渲染期调整，避免额外提交）
-  const [prevTotalPages, setPrevTotalPages] = useState(totalPages);
-  if (prevTotalPages !== totalPages) {
-    setPrevTotalPages(totalPages);
-    if (!isCurrentControlled && innerCurrent > totalPages) {
-      setInnerCurrent(totalPages);
-    }
-  }
+  const [rangeStart, rangeEnd] = pageRange;
 
   // 弹层与 MSelect 一致：从底部滑入，关闭时保留退出动画再卸载
   const openSheet = (type: PanelType) => {
@@ -146,9 +152,7 @@ const MPagination = ({
 
     const nextPage = Math.min(Math.max(1, Math.trunc(page)), totalPages);
     if (nextPage === activePage) return;
-
-    if (!isCurrentControlled) setInnerCurrent(nextPage);
-    onChange?.(nextPage, currentPageSize);
+    handlePageChange(nextPage, currentPageSize);
   };
 
   const goPrev = () => {
@@ -166,11 +170,8 @@ const MPagination = ({
     const nextTotalPages = Math.max(1, Math.ceil(total / size));
     const nextPage = Math.min(activePage, nextTotalPages);
 
-    if (!isPageSizeControlled) setInnerPageSize(size);
-    if (!isCurrentControlled) setInnerCurrent(nextPage);
-
-    onShowSizeChange?.(nextPage, size);
-    onChange?.(nextPage, size);
+    handlePageSizeChange(nextPage, size);
+    handlePageChange(nextPage, size);
   };
 
   const openPagePanel = () => {
@@ -214,6 +215,9 @@ const MPagination = ({
     event.stopPropagation();
     suppressClickUntilRef.current = 0;
   };
+
+  // 所有 hooks 调用完成后再决定单页隐藏，避免条件 hook。
+  if (hideOnSinglePage && totalPages <= 1) return null;
 
   const rootClass = classNames(
     'zdy-mobile-pagination',
@@ -340,10 +344,14 @@ const MPagination = ({
             disabled={disabled || activePage <= 1}
             onClick={goPrev}
           >
-            <Icon type="left" size={20} />
+            {mode === 'simple' ? '上一页' : <Icon type="left" size={20} />}
           </button>
 
-          {mode === 'compact' ? (
+          {mode === 'simple' ? (
+            <span className="zdy-mobile-pagination-simple-text">
+              {activePage} / {totalPages} · 共 {total} 条
+            </span>
+          ) : mode === 'compact' ? (
             <button
               type="button"
               className={classNames('zdy-mobile-pagination-current', {
@@ -404,7 +412,7 @@ const MPagination = ({
             disabled={disabled || activePage >= totalPages}
             onClick={goNext}
           >
-            <Icon type="right" size={20} />
+            {mode === 'simple' ? '下一页' : <Icon type="right" size={20} />}
           </button>
         </div>
       </div>

@@ -1,4 +1,280 @@
 @import '../../../styles/variables.less';
+
 .zdy-mobile-table {
-  // 组件样式
+  width: 100%;
+  overflow: hidden;
+  border-radius: @border-radius-lg;
+  background: @background-color-hover;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+
+  .zdy-mobile-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    border-radius: @border-radius-lg;
+    background: #fff;
+    scrollbar-width: thin;
+  }
+
+  .zdy-mobile-table-grid {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+  }
+
+  .zdy-mobile-table-grid th,
+  .zdy-mobile-table-grid td {
+    box-sizing: border-box;
+    min-width: 104px;
+    max-width: 180px;
+    height: 48px;
+    padding: 0 12px;
+    border-bottom: 0;
+    color: @text-color;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: @mobile-font-size-base;
+  }
+
+  .zdy-mobile-table-grid th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 1px solid @border-color-split;
+    background: @background-color-hover;
+    color: @text-color-secondary;
+    font-size: @mobile-font-size-small;
+    font-weight: 500;
+  }
+
+  .zdy-mobile-table-grid th:first-child,
+  .zdy-mobile-table-grid td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fff;
+    box-shadow: 1px 0 0 @border-color-split;
+  }
+
+  .zdy-mobile-table-grid th:first-child {
+    z-index: 3;
+    background: @background-color-hover;
+  }
+
+  .zdy-mobile-table-grid .zdy-mobile-table-actions-head,
+  .zdy-mobile-table-grid .zdy-mobile-table-actions-cell {
+    min-width: 144px;
+    width: 144px;
+  }
+
+  .zdy-mobile-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+  }
+
+  .zdy-mobile-table-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: @border-radius-sm;
+    background: transparent;
+    color: @primary-color;
+    font-size: @mobile-font-size-small;
+    cursor: pointer;
+
+    &--danger {
+      color: @error-color;
+    }
+
+    &--divided {
+      border-left: 1px solid @border-color-split;
+      border-radius: 0;
+    }
+
+    &:disabled {
+      color: @text-color-disabled;
+      cursor: not-allowed;
+    }
+
+    &:active:not(:disabled) {
+      background: @background-color-hover;
+    }
+  }
+
+  .zdy-mobile-table-action-icon {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &--divided .zdy-mobile-table-grid td {
+    border-bottom: 1px solid @border-color-split;
+  }
+
+  .zdy-mobile-table-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .zdy-mobile-table-row {
+    border-radius: @border-radius-lg;
+  }
+
+  .zdy-mobile-table-card {
+    padding: 16px;
+    border: 1px solid @border-color-split;
+    border-radius: @border-radius-lg;
+    background: #fff;
+  }
+
+  &--divided .zdy-mobile-table-card {
+    border-bottom: 1px solid @border-color-split;
+  }
+
+  .zdy-mobile-table-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid @border-color-split;
+  }
+
+  .zdy-mobile-table-card-title {
+    min-width: 0;
+    color: @text-color;
+    font-size: @mobile-font-size-large;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .zdy-mobile-table-card-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .zdy-mobile-table-card-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .zdy-mobile-table-card-field-label {
+    color: @text-color-secondary;
+    font-size: @mobile-font-size-small;
+  }
+
+  .zdy-mobile-table-card-field-value {
+    color: @text-color;
+    font-size: @mobile-font-size-base;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .zdy-mobile-table-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .zdy-mobile-table-loading-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid @border-color-split;
+    border-radius: @border-radius-lg;
+    background: #fff;
+  }
+
+  .zdy-mobile-table-loading-line {
+    height: 14px;
+    border-radius: @border-radius-sm;
+    background: linear-gradient(
+      90deg,
+      @border-color-split 25%,
+      @border-color-strong 50%,
+      @border-color-split 75%
+    );
+    background-size: 200% 100%;
+    animation: zdy-mobile-table-shimmer 1.5s infinite;
+
+    &--title {
+      width: 52%;
+      height: 16px;
+    }
+
+    &--short {
+      width: 32%;
+    }
+  }
+
+  @keyframes zdy-mobile-table-shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .zdy-mobile-table-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 16px;
+    border-radius: @border-radius-lg;
+    background: #fff;
+  }
+
+  .zdy-mobile-table-empty-icon {
+    margin-bottom: 16px;
+
+    svg {
+      display: block;
+    }
+  }
+
+  .zdy-mobile-table-empty-stroke {
+    fill: none;
+    stroke: @border-color-strong;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .zdy-mobile-table-empty-fill {
+    fill: @border-color-strong;
+  }
+
+  .zdy-mobile-table-empty-text {
+    color: @text-color-secondary;
+    font-size: @mobile-font-size-base;
+  }
+
+  .zdy-mobile-table-pagination {
+    padding: 4px 12px 12px;
+  }
 }

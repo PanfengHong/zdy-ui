@@ -46,7 +46,7 @@ const pagedData = Array.from({ length: 9 }).map((_, index) => ({
 
 const mListDemo: DemoConfig = {
   intro:
-    '移动端列表用于展示结构化数据，支持头像、标题、描述、扩展信息与操作区，并提供加载态、空状态和分页。',
+    '移动端列表用于展示结构化数据，支持头像、标题、描述、扩展信息与操作区，并提供加载态、空状态和分页。分页复用 MPagination 的简洁模式，与 MTable 共用统一分页逻辑。',
   demos: [
     {
       title: '基础列表',
@@ -76,7 +76,7 @@ const mListDemo: DemoConfig = {
     },
     {
       title: '分页',
-      desc: 'pagination 配置每页条数，列表底部提供上一页 / 下一页按钮。',
+      desc: 'pagination 配置每页条数，列表底部通过 MPagination 简洁模式渲染上一页 / 下一页按钮。',
       code: `<MList
   dataSource={data}
   pagination={{ pageSize: 3 }}
@@ -97,7 +97,7 @@ const mListDemo: DemoConfig = {
     { prop: 'divided', desc: '是否显示分隔线', type: 'boolean', default: 'true' },
     { prop: 'dataSource', desc: '列表数据', type: 'ListItemProps[]', default: '-' },
     { prop: 'renderItem', desc: '自定义列表项渲染', type: '(item, index) => ReactNode', default: '-' },
-    { prop: 'pagination', desc: '分页配置，false 表示不分页', type: 'false | ListPaginationConfig', default: 'false' },
+    { prop: 'pagination', desc: '分页配置，false 表示不分页；由 MPagination 简洁模式渲染', type: 'false | ListPaginationConfig', default: 'false' },
     { prop: 'locale', desc: '空状态文案配置', type: '{ emptyText }', default: '-' },
     { prop: 'children', desc: '自定义列表内容，优先于 dataSource', type: 'ReactNode', default: '-' },
     { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },

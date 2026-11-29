@@ -225,7 +225,7 @@ const listDemo: DemoConfig = {
     { prop: 'grid', desc: '栅格配置', type: '{ column, gutter, ... }', default: '-' },
     { prop: 'dataSource', desc: '数据源', type: 'ListItemProps[]', default: '-' },
     { prop: 'renderItem', desc: '自定义渲染', type: '(item, index) => ReactNode', default: '-' },
-    { prop: 'pagination', desc: '分页配置', type: 'false | PaginationConfig', default: 'false' },
+    { prop: 'pagination', desc: '分页配置；分页按钮由 Pagination 的 list 模式统一提供', type: 'false | PaginationConfig', default: 'false' },
     { prop: 'locale', desc: '国际化配置', type: '{ emptyText }', default: '-' },
     { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
     { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
