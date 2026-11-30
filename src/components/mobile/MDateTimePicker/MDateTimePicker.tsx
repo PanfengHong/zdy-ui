@@ -21,8 +21,11 @@ const ANIMATION_DURATION = 220;
 const ITEM_HEIGHT = 44;
 const YEAR_RANGE = 20;
 const PICKER_SCROLL_DURATION = 260;
-const MOMENTUM_DURATION = 140;
-const MAX_SCROLL_VELOCITY = 2;
+const MOMENTUM_SAMPLE_WINDOW = 120;
+const MOMENTUM_DURATION = 360;
+const MAX_SCROLL_VELOCITY = 2.4;
+const MIN_INERTIA_DURATION = 220;
+const MAX_INERTIA_DURATION = 520;
 const DRAG_CLICK_THRESHOLD = 4;
 
 type PickerPart = 'year' | 'month' | 'day' | 'hour' | 'minute' | 'second';
@@ -33,6 +36,11 @@ interface PickerOption {
   disabled?: boolean;
 }
 
+interface PointerSample {
+  y: number;
+  time: number;
+}
+
 interface ColumnDragState {
   pointerId: number;
   startY: number;
@@ -40,6 +48,9 @@ interface ColumnDragState {
   lastY: number;
   lastTime: number;
   velocity: number;
+  frame: number | null;
+  previousSnap: string;
+  samples: PointerSample[];
 }
 
 interface ColumnAnimation {
@@ -54,7 +65,26 @@ const suppressColumnClick = new WeakMap<HTMLElement, boolean>();
 
 const getDaysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate();
 
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
+
 const clampIndex = (index: number, length: number) => Math.max(0, Math.min(index, length - 1));
+
+const getPointerVelocity = (samples: PointerSample[], now: number) => {
+  const recent = samples.filter(sample => now - sample.time <= MOMENTUM_SAMPLE_WINDOW);
+  if (recent.length < 2) return 0;
+  const first = recent[0];
+  const last = recent[recent.length - 1];
+  const elapsed = last.time - first.time;
+  if (elapsed <= 0) return 0;
+  return (first.y - last.y) / elapsed;
+};
+
+const cancelDragFrame = (column: HTMLElement) => {
+  const drag = columnDragState.get(column);
+  if (!drag || drag.frame === null) return;
+  cancelAnimationFrame(drag.frame);
+  drag.frame = null;
+};
 
 const stopColumnAnimation = (column: HTMLElement) => {
   const animation = columnAnimation.get(column);
@@ -256,11 +286,11 @@ const MDateTimePicker = ({
     close();
   };
 
-  const lockColumn = (column: HTMLElement) => {
+  const lockColumn = (column: HTMLElement, duration = 300) => {
     column.dataset.locked = 'true';
     window.setTimeout(() => {
       delete column.dataset.locked;
-    }, 300);
+    }, duration);
   };
 
   const syncColumnToScroll = (part: PickerPart, options: PickerOption[], column: HTMLElement) => {
@@ -275,18 +305,32 @@ const MDateTimePicker = ({
     part: PickerPart,
     options: PickerOption[],
     column: HTMLElement,
-    targetIndex: number
+    targetIndex: number,
+    duration = PICKER_SCROLL_DURATION,
+    restoreSnap?: string
   ) => {
     stopColumnAnimation(column);
-    const previousSnap = column.style.scrollSnapType;
+    const previousSnap = restoreSnap ?? column.style.scrollSnapType;
     const from = column.scrollTop;
     const to = targetIndex * ITEM_HEIGHT;
     let startTime: number | null = null;
     column.style.scrollSnapType = 'none';
 
+    const finish = () => {
+      column.scrollTop = to;
+      syncColumnToScroll(part, options, column);
+      column.style.scrollSnapType = previousSnap;
+      columnAnimation.delete(column);
+    };
+
+    if (Math.abs(to - from) < 0.5) {
+      finish();
+      return;
+    }
+
     const step = (now: number) => {
       if (startTime === null) startTime = now;
-      const progress = Math.min(1, (now - startTime) / PICKER_SCROLL_DURATION);
+      const progress = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
       column.scrollTop = from + (to - from) * eased;
       syncColumnToScroll(part, options, column);
@@ -295,10 +339,7 @@ const MDateTimePicker = ({
         columnAnimation.set(column, { frame: requestAnimationFrame(step), previousSnap });
         return;
       }
-      column.scrollTop = to;
-      syncColumnToScroll(part, options, column);
-      column.style.scrollSnapType = previousSnap;
-      columnAnimation.delete(column);
+      finish();
     };
 
     columnAnimation.set(column, { frame: requestAnimationFrame(step), previousSnap });
@@ -313,14 +354,21 @@ const MDateTimePicker = ({
   const handleColumnPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     const column = event.currentTarget;
+    cancelDragFrame(column);
     stopColumnAnimation(column);
+    const previousSnap = column.style.scrollSnapType;
+    column.style.scrollSnapType = 'none';
+    const now = performance.now();
     columnDragState.set(column, {
       pointerId: event.pointerId,
       startY: event.clientY,
       startScrollTop: column.scrollTop,
       lastY: event.clientY,
-      lastTime: performance.now(),
-      velocity: 0
+      lastTime: now,
+      velocity: 0,
+      frame: null,
+      previousSnap,
+      samples: [{ y: event.clientY, time: now }]
     });
     column.dataset.dragging = 'true';
     try {
@@ -338,14 +386,25 @@ const MDateTimePicker = ({
       const now = performance.now();
       const elapsed = Math.max(1, now - drag.lastTime);
       const instantVelocity = (drag.lastY - event.clientY) / elapsed;
-      drag.velocity = drag.velocity * 0.7 + instantVelocity * 0.3;
+      drag.velocity = drag.velocity * 0.6 + instantVelocity * 0.4;
+      drag.samples.push({ y: event.clientY, time: now });
+      while (drag.samples.length > 2 && now - drag.samples[0].time > MOMENTUM_SAMPLE_WINDOW) {
+        drag.samples.shift();
+      }
       drag.lastY = event.clientY;
       drag.lastTime = now;
 
-      const maxScroll = Math.max(0, column.scrollHeight - column.clientHeight);
-      const deltaY = drag.startY - event.clientY;
-      column.scrollTop = Math.max(0, Math.min(maxScroll, drag.startScrollTop + deltaY));
-      syncColumnToScroll(part, options, column);
+      const pointerId = event.pointerId;
+      if (drag.frame !== null) return;
+      drag.frame = requestAnimationFrame(() => {
+        const current = columnDragState.get(column);
+        if (!current || current.pointerId !== pointerId) return;
+        current.frame = null;
+        const maxScroll = Math.max(0, column.scrollHeight - column.clientHeight);
+        const deltaY = current.startY - current.lastY;
+        column.scrollTop = clamp(current.startScrollTop + deltaY, 0, maxScroll);
+        syncColumnToScroll(part, options, column);
+      });
     };
 
   const handleColumnPointerEnd = (part: PickerPart, options: PickerOption[]) =>
@@ -353,6 +412,11 @@ const MDateTimePicker = ({
       const column = event.currentTarget;
       const drag = columnDragState.get(column);
       if (!drag || drag.pointerId !== event.pointerId) return;
+      cancelDragFrame(column);
+
+      const maxScroll = Math.max(0, column.scrollHeight - column.clientHeight);
+      column.scrollTop = clamp(drag.startScrollTop + drag.startY - drag.lastY, 0, maxScroll);
+      syncColumnToScroll(part, options, column);
       columnDragState.delete(column);
       delete column.dataset.dragging;
 
@@ -361,12 +425,23 @@ const MDateTimePicker = ({
         window.setTimeout(() => suppressColumnClick.delete(column), 50);
       }
 
-      const velocity = Math.max(-MAX_SCROLL_VELOCITY, Math.min(MAX_SCROLL_VELOCITY, drag.velocity));
+      const now = performance.now();
+      const sampledVelocity = getPointerVelocity(drag.samples, now);
+      const velocity = clamp(
+        drag.samples.length > 1 ? sampledVelocity : drag.velocity,
+        -MAX_SCROLL_VELOCITY,
+        MAX_SCROLL_VELOCITY
+      );
       const projectedScroll = column.scrollTop + velocity * MOMENTUM_DURATION;
       const rawIndex = clampIndex(Math.round(projectedScroll / ITEM_HEIGHT), options.length);
       const index = findEnabledIndex(options, rawIndex);
-      lockColumn(column);
-      animateColumnScroll(part, options, column, index);
+      const duration = clamp(
+        MIN_INERTIA_DURATION + Math.abs(projectedScroll - column.scrollTop) * 0.6,
+        MIN_INERTIA_DURATION,
+        MAX_INERTIA_DURATION
+      );
+      lockColumn(column, duration + 60);
+      animateColumnScroll(part, options, column, index, duration, drag.previousSnap);
 
       try {
         if (column.hasPointerCapture(event.pointerId)) {
