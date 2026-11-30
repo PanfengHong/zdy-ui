@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Icon } from '../../components/pc';
+import { Button, Icon, Tabs, Tag } from '../../components/pc';
+import { highlightCode } from '../Components/highlightCode';
 import {
   designMenuGroups,
   getNonInfoGroups,
@@ -48,14 +49,27 @@ export default function App() {
   );
 }`;
 
+const pcUsageHtml = highlightCode(pcUsageCode);
+const mobileUsageHtml = highlightCode(mobileUsageCode);
+
+const renderInstallLine = (line: string, index: number) => {
+  if (line.startsWith('#')) {
+    return <span key={index} className="home-terminal-comment">{line}</span>;
+  }
+  if (!line) {
+    return <span key={index} className="home-terminal-empty">{'\u00a0'}</span>;
+  }
+  return <span key={index} className="home-terminal-command">{line}</span>;
+};
+
 const pcGroups = getNonInfoGroups();
 const componentCount = pcGroups.reduce((sum, group) => sum + group.items.length, 0);
 
 const HomePage = () => {
   const [guideTab, setGuideTab] = useState<'pc' | 'mobile'>('pc');
 
-  const openMobileGuide = () => {
-    setGuideTab('mobile');
+  const openGuide = (tab: 'pc' | 'mobile') => {
+    setGuideTab(tab);
     document.getElementById('home-guide')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -67,10 +81,15 @@ const HomePage = () => {
         <div className="home-hero-deco home-hero-deco-2" />
         <div className="home-hero-grid" />
         <div className="home-hero-inner">
-          <span className="home-hero-badge">
-            <Icon type="confirm" size={14} />
+          <Tag
+            className="home-hero-badge"
+            color="blue"
+            icon={<Icon type="confirm" size={14} />}
+            shape="round"
+            size="large"
+          >
             v1.0 正式发布
-          </span>
+          </Tag>
           <h1 className="home-hero-title">
             Zdy <span className="highlight">Design</span>
           </h1>
@@ -108,18 +127,32 @@ const HomePage = () => {
               />
             </div>
             <div className="home-platform-info">
-              <span className="home-platform-badge">
-                <Icon type="monitor" size={14} color="currentColor" />
+              <Tag
+                className="home-platform-badge"
+                color="blue"
+                icon={<Icon type="monitor" size={14} color="currentColor" />}
+                shape="round"
+                size="default"
+              >
                 PC Library
-              </span>
+              </Tag>
               <h2>PC 端组件库</h2>
               <p className="home-platform-desc">
                 面向中后台与管理平台的桌面端组件集合，覆盖表格、表单、弹窗、导航等复杂交互场景，
                 适配大屏布局与高密度信息展示。
               </p>
               <div className="home-platform-actions">
-                <Link className="home-platform-primary" to="/components/overview">浏览 PC 组件</Link>
-                <Link className="home-platform-secondary" to="/design/introduction">设计规范</Link>
+                <Link to="/components/overview">
+                  <Button type="primary" shape="round" size="large">浏览 PC 组件</Button>
+                </Link>
+                <Button
+                  type="default"
+                  shape="round"
+                  size="large"
+                  onClick={() => openGuide('pc')}
+                >
+                  PC 端接入
+                </Button>
               </div>
               <div className="home-platform-meta">
                 <div className="home-platform-meta-item">
@@ -145,20 +178,32 @@ const HomePage = () => {
         <div className="home-section home-section--wide">
           <div className="home-platform home-platform--mobile">
             <div className="home-platform-info">
-              <span className="home-platform-badge">
-                <Icon type="smartphone" size={14} color="currentColor" />
+              <Tag
+                className="home-platform-badge"
+                color="cyan"
+                icon={<Icon type="smartphone" size={14} color="currentColor" />}
+                shape="round"
+                size="default"
+              >
                 Mobile Library
-              </span>
+              </Tag>
               <h2>移动端组件库</h2>
               <p className="home-platform-desc">
                 面向触屏场景独立实现的组件集合，与桌面端共享设计语言和 TypeScript 类型，
                 覆盖按钮、表单、反馈、展示等高频场景。
               </p>
               <div className="home-platform-actions">
-                <Link className="home-platform-primary" to="/components/overview?platform=mobile">浏览移动端组件</Link>
-                <button type="button" className="home-platform-secondary" onClick={openMobileGuide}>
+                <Link to="/components/overview?platform=mobile">
+                  <Button type="primary" shape="round" size="large">浏览移动端组件</Button>
+                </Link>
+                <Button
+                  type="default"
+                  shape="round"
+                  size="large"
+                  onClick={() => openGuide('mobile')}
+                >
                   移动端接入
-                </button>
+                </Button>
               </div>
               <div className="home-platform-meta">
                 <div className="home-platform-meta-item">
@@ -193,36 +238,43 @@ const HomePage = () => {
                 <Icon type="package" size={16} className="home-guide-icon" />
                 <span>第一步 · 安装依赖</span>
               </div>
-              <pre className="home-code-block"><code>{installCode}</code></pre>
+              <div className="home-terminal">
+                <div className="home-terminal-bar">
+                  <span className="home-terminal-dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="home-terminal-title">Terminal</span>
+                </div>
+                <pre className="home-code-block home-code-block--terminal">
+                  <code>{installCode.split('\n').map(renderInstallLine)}</code>
+                </pre>
+              </div>
             </div>
-            <div className="home-guide-card">
+            <div className="home-guide-card home-guide-card--usage">
               <div className="home-guide-card-header">
                 <Icon type="component" size={16} className="home-guide-icon" />
                 <span>第二步 · 引入使用</span>
-                <div className="home-guide-tabs" role="tablist" aria-label="切换 PC 端与移动端接入示例">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={guideTab === 'pc'}
-                    className={`home-guide-tab ${guideTab === 'pc' ? 'active' : ''}`}
-                    onClick={() => setGuideTab('pc')}
-                  >
-                    PC 端
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={guideTab === 'mobile'}
-                    className={`home-guide-tab ${guideTab === 'mobile' ? 'active' : ''}`}
-                    onClick={() => setGuideTab('mobile')}
-                  >
-                    移动端
-                  </button>
-                </div>
               </div>
-              <pre className="home-code-block">
-                <code>{guideTab === 'pc' ? pcUsageCode : mobileUsageCode}</code>
-              </pre>
+              <Tabs
+                className="home-guide-tabs"
+                size="small"
+                type="capsule"
+                activeKey={guideTab}
+                onChange={key => setGuideTab(key === 'mobile' ? 'mobile' : 'pc')}
+              >
+                <Tabs.TabPane tabKey="pc" title="PC 端">
+                  <pre className="home-code-block home-code-block--syntax">
+                    <code dangerouslySetInnerHTML={{ __html: pcUsageHtml }} />
+                  </pre>
+                </Tabs.TabPane>
+                <Tabs.TabPane tabKey="mobile" title="移动端">
+                  <pre className="home-code-block home-code-block--syntax">
+                    <code dangerouslySetInnerHTML={{ __html: mobileUsageHtml }} />
+                  </pre>
+                </Tabs.TabPane>
+              </Tabs>
             </div>
           </div>
           <div className="home-guide-footer">

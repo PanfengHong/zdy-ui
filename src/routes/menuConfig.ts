@@ -27,6 +27,8 @@ export const designMenuGroups: MenuGroup[] = [
       { id: 'spacing', label: '间距', icon: '📏', type: 'design', path: '/design/spacing' },
       { id: 'border', label: '边框', icon: '⬛', type: 'design', path: '/design/border' },
       { id: 'shadow', label: '阴影', icon: '🌑', type: 'design', path: '/design/shadow' },
+      { id: 'motion', label: '动效', icon: '✨', type: 'design', path: '/design/motion' },
+      { id: 'tokens', label: 'CSS 令牌', icon: '🎛️', type: 'design', path: '/design/tokens' },
     ],
   },
 ];

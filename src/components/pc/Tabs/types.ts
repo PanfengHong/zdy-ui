@@ -2,6 +2,7 @@ import React from 'react';
 import type { BaseComponentProps } from '../../../types';
 
 export type TabsType = 'default' | 'capsule' | 'pill';
+export type TabsSize = 'default' | 'small';
 
 export interface TabPaneProps extends BaseComponentProps {
   tabKey: string;
@@ -13,6 +14,7 @@ export interface TabPaneProps extends BaseComponentProps {
 
 export interface BaseTabsProps extends BaseComponentProps {
   type?: TabsType;
+  size?: TabsSize;
   activeKey?: string;
   defaultActiveKey?: string;
   onChange?: (key: string) => void;

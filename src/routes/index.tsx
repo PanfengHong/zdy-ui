@@ -10,6 +10,8 @@ import DesignTypographyPage from '../pages/Design/Typography';
 import DesignSpacingPage from '../pages/Design/Spacing';
 import DesignBorderPage from '../pages/Design/Border';
 import DesignShadowPage from '../pages/Design/Shadow';
+import DesignMotionPage from '../pages/Design/Motion';
+import DesignTokensPage from '../pages/Design/Tokens';
 import OverviewPage from '../pages/Components/Overview/Overview';
 import PlatformSwitch from '../pages/Components/PlatformSwitch/PlatformSwitch';
 import ChangelogPage from '../pages/Changelog';
@@ -309,6 +311,8 @@ const AppRoutes = () => {
         <Route path="/design/spacing" element={<DesignSpacingPage />} />
         <Route path="/design/border" element={<DesignBorderPage />} />
         <Route path="/design/shadow" element={<DesignShadowPage />} />
+        <Route path="/design/motion" element={<DesignMotionPage />} />
+        <Route path="/design/tokens" element={<DesignTokensPage />} />
       </Route>
 
       {/* 更新日志 - 独立页面 */}

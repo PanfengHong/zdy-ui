@@ -63,6 +63,7 @@ const Tag: React.FC<TagProps> = ({
   bordered = true,
   icon,
   size = 'default',
+  shape = 'default',
   onClick,
   onClose,
   onChange,
@@ -98,7 +99,14 @@ const Tag: React.FC<TagProps> = ({
     };
   } else if (color) {
     if (isPresetColor(color)) {
+      const conf = PRESET_COLORS[color];
       tagClass = `zdy-tag--color-${color}`;
+      tagStyle = {
+        backgroundColor: conf.bg,
+        borderColor: conf.border,
+        color: conf.text,
+        ...style
+      };
     } else if (isCssColor(color)) {
       // 自定义 CSS 颜色：文字用该色，背景用淡色
       tagStyle = {
@@ -114,6 +122,7 @@ const Tag: React.FC<TagProps> = ({
     'zdy-tag',
     tagClass,
     `zdy-tag--size-${size}`,
+    `zdy-tag--shape-${shape}`,
     {
       'zdy-tag--bordered': bordered,
       'zdy-tag--closable': closable,
@@ -145,6 +154,10 @@ const CheckableTag: React.FC<CheckableTagProps> = ({
   children,
   checked: controlledChecked,
   defaultChecked = false,
+  size = 'default',
+  shape = 'default',
+  role,
+  'aria-selected': ariaSelected,
   onChange,
   onClick,
   className = '',
@@ -165,6 +178,8 @@ const CheckableTag: React.FC<CheckableTagProps> = ({
   const classes = classNames(
     'zdy-tag',
     'zdy-tag-checkable',
+    `zdy-tag--size-${size}`,
+    `zdy-tag--shape-${shape}`,
     { 'zdy-tag-checkable--checked': checked },
     className
   );
@@ -173,6 +188,8 @@ const CheckableTag: React.FC<CheckableTagProps> = ({
     <span
       className={classes}
       style={style}
+      role={role}
+      aria-selected={ariaSelected}
       onClick={handleClick}
     >
       {children}

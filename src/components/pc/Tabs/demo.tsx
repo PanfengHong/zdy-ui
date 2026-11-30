@@ -93,6 +93,7 @@ const tabsDemo: DemoConfig = {
   ],
   api: [
     { prop: 'type', desc: '标签页类型', type: "'default' | 'capsule' | 'pill'", default: 'default' },
+    { prop: 'size', desc: '标签页尺寸', type: "'default' | 'small'", default: 'default' },
     { prop: 'activeKey', desc: '当前激活标签的 key', type: 'string', default: '-' },
     { prop: 'defaultActiveKey', desc: '默认激活标签的 key', type: 'string', default: '-' },
     { prop: 'onChange', desc: '切换标签回调', type: 'function(key)', default: '-' },

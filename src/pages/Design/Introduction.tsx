@@ -1,3 +1,17 @@
+import { highlightCode } from '../Components/highlightCode';
+
+const usageCode = `import { Button, Input } from 'zdy-design';
+
+export default function App() {
+  return (
+    <>
+      <Input placeholder="请输入" />
+      <Button type="primary">开始使用</Button>
+    </>
+  );
+}`;
+const usageHtml = highlightCode(usageCode);
+
 const DesignIntroductionPage = () => {
   return (
     <section className="design-section">
@@ -17,10 +31,21 @@ const DesignIntroductionPage = () => {
         </ul>
 
         <h3>快速开始</h3>
-        <pre className="design-code">
-{`npm install zdy-design
-
-import { Button, Input } from 'zdy-design';`}
+        <div className="design-terminal">
+          <div className="design-terminal-bar">
+            <span className="design-terminal-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="design-terminal-title">Terminal</span>
+          </div>
+          <pre className="design-code design-code--terminal">
+            <code><span className="design-terminal-command">npm install zdy-design</span></code>
+          </pre>
+        </div>
+        <pre className="design-code design-code--syntax">
+          <code dangerouslySetInnerHTML={{ __html: usageHtml }} />
         </pre>
       </div>
     </section>

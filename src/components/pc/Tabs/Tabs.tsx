@@ -10,6 +10,7 @@ const Tabs: React.FC<BaseTabsProps> & {
   TabPane: React.FC<TabPaneProps>;
 } = ({
   type = 'default',
+  size = 'default',
   activeKey,
   defaultActiveKey,
   onChange,
@@ -68,7 +69,7 @@ const Tabs: React.FC<BaseTabsProps> & {
     const observer = new ResizeObserver(update);
     observer.observe(wrap);
     return () => observer.disconnect();
-  }, [activeKeyFinal, type, tabs.length]);
+  }, [activeKeyFinal, type, size, tabs.length]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>, key: string) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -80,7 +81,12 @@ const Tabs: React.FC<BaseTabsProps> & {
   };
 
   return (
-    <div className={classNames('zdy-tabs', `zdy-tabs--${type}`, className)} style={style}>
+    <div
+      className={classNames('zdy-tabs', `zdy-tabs--${type}`, className, {
+        [`zdy-tabs--${size}`]: size !== 'default'
+      })}
+      style={style}
+    >
       <div className="zdy-tabs-nav">
         <div className="zdy-tabs-nav-wrap" ref={navWrapRef} role="tablist">
           <span
