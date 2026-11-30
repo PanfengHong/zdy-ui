@@ -1,4 +1,298 @@
 @import '../../../styles/variables.less';
+
+@mobile-steps-icon-size: 24px;
+@mobile-steps-icon-size-sm: 20px;
+@mobile-steps-color-wait: var(--zdy-text-color-quaternary);
+@mobile-steps-color-process: @primary-color;
+@mobile-steps-color-finish: @primary-color;
+@mobile-steps-color-error: var(--zdy-color-danger);
+
 .zdy-mobile-steps {
-  // 组件样式
+  display: flex;
+  width: 100%;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  -webkit-tap-highlight-color: transparent;
+
+  &--horizontal {
+    flex-direction: row;
+  }
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &--small {
+    .zdy-mobile-steps-item-icon {
+      width: @mobile-steps-icon-size-sm;
+      height: @mobile-steps-icon-size-sm;
+      font-size: 12px;
+    }
+
+    .zdy-mobile-steps-item-title {
+      font-size: @mobile-font-size-small;
+    }
+
+    .zdy-mobile-steps-item-description {
+      font-size: @mobile-font-size-small;
+    }
+  }
+
+  // ======== 横向步骤 ========
+  &--horizontal {
+    .zdy-mobile-steps-item {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      min-height: 56px;
+      padding: 0 2px;
+      text-align: center;
+    }
+
+    .zdy-mobile-steps-item-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 56px;
+    }
+
+    .zdy-mobile-steps-item-content {
+      width: 100%;
+      min-width: 0;
+      margin-top: 4px;
+    }
+
+    .zdy-mobile-steps-item-tail {
+      position: absolute;
+      top: (@mobile-steps-icon-size / 2);
+      left: calc(50% + @mobile-steps-icon-size / 2 + 4px);
+      right: calc(-50% + @mobile-steps-icon-size / 2 + 4px);
+      height: 1px;
+      background-color: @border-color-split;
+      pointer-events: none;
+      transition: background-color 0.3s ease;
+    }
+
+    &.zdy-mobile-steps--small .zdy-mobile-steps-item-tail {
+      top: (@mobile-steps-icon-size-sm / 2);
+      left: calc(50% + @mobile-steps-icon-size-sm / 2 + 4px);
+      right: calc(-50% + @mobile-steps-icon-size-sm / 2 + 4px);
+    }
+  }
+
+  // ======== 纵向步骤 ========
+  &--vertical {
+    .zdy-mobile-steps-item {
+      position: relative;
+      display: block;
+      min-height: 56px;
+      padding-bottom: 12px;
+    }
+
+    .zdy-mobile-steps-item-container {
+      display: flex;
+      align-items: flex-start;
+      min-height: 44px;
+    }
+
+    .zdy-mobile-steps-item-content {
+      flex: 1;
+      min-width: 0;
+      margin-left: 8px;
+      padding-top: 2px;
+    }
+
+    .zdy-mobile-steps-item-tail {
+      position: absolute;
+      top: @mobile-steps-icon-size;
+      bottom: 0;
+      left: (@mobile-steps-icon-size / 2);
+      width: 1px;
+      background-color: @border-color-split;
+      pointer-events: none;
+      transition: background-color 0.3s ease;
+    }
+
+    &.zdy-mobile-steps--small .zdy-mobile-steps-item-tail {
+      top: @mobile-steps-icon-size-sm;
+      left: (@mobile-steps-icon-size-sm / 2);
+    }
+  }
+
+  // ======== 标签位置 ========
+  &--label-horizontal {
+    .zdy-mobile-steps-item-container {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .zdy-mobile-steps-item-content {
+      margin-top: 0;
+      margin-left: 8px;
+      text-align: left;
+    }
+  }
+
+  // ======== 步骤项 ========
+  &-item {
+    &-icon {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: @mobile-steps-icon-size;
+      height: @mobile-steps-icon-size;
+      border: 1px solid @mobile-steps-color-wait;
+      border-radius: 50%;
+      background-color: var(--zdy-bg-container, #fff);
+      color: @mobile-steps-color-wait;
+      font-size: @mobile-font-size-small;
+      line-height: 1;
+      transition: all 0.3s ease;
+    }
+
+    &-title {
+      display: block;
+      overflow: hidden;
+      color: @text-color;
+      font-size: @mobile-font-size-base;
+      font-weight: 500;
+      line-height: 1.4;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+
+    &-description {
+      display: block;
+      overflow: hidden;
+      margin-top: 2px;
+      color: @text-color-secondary;
+      font-size: @mobile-font-size-small;
+      line-height: 1.4;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &--wait {
+      .zdy-mobile-steps-item-icon {
+        border-color: @border-color-split;
+        color: @text-color-secondary;
+      }
+
+      .zdy-mobile-steps-item-title {
+        color: @text-color-secondary;
+      }
+    }
+
+    &--process {
+      .zdy-mobile-steps-item-icon {
+        border-color: @mobile-steps-color-process;
+        background-color: @mobile-steps-color-process;
+        color: var(--zdy-color-white, #fff);
+      }
+
+      .zdy-mobile-steps-item-title {
+        color: @text-color;
+        font-weight: 600;
+      }
+    }
+
+    &--finish {
+      .zdy-mobile-steps-item-icon {
+        border-color: @mobile-steps-color-finish;
+        color: @mobile-steps-color-finish;
+      }
+    }
+
+    &--error {
+      .zdy-mobile-steps-item-icon {
+        border-color: @mobile-steps-color-error;
+        color: @mobile-steps-color-error;
+      }
+
+      .zdy-mobile-steps-item-title {
+        color: @mobile-steps-color-error;
+      }
+    }
+
+    &--finish + .zdy-mobile-steps-item--finish,
+    &--finish + .zdy-mobile-steps-item--process,
+    &--finish + .zdy-mobile-steps-item--wait,
+    &--process + .zdy-mobile-steps-item--finish,
+    &--process + .zdy-mobile-steps-item--process {
+      .zdy-mobile-steps-item-tail {
+        background-color: @mobile-steps-color-finish;
+      }
+    }
+
+    &--custom-icon {
+      .zdy-mobile-steps-item-icon {
+        width: auto;
+        height: auto;
+        border: none;
+        background: transparent;
+        font-size: @mobile-steps-icon-size;
+      }
+    }
+
+    &--clickable {
+      cursor: pointer;
+      outline: none;
+
+      &:focus-visible .zdy-mobile-steps-item-icon {
+        box-shadow: 0 0 0 3px @primary-color-light;
+      }
+    }
+
+    &--disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+  }
+
+  // ======== 图标与进度 ========
+  &-icon-svg {
+    display: block;
+    font-size: 14px;
+  }
+
+  &-progress {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    line-height: 1;
+
+    &-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      color: @text-color-secondary;
+      font-size: 9px;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  // ======== 导航模式 ========
+  &--navigation.zdy-mobile-steps--horizontal {
+    .zdy-mobile-steps-item {
+      min-height: 52px;
+      padding: 8px 2px;
+    }
+
+    .zdy-mobile-steps-item-tail::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-left: 5px solid @border-color-split;
+      border-top: 3px solid transparent;
+      border-bottom: 3px solid transparent;
+    }
+  }
 }

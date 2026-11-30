@@ -34,6 +34,8 @@ import MTagDemo from './MTag/demo';
 import MMenuDemo from './MMenu/demo';
 import MCollapseDemo from './MCollapse/demo';
 import MEmptyDemo from './MEmpty/demo';
+import MIntroDemo from './MIntro/demo';
+import MStepsDemo from './MSteps/demo';
 
 // 各移动端组件 demo 配置的统一注册表
 export const mobileDemoConfigs: Record<string, DemoConfig> = {
@@ -70,5 +72,7 @@ export const mobileDemoConfigs: Record<string, DemoConfig> = {
   MTag: MTagDemo,
   MMenu: MMenuDemo,
   MCollapse: MCollapseDemo,
-  MEmpty: MEmptyDemo
+  MEmpty: MEmptyDemo,
+  MIntro: MIntroDemo,
+  MSteps: MStepsDemo
 };
