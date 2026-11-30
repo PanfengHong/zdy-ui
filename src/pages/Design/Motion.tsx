@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Button, Carousel, Collapse, Dialog, Loading } from '../../components/pc';
+import { Button, Carousel, Collapse, Loading, Table } from '../../components/pc';
+import type { TableColumn, TableRecord } from '../../components/pc/Table/types';
+import MDateTimePicker from '../../components/mobile/MDateTimePicker/MDateTimePicker';
 import MSwipeAction from '../../components/mobile/MSwipeAction/MSwipeAction';
 
 type DemoTabsEffect = 'slide' | 'fade' | 'stack';
@@ -11,28 +13,19 @@ interface MotionSpecRow {
   easing: string;
 }
 
+const motionColumns: TableColumn[] = [
+  { title: '组件', dataIndex: 'name', width: 140 },
+  { title: '动效', dataIndex: 'effect' },
+  { title: '时长', dataIndex: 'duration', width: 130 },
+  { title: '缓动 / 曲线', dataIndex: 'easing', render: value => <code>{String(value)}</code> }
+];
+
+const toMotionRecords = (rows: MotionSpecRow[]): TableRecord[] =>
+  rows.map((row, index) => ({ ...row, key: `${row.name}-${index}` }));
+
 const MotionSpec = ({ rows }: { rows: MotionSpecRow[] }) => (
   <div className="motion-table-wrap">
-    <table className="motion-table">
-      <thead>
-        <tr>
-          <th>组件</th>
-          <th>动效</th>
-          <th>时长</th>
-          <th>缓动 / 曲线</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(row => (
-          <tr key={row.name}>
-            <td>{row.name}</td>
-            <td>{row.effect}</td>
-            <td>{row.duration}</td>
-            <td><code>{row.easing}</code></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <Table columns={motionColumns} dataSource={toMotionRecords(rows)} bordered={false} />
   </div>
 );
 
@@ -55,6 +48,12 @@ const swipeSpecs: MotionSpecRow[] = [
   { name: 'MSwipeAction', effect: '操作项背景色反馈', duration: '0.2s', easing: 'ease' },
 ];
 
+const pickerSpecs: MotionSpecRow[] = [
+  { name: 'MDateTimePicker', effect: '拖拽时滚轮列关闭吸附并随指针平滑滚动', duration: '实时', easing: 'scroll-snap-type: none' },
+  { name: 'MDateTimePicker', effect: '松手按采样速度继续滚动并吸附到选项', duration: '0.22–0.52s', easing: 'easeOutCubic' },
+  { name: 'MDateTimePicker', effect: '选项透明度按距选中项距离渐变', duration: '随滚动实时', easing: '—' },
+];
+
 const feedbackSpecs: MotionSpecRow[] = [
   { name: 'Carousel', effect: 'slide / fade 切换', duration: '0.5s', easing: 'ease' },
   { name: 'Carousel', effect: 'stack 3D 堆叠', duration: '0.5s', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
@@ -69,7 +68,7 @@ const carouselSlides = [
 ];
 
 const DesignMotionPage = () => {
-  const [dialogVisible, setDialogVisible] = useState(false);
+  const [dialogReplayKey, setDialogReplayKey] = useState(0);
   const [effect, setEffect] = useState<DemoTabsEffect>('slide');
 
   return (
@@ -105,35 +104,22 @@ const DesignMotionPage = () => {
           <div className="motion-demo-head">
             <div>
               <h4>Dialog 展示动效</h4>
-              <p>点击按钮查看进场动画，关闭后再次打开可重复播放。</p>
+              <p>点击“重新播放”，观察下方示意弹框再次执行进场动画。</p>
             </div>
-            <Button type="primary" onClick={() => setDialogVisible(true)}>打开弹框</Button>
+            <Button type="primary" onClick={() => setDialogReplayKey(key => key + 1)}>重新播放</Button>
           </div>
           <div className="motion-demo-stage motion-demo-stage--dialog">
-            <div className="motion-dialog-preview">
+            <div className="motion-dialog-preview" key={dialogReplayKey}>
               <div className="motion-dialog-preview-header">对话框标题</div>
               <div className="motion-dialog-preview-body">opacity 0 → 1，translateY(-20px) → 0</div>
             </div>
           </div>
           <MotionSpec rows={dialogSpecs} />
           <p className="motion-note">
-            注意：PC Dialog 当前按 visible 直接挂载 / 卸载，遮罩上的 transition 不会播放退场；
-            MDialog 使用 --closing 类名配合延迟卸载，提供完整的进出场动画。
+            注意：这里用示意弹框回放进场动画；PC Dialog 当前按 visible 直接挂载 / 卸载，
+            遮罩上的 transition 不会播放退场；MDialog 使用 --closing 类名配合延迟卸载，提供完整的进出场动画。
           </p>
         </div>
-        <Dialog
-          title="动效演示"
-          visible={dialogVisible}
-          onClose={() => setDialogVisible(false)}
-          footer={
-            <>
-              <Button onClick={() => setDialogVisible(false)}>取消</Button>
-              <Button type="primary" onClick={() => setDialogVisible(false)}>确认</Button>
-            </>
-          }
-        >
-          弹框以 0.3s ease 淡入并向下位移 20px，建立清晰的层级关系。
-        </Dialog>
 
         <h3>展开与收起</h3>
         <p>
@@ -148,22 +134,24 @@ const DesignMotionPage = () => {
             </div>
           </div>
           <div className="motion-demo-stage">
-            <Collapse defaultActiveKey={['1']}>
-              <Collapse.Panel panelKey="1" header="展开：高度 0 → scrollHeight">
-                内容高度从 0 过渡到实际内容高度，箭头同步旋转 90°。
-              </Collapse.Panel>
-              <Collapse.Panel panelKey="2" header="收起：scrollHeight → 0">
-                收起时先固定当前高度，双帧后置 0，动画结束再隐藏内容。
-              </Collapse.Panel>
-            </Collapse>
+            <div className="motion-collapse-demo">
+              <Collapse defaultActiveKey={['1']}>
+                <Collapse.Panel panelKey="1" header="展开：高度 0 → scrollHeight">
+                  内容高度从 0 过渡到实际内容高度，箭头同步旋转 90°。
+                </Collapse.Panel>
+                <Collapse.Panel panelKey="2" header="收起：scrollHeight → 0">
+                  收起时先固定当前高度，双帧后置 0，动画结束再隐藏内容。
+                </Collapse.Panel>
+              </Collapse>
+            </div>
           </div>
           <MotionSpec rows={collapseSpecs} />
         </div>
 
         <h3>手势与位移</h3>
         <p>
-          滑动操作是组件库中唯一由手势直接驱动的动效：拖动时禁用 transition，让内容严格跟手；
-          松手后再用吸附动画回到展开或收起位置。
+          滑动操作与日期时间选择器都由手势直接驱动：拖动时关闭过渡或吸附，让内容严格跟手；
+          松手后再用吸附动画回到目标位置，并保留一段符合速度的惯性。
         </p>
         <div className="motion-demo-card">
           <div className="motion-demo-head">
@@ -173,7 +161,7 @@ const DesignMotionPage = () => {
             </div>
           </div>
           <div className="motion-demo-stage">
-            <div className="motion-phone">
+            <div className="motion-floating-panel">
               <MSwipeAction
                 actions={[
                   { key: 'read', text: '标为已读' },
@@ -194,6 +182,21 @@ const DesignMotionPage = () => {
             </div>
           </div>
           <MotionSpec rows={swipeSpecs} />
+        </div>
+
+        <div className="motion-demo-card">
+          <div className="motion-demo-head">
+            <div>
+              <h4>MDateTimePicker 拖拽动效</h4>
+              <p>在滚轮列上按住并拖动，松手后观察惯性吸附与透明度渐变。</p>
+            </div>
+          </div>
+          <div className="motion-demo-stage">
+            <div className="motion-floating-panel motion-floating-panel--picker">
+              <MDateTimePicker inline defaultOpen showTime={false} />
+            </div>
+          </div>
+          <MotionSpec rows={pickerSpecs} />
         </div>
 
         <h3>切换与反馈</h3>

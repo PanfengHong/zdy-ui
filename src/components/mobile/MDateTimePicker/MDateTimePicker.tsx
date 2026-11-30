@@ -20,13 +20,52 @@ import './MDateTimePicker.less';
 const ANIMATION_DURATION = 220;
 const ITEM_HEIGHT = 44;
 const YEAR_RANGE = 20;
-const PICKER_SCROLL_DURATION = 260;
-const MOMENTUM_SAMPLE_WINDOW = 120;
-const MOMENTUM_DURATION = 360;
-const MAX_SCROLL_VELOCITY = 2.4;
-const MIN_INERTIA_DURATION = 220;
-const MAX_INERTIA_DURATION = 520;
-const DRAG_CLICK_THRESHOLD = 4;
+
+interface PickerDragConfig {
+  /** 跟手位移倍率：1 为 1:1，越大越灵敏 */
+  dragSensitivity: number;
+  /** 松手速度采样窗口，单位 ms */
+  sampleWindow: number;
+  /** 惯性强度倍率：越大松手后滚得越远 */
+  momentumIntensity: number;
+  /** 惯性投影时长，单位 ms */
+  momentumDuration: number;
+  /** 速度上限，单位 px/ms */
+  maxVelocity: number;
+  /** 惯性动画时长下限，单位 ms */
+  minInertiaDuration: number;
+  /** 惯性动画时长上限，单位 ms */
+  maxInertiaDuration: number;
+  /** 惯性距离换算成动画时长的系数 */
+  inertiaDurationFactor: number;
+  /** 点击选项时的吸附动画时长，单位 ms */
+  snapDuration: number;
+  /** 判定为拖拽而非点击的位移阈值，单位 px */
+  clickThreshold: number;
+}
+
+// 滚轮拖拽灵敏度内部配置；只在此处调整，不对外暴露
+const PICKER_DRAG_CONFIG: PickerDragConfig = {
+  dragSensitivity: 1,
+  sampleWindow: 120,
+  momentumIntensity: 1,
+  momentumDuration: 360,
+  maxVelocity: 2.4,
+  minInertiaDuration: 220,
+  maxInertiaDuration: 520,
+  inertiaDurationFactor: 0.6,
+  snapDuration: 260,
+  clickThreshold: 4
+};
+
+const MIN_OPTION_OPACITY = 0.04;
+const OPTION_OPACITY_STEP = 0.38;
+const DISABLED_OPTION_OPACITY = 0.3;
+
+const getOptionOpacity = (distance: number, disabled?: boolean) => {
+  const opacity = Math.max(MIN_OPTION_OPACITY, 1 - distance * OPTION_OPACITY_STEP);
+  return disabled ? Math.min(opacity, DISABLED_OPTION_OPACITY) : opacity;
+};
 
 type PickerPart = 'year' | 'month' | 'day' | 'hour' | 'minute' | 'second';
 
@@ -70,7 +109,7 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 const clampIndex = (index: number, length: number) => Math.max(0, Math.min(index, length - 1));
 
 const getPointerVelocity = (samples: PointerSample[], now: number) => {
-  const recent = samples.filter(sample => now - sample.time <= MOMENTUM_SAMPLE_WINDOW);
+  const recent = samples.filter(sample => now - sample.time <= PICKER_DRAG_CONFIG.sampleWindow);
   if (recent.length < 2) return 0;
   const first = recent[0];
   const last = recent[recent.length - 1];
@@ -306,7 +345,7 @@ const MDateTimePicker = ({
     options: PickerOption[],
     column: HTMLElement,
     targetIndex: number,
-    duration = PICKER_SCROLL_DURATION,
+    duration = PICKER_DRAG_CONFIG.snapDuration,
     restoreSnap?: string
   ) => {
     stopColumnAnimation(column);
@@ -388,7 +427,7 @@ const MDateTimePicker = ({
       const instantVelocity = (drag.lastY - event.clientY) / elapsed;
       drag.velocity = drag.velocity * 0.6 + instantVelocity * 0.4;
       drag.samples.push({ y: event.clientY, time: now });
-      while (drag.samples.length > 2 && now - drag.samples[0].time > MOMENTUM_SAMPLE_WINDOW) {
+      while (drag.samples.length > 2 && now - drag.samples[0].time > PICKER_DRAG_CONFIG.sampleWindow) {
         drag.samples.shift();
       }
       drag.lastY = event.clientY;
@@ -401,7 +440,7 @@ const MDateTimePicker = ({
         if (!current || current.pointerId !== pointerId) return;
         current.frame = null;
         const maxScroll = Math.max(0, column.scrollHeight - column.clientHeight);
-        const deltaY = current.startY - current.lastY;
+        const deltaY = (current.startY - current.lastY) * PICKER_DRAG_CONFIG.dragSensitivity;
         column.scrollTop = clamp(current.startScrollTop + deltaY, 0, maxScroll);
         syncColumnToScroll(part, options, column);
       });
@@ -415,30 +454,33 @@ const MDateTimePicker = ({
       cancelDragFrame(column);
 
       const maxScroll = Math.max(0, column.scrollHeight - column.clientHeight);
-      column.scrollTop = clamp(drag.startScrollTop + drag.startY - drag.lastY, 0, maxScroll);
+      const deltaY = (drag.startY - drag.lastY) * PICKER_DRAG_CONFIG.dragSensitivity;
+      column.scrollTop = clamp(drag.startScrollTop + deltaY, 0, maxScroll);
       syncColumnToScroll(part, options, column);
       columnDragState.delete(column);
       delete column.dataset.dragging;
 
-      if (Math.abs(event.clientY - drag.startY) > DRAG_CLICK_THRESHOLD) {
+      if (Math.abs(event.clientY - drag.startY) > PICKER_DRAG_CONFIG.clickThreshold) {
         suppressColumnClick.set(column, true);
         window.setTimeout(() => suppressColumnClick.delete(column), 50);
       }
 
       const now = performance.now();
       const sampledVelocity = getPointerVelocity(drag.samples, now);
+      const rawVelocity = drag.samples.length > 1 ? sampledVelocity : drag.velocity;
       const velocity = clamp(
-        drag.samples.length > 1 ? sampledVelocity : drag.velocity,
-        -MAX_SCROLL_VELOCITY,
-        MAX_SCROLL_VELOCITY
+        rawVelocity * PICKER_DRAG_CONFIG.dragSensitivity * PICKER_DRAG_CONFIG.momentumIntensity,
+        -PICKER_DRAG_CONFIG.maxVelocity,
+        PICKER_DRAG_CONFIG.maxVelocity
       );
-      const projectedScroll = column.scrollTop + velocity * MOMENTUM_DURATION;
+      const projectedScroll = column.scrollTop + velocity * PICKER_DRAG_CONFIG.momentumDuration;
       const rawIndex = clampIndex(Math.round(projectedScroll / ITEM_HEIGHT), options.length);
       const index = findEnabledIndex(options, rawIndex);
       const duration = clamp(
-        MIN_INERTIA_DURATION + Math.abs(projectedScroll - column.scrollTop) * 0.6,
-        MIN_INERTIA_DURATION,
-        MAX_INERTIA_DURATION
+        PICKER_DRAG_CONFIG.minInertiaDuration
+          + Math.abs(projectedScroll - column.scrollTop) * PICKER_DRAG_CONFIG.inertiaDurationFactor,
+        PICKER_DRAG_CONFIG.minInertiaDuration,
+        PICKER_DRAG_CONFIG.maxInertiaDuration
       );
       lockColumn(column, duration + 60);
       animateColumnScroll(part, options, column, index, duration, drag.previousSnap);
@@ -541,9 +583,7 @@ const MDateTimePicker = ({
               <div className="zdy-mobile-datetimepicker-column-spacer" />
               {column.options.map((option, index) => {
                 const distance = activeIndex < 0 ? index : Math.abs(index - activeIndex);
-                const opacity = option.disabled
-                  ? 0.3
-                  : Math.max(0.28, 1 - distance * 0.18);
+                const opacity = getOptionOpacity(distance, option.disabled);
                 return (
                   <button
                     type="button"

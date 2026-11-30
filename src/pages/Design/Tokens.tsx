@@ -1,3 +1,5 @@
+import { Table } from '../../components/pc';
+import type { TableColumn, TableRecord } from '../../components/pc/Table/types';
 import { highlightCode } from '../Components/highlightCode';
 
 interface TokenRow {
@@ -15,33 +17,41 @@ interface SemanticRow {
   mapsTo: string;
 }
 
+const tokenColumns: TableColumn[] = [
+  {
+    title: '令牌',
+    dataIndex: 'name',
+    width: 240,
+    render: value => <code>{String(value)}</code>
+  },
+  {
+    title: '默认值',
+    dataIndex: 'value',
+    render: (value, record) => (
+      <span className="token-value">
+        {record.swatch ? <i className="token-swatch" style={{ background: String(record.swatch) }} /> : null}
+        <code>{String(value)}</code>
+      </span>
+    )
+  },
+  {
+    title: 'Less 别名',
+    dataIndex: 'alias',
+    render: value => (value ? <code>{String(value)}</code> : <span className="token-empty">—</span>)
+  },
+  {
+    title: '说明',
+    dataIndex: 'note',
+    render: value => String(value ?? '') || '—'
+  }
+];
+
+const toTokenRecords = (rows: TokenRow[]): TableRecord[] =>
+  rows.map(row => ({ ...row, key: row.name }));
+
 const TokenTable = ({ rows }: { rows: TokenRow[] }) => (
   <div className="token-table-wrap">
-    <table className="token-table">
-      <thead>
-        <tr>
-          <th>令牌</th>
-          <th>默认值</th>
-          <th>Less 别名</th>
-          <th>说明</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(row => (
-          <tr key={row.name}>
-            <td><code>{row.name}</code></td>
-            <td>
-              <span className="token-value">
-                {row.swatch && <i className="token-swatch" style={{ background: row.swatch }} />}
-                <code>{row.value}</code>
-              </span>
-            </td>
-            <td>{row.alias ? <code>{row.alias}</code> : <span className="token-empty">—</span>}</td>
-            <td>{row.note || '—'}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <Table columns={tokenColumns} dataSource={toTokenRecords(rows)} bordered={false} />
   </div>
 );
 
@@ -142,6 +152,15 @@ const semanticRows: SemanticRow[] = [
   { name: '--selected-bg-hover', light: 'rgba(24, 144, 255, 0.1)', dark: 'rgba(24, 144, 255, 0.1)', mapsTo: '选中态 hover' },
 ];
 
+const semanticColumns: TableColumn[] = [
+  { title: '语义变量', dataIndex: 'name', width: 220, render: value => <code>{String(value)}</code> },
+  { title: '亮色默认值', dataIndex: 'light', render: value => <code>{String(value)}</code> },
+  { title: '暗色值', dataIndex: 'dark', render: value => <code>{String(value)}</code> },
+  { title: '映射', dataIndex: 'mapsTo' }
+];
+
+const semanticRecords: TableRecord[] = semanticRows.map(row => ({ ...row, key: row.name }));
+
 const localTokens: TokenRow[] = [
   { name: '--zdy-mobile-grid-columns', value: 'columns', note: 'MGrid.tsx 内联设置，控制栅格列数' },
   { name: '--zdy-popover-arrow-x', value: 'number', note: 'Popover.tsx 内联设置，定位箭头' },
@@ -169,7 +188,7 @@ const readTokenHtml = highlightCode(readTokenCode);
 const DesignTokensPage = () => {
   return (
     <section className="design-section">
-      <h2>CSS 令牌</h2>
+      <h2>CSS</h2>
       <div className="design-content">
         <p>
           Zdy Design 的样式值通过分层令牌管理：基础语义变量负责主题切换，
@@ -226,26 +245,7 @@ const DesignTokensPage = () => {
           <code>.dark</code> 后，映射到 <code>--zdy-*</code> 的文本、背景和边框令牌会同步变化。
         </p>
         <div className="token-table-wrap">
-          <table className="token-table">
-            <thead>
-              <tr>
-                <th>语义变量</th>
-                <th>亮色默认值</th>
-                <th>暗色值</th>
-                <th>映射</th>
-              </tr>
-            </thead>
-            <tbody>
-              {semanticRows.map(row => (
-                <tr key={row.name}>
-                  <td><code>{row.name}</code></td>
-                  <td><code>{row.light}</code></td>
-                  <td><code>{row.dark}</code></td>
-                  <td>{row.mapsTo}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Table columns={semanticColumns} dataSource={semanticRecords} bordered={false} />
         </div>
 
         <h3>使用方式</h3>

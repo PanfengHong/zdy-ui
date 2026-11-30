@@ -1200,14 +1200,45 @@
   border-radius: 4px;
 }
 
-.motion-phone {
-  width: 320px;
+.motion-floating-panel--picker {
+  min-height: 300px;
+}
+
+.motion-floating-panel--picker .zdy-mobile-datetimepicker-trigger,
+.motion-floating-panel--picker .zdy-mobile-datetimepicker-mask,
+.motion-floating-panel--picker .zdy-mobile-datetimepicker-header,
+.motion-floating-panel--picker .zdy-mobile-datetimepicker-footer {
+  display: none;
+}
+
+.motion-floating-panel--picker .zdy-mobile-datetimepicker-root--inline {
+  position: static;
+}
+
+.motion-floating-panel--picker .zdy-mobile-datetimepicker-panel {
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+.motion-floating-panel--picker .zdy-mobile-datetimepicker-body {
+  overflow: visible;
+}
+
+.motion-collapse-demo {
+  width: 420px;
+  max-width: 100%;
+}
+
+.motion-floating-panel {
+  width: 360px;
   max-width: 100%;
   overflow: hidden;
   background: #fff;
-  border: 8px solid #1f2430;
-  border-radius: 28px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
 }
 
 .motion-swipe-cell {
@@ -1288,13 +1319,9 @@
   .motion-demo-head {
     flex-direction: column;
   }
-
-  .motion-phone {
-    width: 100%;
-  }
 }
 
-/* CSS 令牌页面 */
+/* CSS 页面 */
 .design-content h4 {
   margin: 24px 0 8px;
   color: #333;
