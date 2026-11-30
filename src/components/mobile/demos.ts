@@ -15,6 +15,7 @@ import MRadioDemo from './MRadio/demo';
 import MPaginationDemo from './MPagination/demo';
 import MSwitchDemo from './MSwitch/demo';
 import MSliderDemo from './MSlider/demo';
+import MRateDemo from './MRate/demo';
 import MUploadDemo from './MUpload/demo';
 import MTextareaDemo from './MTextarea/demo';
 import MDialogDemo from './MDialog/demo';
@@ -54,6 +55,7 @@ export const mobileDemoConfigs: Record<string, DemoConfig> = {
   MPagination: MPaginationDemo,
   MSwitch: MSwitchDemo,
   MSlider: MSliderDemo,
+  MRate: MRateDemo,
   MUpload: MUploadDemo,
   MTextarea: MTextareaDemo,
   MDialog: MDialogDemo,

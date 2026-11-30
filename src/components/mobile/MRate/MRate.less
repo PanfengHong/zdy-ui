@@ -1,4 +1,93 @@
 @import '../../../styles/variables.less';
+
 .zdy-mobile-rate {
-  // 组件样式
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: @text-color-secondary;
+  touch-action: manipulation;
+
+  &-star {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: @border-radius-sm;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background-color: transparent;
+      border-radius: inherit;
+      transition: background-color 0.2s ease;
+    }
+
+    &:active::before {
+      background-color: @background-color-hover;
+    }
+
+    &--active {
+      color: @warning-color;
+    }
+
+    &-content {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+    }
+
+    &-icon {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &-character {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: @mobile-font-size-large;
+    color: @text-color-secondary;
+
+    &--filled {
+      color: @warning-color;
+    }
+  }
+
+  &--small &-star-content {
+    width: 24px;
+    height: 24px;
+  }
+
+  &--large &-star-content {
+    width: 32px;
+    height: 32px;
+  }
+
+  &--disabled {
+    opacity: 0.6;
+
+    .zdy-mobile-rate-star {
+      cursor: not-allowed;
+
+      &:active::before {
+        background-color: transparent;
+      }
+    }
+  }
 }

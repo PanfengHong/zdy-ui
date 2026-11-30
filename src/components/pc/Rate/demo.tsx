@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import Rate from './Rate';

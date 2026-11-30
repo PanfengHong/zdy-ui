@@ -1,5 +1,8 @@
 import React from 'react';
 import type { BaseComponentProps } from '../../../types';
+import type { RateSize } from '../../shared/Rate/types';
+
+export type { RateSize } from '../../shared/Rate/types';
 
 export interface RateProps extends BaseComponentProps {
   count?: number;
@@ -9,7 +12,7 @@ export interface RateProps extends BaseComponentProps {
   allowClear?: boolean;
   disabled?: boolean;
   character?: React.ReactNode;
-  size?: 'small' | 'default' | 'large';
+  size?: RateSize;
   tooltips?: string[];
   onChange?: (value: number) => void;
   onHoverChange?: (value: number) => void;
