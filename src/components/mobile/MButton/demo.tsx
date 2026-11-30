@@ -35,6 +35,19 @@ const mButtonDemo: DemoConfig = {
         </div>
       )
     }
+  ],
+  api: [
+    { prop: 'type', desc: '按钮类型', type: "'primary' | 'default' | 'success' | 'info' | 'warning' | 'danger' | 'error' | 'text' | 'link'", default: "'default'" },
+    { prop: 'size', desc: '按钮尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
+    { prop: 'shape', desc: '按钮形状', type: "'default' | 'circle' | 'round'", default: "'default'" },
+    { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
+    { prop: 'loading', desc: '是否显示加载状态', type: 'boolean', default: 'false' },
+    { prop: 'prefix', desc: '按钮前置内容', type: 'ReactNode', default: '-' },
+    { prop: 'suffix', desc: '按钮后置内容', type: 'ReactNode', default: '-' },
+    { prop: 'onClick', desc: '点击回调', type: 'function(event)', default: '-' },
+    { prop: 'children', desc: '按钮内容', type: 'ReactNode', default: '-' },
+    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
+    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

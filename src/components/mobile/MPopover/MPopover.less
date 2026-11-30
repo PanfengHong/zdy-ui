@@ -1,4 +1,149 @@
 @import '../../../styles/variables.less';
+
+.zdy-mobile-popover-trigger {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  -webkit-tap-highlight-color: transparent;
+
+  &--disabled {
+    pointer-events: none;
+    opacity: 0.65;
+  }
+}
+
 .zdy-mobile-popover {
-  // 组件样式
+  position: fixed;
+  z-index: @z-index-tooltip;
+  box-sizing: border-box;
+  min-width: 180px;
+  max-width: calc(100vw - 16px);
+  padding: 12px 14px;
+  border: 1px solid @border-color-split;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+  color: @text-color;
+  font-size: @mobile-font-size-small;
+  line-height: 1.5;
+  animation: zdy-mobile-popover-fade-in 0.18s ease;
+
+  // 内联模式：相对触发器定位，用于手机预览容器
+  &--inline {
+    position: absolute;
+    max-width: min(280px, calc(100vw - 32px));
+  }
+
+  &--inline&--top {
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &--inline&--bottom {
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &--inline&--left {
+    top: 50%;
+    right: calc(100% + 8px);
+    transform: translateY(-50%);
+  }
+
+  &--inline&--right {
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translateY(-50%);
+  }
+}
+
+.zdy-mobile-popover-arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.zdy-mobile-popover--top .zdy-mobile-popover-arrow {
+  bottom: -6px;
+  left: 50%;
+  margin-left: -5px;
+  box-shadow: 1px 1px 0 @border-color-split;
+}
+
+.zdy-mobile-popover--bottom .zdy-mobile-popover-arrow {
+  top: -6px;
+  left: 50%;
+  margin-left: -5px;
+  box-shadow: -1px -1px 0 @border-color-split;
+}
+
+.zdy-mobile-popover--left .zdy-mobile-popover-arrow {
+  top: 50%;
+  right: -6px;
+  margin-top: -5px;
+  box-shadow: 1px -1px 0 @border-color-split;
+}
+
+.zdy-mobile-popover--right .zdy-mobile-popover-arrow {
+  top: 50%;
+  left: -6px;
+  margin-top: -5px;
+  box-shadow: -1px 1px 0 @border-color-split;
+}
+
+.zdy-mobile-popover-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding-right: 44px;
+  margin-bottom: 6px;
+}
+
+.zdy-mobile-popover-title {
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+}
+
+.zdy-mobile-popover-close {
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: @text-color-secondary;
+  cursor: pointer;
+  transform: translateY(-50%);
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background-color: var(--zdy-bg-hover);
+  }
+}
+
+.zdy-mobile-popover-content {
+  color: @text-color;
+  word-break: break-word;
+}
+
+@keyframes zdy-mobile-popover-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }

@@ -1,4 +1,188 @@
 @import '../../../styles/variables.less';
+
 .zdy-mobile-calendar {
-  // 组件样式
+  width: 100%;
+  overflow: hidden;
+  background: @background-color-hover;
+  border: 1px solid @border-color-split;
+  border-radius: @border-radius-lg;
+
+  &-header {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 56px;
+    padding: 0 8px;
+    background: #fff;
+    border-bottom: 1px solid @border-color-split;
+  }
+
+  &-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: @text-color;
+    background: transparent;
+    border: none;
+    border-radius: @border-radius-sm;
+    -webkit-tap-highlight-color: transparent;
+
+    &:active {
+      background: @background-color-hover;
+    }
+  }
+
+  &-title {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 4px;
+    color: @text-color;
+    font-size: @mobile-font-size-base;
+    font-weight: 600;
+    text-align: center;
+    background: transparent;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  &-today {
+    flex: none;
+    min-width: 56px;
+    height: 44px;
+    padding: 0 8px;
+    color: @primary-color;
+    font-size: @mobile-font-size-small;
+    background: transparent;
+    border: none;
+    border-radius: @border-radius-sm;
+    -webkit-tap-highlight-color: transparent;
+
+    &:active {
+      background: @primary-color-light;
+    }
+  }
+
+  &-body {
+    padding: 8px;
+  }
+
+  &-week-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    height: 36px;
+    align-items: center;
+    color: @text-color-secondary;
+    font-size: @mobile-font-size-small;
+    text-align: center;
+  }
+
+  &-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  &-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+    color: @text-color;
+    font-size: @mobile-font-size-base;
+    background: #fff;
+    border: 1px solid @border-color-split;
+    margin: -1px 0 0 -1px;
+    -webkit-tap-highlight-color: transparent;
+
+    &:active:not(&--disabled) {
+      background: @background-color-hover;
+    }
+
+    &-value {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+    }
+
+    &-extra {
+      color: @text-color-secondary;
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    &--other {
+      color: @text-color-disabled;
+    }
+
+    &--today &-value {
+      background: @primary-color;
+      color: #fff;
+    }
+
+    &--selected &-value {
+      color: @primary-color;
+      font-weight: 600;
+    }
+
+    // 今天同时被选中时保留蓝底白字，避免字体被同色圆圈遮挡
+    &--today&--selected &-value {
+      background: @primary-color;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    &--disabled {
+      color: @text-color-disabled;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  &-months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+
+  &-month {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 4px;
+    color: @text-color;
+    font-size: @mobile-font-size-base;
+    background: #fff;
+    border: 1px solid @border-color;
+    border-radius: @border-radius-sm;
+    -webkit-tap-highlight-color: transparent;
+
+    small {
+      color: @text-color-secondary;
+      font-size: 10px;
+    }
+
+    &:active {
+      border-color: @primary-color;
+    }
+
+    &--selected {
+      color: @primary-color;
+      background: @primary-color-light;
+      border-color: @primary-color;
+    }
+  }
 }

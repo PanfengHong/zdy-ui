@@ -37,6 +37,12 @@ import MCollapseDemo from './MCollapse/demo';
 import MEmptyDemo from './MEmpty/demo';
 import MIntroDemo from './MIntro/demo';
 import MStepsDemo from './MSteps/demo';
+import MCalendarDemo from './MCalendar/demo';
+import MColorPickerDemo from './MColorPicker/demo';
+import MDateTimePickerDemo from './MDateTimePicker/demo';
+import MFormDemo from './MForm/demo';
+import MPopoverDemo from './MPopover/demo';
+import MTreeDemo from './MTree/demo';
 
 // 各移动端组件 demo 配置的统一注册表
 export const mobileDemoConfigs: Record<string, DemoConfig> = {
@@ -76,5 +82,11 @@ export const mobileDemoConfigs: Record<string, DemoConfig> = {
   MCollapse: MCollapseDemo,
   MEmpty: MEmptyDemo,
   MIntro: MIntroDemo,
-  MSteps: MStepsDemo
+  MSteps: MStepsDemo,
+  MCalendar: MCalendarDemo,
+  MColorPicker: MColorPickerDemo,
+  MDateTimePicker: MDateTimePickerDemo,
+  MForm: MFormDemo,
+  MPopover: MPopoverDemo,
+  MTree: MTreeDemo
 };

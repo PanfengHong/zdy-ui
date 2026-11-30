@@ -1,4 +1,402 @@
 @import '../../../styles/variables.less';
-.zdy-mobile-datetimepicker {
-  // 组件样式
+
+.zdy-mobile-datetimepicker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid @border-color-split;
+  border-radius: 10px;
+  background: #fff;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active:not(:disabled) {
+    background-color: var(--zdy-bg-hover);
+  }
+
+  &--empty {
+    color: @placeholder-color;
+  }
+
+  &--disabled {
+    background-color: #f7f8fa;
+    color: @text-color-disabled;
+    cursor: not-allowed;
+  }
+
+  > svg {
+    flex: none;
+    color: @text-color-secondary;
+  }
+}
+
+.zdy-mobile-datetimepicker-trigger-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ============ 底部弹层 ============
+
+.zdy-mobile-datetimepicker-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  &--inline {
+    position: absolute;
+  }
+}
+
+.zdy-mobile-datetimepicker-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(15, 23, 42, 0.45);
+  animation: zdy-mobile-datetimepicker-fade-in 0.22s ease;
+}
+
+.zdy-mobile-datetimepicker-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 90%;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+  box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  animation: zdy-mobile-datetimepicker-slide-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zdy-mobile-datetimepicker-header {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 56px 6px 16px;
+  border-bottom: 1px solid @border-color-split;
+}
+
+.zdy-mobile-datetimepicker-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zdy-mobile-datetimepicker-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: @text-color-secondary;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background-color: var(--zdy-bg-hover);
+  }
+}
+
+.zdy-mobile-datetimepicker-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  &--calendar .zdy-mobile-calendar {
+    border: none;
+  }
+}
+
+// ============ 滚动选择模式 ============
+
+@picker-padding: 8px;
+@picker-label-height: 28px;
+@picker-column-height: 220px;
+@picker-item-height: 44px;
+
+.zdy-mobile-datetimepicker-picker {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  padding: @picker-padding;
+  border-radius: 12px;
+  background: @background-color-hover;
+  overflow: hidden;
+}
+
+.zdy-mobile-datetimepicker-picker-indicator {
+  position: absolute;
+  top: calc(@picker-padding + @picker-label-height + (@picker-column-height / 2));
+  right: @picker-padding;
+  left: @picker-padding;
+  height: @picker-item-height;
+  border-top: 1px solid @border-color-split;
+  border-bottom: 1px solid @border-color-split;
+  background: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.zdy-mobile-datetimepicker-column {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.zdy-mobile-datetimepicker-column-label {
+  height: @picker-label-height;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+  line-height: @picker-label-height;
+  text-align: center;
+}
+
+.zdy-mobile-datetimepicker-column-scroll {
+  height: @picker-column-height;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+
+  &[data-dragging='true'] {
+    cursor: grabbing;
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.zdy-mobile-datetimepicker-column-spacer {
+  // (滚动区高度 - 单项高度) / 2，保证首尾项也能停在中间高亮区
+  height: 88px;
+  pointer-events: none;
+}
+
+.zdy-mobile-datetimepicker-column-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: @picker-item-height;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-base;
+  line-height: @picker-item-height;
+  scroll-snap-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &--active {
+    color: @primary-color;
+    font-weight: 600;
+  }
+
+  &--disabled {
+    color: @text-color-disabled;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.zdy-mobile-datetimepicker-time {
+  padding: 12px 4px 4px;
+}
+
+.zdy-mobile-datetimepicker-time-hint {
+  padding-bottom: 8px;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+}
+
+.zdy-mobile-datetimepicker-steppers {
+  display: flex;
+  gap: 8px;
+}
+
+.zdy-mobile-datetimepicker-stepper {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 4px;
+  border: 1px solid @border-color-split;
+  border-radius: @border-radius-base;
+  background: @background-color-hover;
+}
+
+.zdy-mobile-datetimepicker-stepper-label {
+  flex: none;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+}
+
+.zdy-mobile-datetimepicker-stepper-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: @border-radius-sm;
+  background: transparent;
+  color: @primary-color;
+  font-size: @mobile-font-size-large;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background-color: @primary-color-light;
+  }
+}
+
+.zdy-mobile-datetimepicker-stepper-value {
+  flex: 1;
+  min-width: 0;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  text-align: center;
+}
+
+.zdy-mobile-datetimepicker-footer {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid @border-color-split;
+  background-color: #f2f4f8;
+}
+
+.zdy-mobile-datetimepicker-action {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 8px;
+  border: 1px solid @border-color-split;
+  border-radius: 12px;
+  background: #fff;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background-color: var(--zdy-bg-hover);
+  }
+
+  &--clear {
+    color: @error-color;
+  }
+
+  &--confirm {
+    border-color: @primary-color;
+    background: @primary-color;
+    color: #fff;
+
+    &:active {
+      background: @primary-color-active;
+    }
+  }
+}
+
+// 退出动画
+.zdy-mobile-datetimepicker-root--closing {
+  .zdy-mobile-datetimepicker-mask {
+    animation: zdy-mobile-datetimepicker-fade-out 0.22s ease forwards;
+  }
+
+  .zdy-mobile-datetimepicker-panel {
+    animation: zdy-mobile-datetimepicker-slide-down 0.22s ease forwards;
+  }
+}
+
+@keyframes zdy-mobile-datetimepicker-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zdy-mobile-datetimepicker-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zdy-mobile-datetimepicker-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes zdy-mobile-datetimepicker-slide-down {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
 }

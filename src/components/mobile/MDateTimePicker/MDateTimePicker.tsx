@@ -1,22 +1,605 @@
-import React from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import classNames from 'classnames';
+import type {
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+  UIEvent
+} from 'react';
+
+import Icon from '../../shared/Icon/Icon';
+import MCalendar from '../MCalendar/MCalendar';
+import { useBodyScrollLock } from '../../../hooks/useBodyScrollLock';
+import { useControllableState } from '../../../hooks/useControllableState';
+import { useEscapeKey } from '../../../hooks/useEscapeKey';
+import { formatDate, pad } from '../../../utils/picker-utils';
+import type { MDateTimePickerMode, MDateTimePickerProps } from './types';
 
 import './MDateTimePicker.less';
-interface DateTimePickerProps {
-  children?: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
+
+const ANIMATION_DURATION = 220;
+const ITEM_HEIGHT = 44;
+const YEAR_RANGE = 20;
+const PICKER_SCROLL_DURATION = 260;
+const MOMENTUM_DURATION = 140;
+const MAX_SCROLL_VELOCITY = 2;
+const DRAG_CLICK_THRESHOLD = 4;
+
+type PickerPart = 'year' | 'month' | 'day' | 'hour' | 'minute' | 'second';
+
+interface PickerOption {
+  value: number;
+  label: string;
+  disabled?: boolean;
 }
-const MDateTimePicker: React.FC<DateTimePickerProps> = ({
-  children,
+
+interface ColumnDragState {
+  pointerId: number;
+  startY: number;
+  startScrollTop: number;
+  lastY: number;
+  lastTime: number;
+  velocity: number;
+}
+
+interface ColumnAnimation {
+  frame: number;
+  previousSnap: string;
+}
+
+// 拖拽状态按 DOM 节点保存，避免组件重渲染时丢失当前手势
+const columnDragState = new WeakMap<HTMLElement, ColumnDragState>();
+const columnAnimation = new WeakMap<HTMLElement, ColumnAnimation>();
+const suppressColumnClick = new WeakMap<HTMLElement, boolean>();
+
+const getDaysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate();
+
+const clampIndex = (index: number, length: number) => Math.max(0, Math.min(index, length - 1));
+
+const stopColumnAnimation = (column: HTMLElement) => {
+  const animation = columnAnimation.get(column);
+  if (!animation) return;
+  cancelAnimationFrame(animation.frame);
+  column.style.scrollSnapType = animation.previousSnap;
+  columnAnimation.delete(column);
+};
+
+const findEnabledIndex = (options: PickerOption[], index: number) => {
+  if (!options[index]?.disabled) return index;
+  for (let offset = 1; offset < options.length; offset += 1) {
+    const previous = index - offset;
+    const next = index + offset;
+    if (previous >= 0 && !options[previous].disabled) return previous;
+    if (next < options.length && !options[next].disabled) return next;
+  }
+  return index;
+};
+
+const MDateTimePicker = ({
+  value,
+  defaultValue = null,
+  format,
+  placeholder = '请选择日期时间',
+  disabled = false,
+  disabledDate,
+  showTime = true,
+  allowClear = false,
+  mode,
+  defaultMode = 'picker',
+  onModeChange,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  onChange,
+  title = '选择日期时间',
+  inline = false,
+  closeOnMaskClick = true,
   className = '',
   style
-}) => {
+}: MDateTimePickerProps) => {
+  const activeFormat = format ?? (showTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD');
+  const [currentValue, setCurrentValue] = useControllableState<Date | null>({
+    value,
+    defaultValue
+  });
+  const [activeMode] = useControllableState<MDateTimePickerMode>({
+    value: mode,
+    defaultValue: defaultMode,
+    onChange: onModeChange
+  });
+  const [isOpen, setIsOpen] = useControllableState<boolean>({
+    value: openProp,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange
+  });
 
-  return (
-    <div className={classNames('zdy-mobile-datetimepicker', className)} style={style}>
-      {children}
+  const [rendered, setRendered] = useState(isOpen);
+  const [draftDate, setDraftDate] = useState<Date | null>(currentValue);
+  const [viewDate, setViewDate] = useState(currentValue ?? new Date());
+  const [prevOpen, setPrevOpen] = useState(isOpen);
+  const pickerRef = useRef<HTMLDivElement>(null);
+
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen && !rendered) {
+      setRendered(true);
+      const start = currentValue ?? new Date();
+      setDraftDate(start);
+      setViewDate(start);
+    }
+  }
+
+  useEffect(() => {
+    if (isOpen || !rendered) return;
+    const timer = window.setTimeout(() => setRendered(false), ANIMATION_DURATION);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, rendered]);
+
+  const close = () => setIsOpen(false);
+  useEscapeKey(isOpen, close);
+  useBodyScrollLock(isOpen, inline);
+
+  const baseDate = draftDate ?? viewDate ?? new Date();
+  const hour = baseDate.getHours();
+  const minute = baseDate.getMinutes();
+  const second = baseDate.getSeconds();
+
+  const anchorYear = (currentValue ?? new Date()).getFullYear();
+  const years = useMemo<PickerOption[]>(() => {
+    const start = anchorYear - YEAR_RANGE;
+    return Array.from({ length: YEAR_RANGE * 2 + 1 }, (_, index) => ({
+      value: start + index,
+      label: `${start + index}年`
+    }));
+  }, [anchorYear]);
+
+  const months = useMemo<PickerOption[]>(
+    () => Array.from({ length: 12 }, (_, index) => ({
+      value: index + 1,
+      label: `${index + 1}月`
+    })),
+    []
+  );
+
+  const baseYear = baseDate.getFullYear();
+  const baseMonth = baseDate.getMonth();
+  const dayCount = getDaysInMonth(baseYear, baseMonth);
+  const days = useMemo<PickerOption[]>(() => Array.from({ length: dayCount }, (_, index) => {
+    const day = index + 1;
+    const date = new Date(baseYear, baseMonth, day);
+    return {
+      value: day,
+      label: `${day}日`,
+      disabled: disabledDate ? disabledDate(date) : false
+    };
+  }), [baseMonth, baseYear, dayCount, disabledDate]);
+
+  const hours = useMemo<PickerOption[]>(
+    () => Array.from({ length: 24 }, (_, value) => ({ value, label: `${pad(value)}时` })),
+    []
+  );
+  const minutes = useMemo<PickerOption[]>(
+    () => Array.from({ length: 60 }, (_, value) => ({ value, label: `${pad(value)}分` })),
+    []
+  );
+  const seconds = useMemo<PickerOption[]>(
+    () => Array.from({ length: 60 }, (_, value) => ({ value, label: `${pad(value)}秒` })),
+    []
+  );
+
+  const getColumnOptions = (part: PickerPart): PickerOption[] => {
+    if (part === 'year') return years;
+    if (part === 'month') return months;
+    if (part === 'day') return days;
+    if (part === 'hour') return hours;
+    if (part === 'minute') return minutes;
+    return seconds;
+  };
+
+  const getPartValue = (part: PickerPart): number => {
+    if (part === 'year') return baseDate.getFullYear();
+    if (part === 'month') return baseDate.getMonth() + 1;
+    if (part === 'day') return baseDate.getDate();
+    if (part === 'hour') return hour;
+    if (part === 'minute') return minute;
+    return second;
+  };
+
+  const replaceDraft = (next: Date) => {
+    setDraftDate(next);
+    setViewDate(next);
+  };
+
+  const updatePart = (part: PickerPart, value: number) => {
+    const previous = baseDate;
+    if (part === 'year' || part === 'month') {
+      const year = part === 'year' ? value : previous.getFullYear();
+      const month = part === 'month' ? value - 1 : previous.getMonth();
+      const day = Math.min(previous.getDate(), getDaysInMonth(year, month));
+      replaceDraft(new Date(year, month, day, hour, minute, second));
+      return;
+    }
+    if (part === 'day') {
+      replaceDraft(new Date(previous.getFullYear(), previous.getMonth(), value, hour, minute, second));
+      return;
+    }
+    if (part === 'hour') {
+      replaceDraft(new Date(previous.getFullYear(), previous.getMonth(), previous.getDate(), value, minute, second));
+      return;
+    }
+    if (part === 'minute') {
+      replaceDraft(new Date(previous.getFullYear(), previous.getMonth(), previous.getDate(), hour, value, second));
+      return;
+    }
+    replaceDraft(new Date(previous.getFullYear(), previous.getMonth(), previous.getDate(), hour, minute, value));
+  };
+
+  const handleDateSelect = (date: Date) => {
+    const base = draftDate ?? viewDate ?? new Date();
+    replaceDraft(new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+      showTime ? base.getHours() : 0,
+      showTime ? base.getMinutes() : 0,
+      showTime ? base.getSeconds() : 0
+    ));
+  };
+
+  const updateTime = (part: 'hour' | 'minute' | 'second', value: number) => {
+    updatePart(part, value);
+  };
+
+  const commit = (date: Date | null) => {
+    setCurrentValue(date);
+    onChange?.(date);
+    close();
+  };
+
+  const lockColumn = (column: HTMLElement) => {
+    column.dataset.locked = 'true';
+    window.setTimeout(() => {
+      delete column.dataset.locked;
+    }, 300);
+  };
+
+  const syncColumnToScroll = (part: PickerPart, options: PickerOption[], column: HTMLElement) => {
+    const rawIndex = clampIndex(Math.round(column.scrollTop / ITEM_HEIGHT), options.length);
+    const index = findEnabledIndex(options, rawIndex);
+    const option = options[index];
+    if (!option || option.disabled || option.value === getPartValue(part)) return;
+    updatePart(part, option.value);
+  };
+
+  const animateColumnScroll = (
+    part: PickerPart,
+    options: PickerOption[],
+    column: HTMLElement,
+    targetIndex: number
+  ) => {
+    stopColumnAnimation(column);
+    const previousSnap = column.style.scrollSnapType;
+    const from = column.scrollTop;
+    const to = targetIndex * ITEM_HEIGHT;
+    let startTime: number | null = null;
+    column.style.scrollSnapType = 'none';
+
+    const step = (now: number) => {
+      if (startTime === null) startTime = now;
+      const progress = Math.min(1, (now - startTime) / PICKER_SCROLL_DURATION);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      column.scrollTop = from + (to - from) * eased;
+      syncColumnToScroll(part, options, column);
+
+      if (progress < 1) {
+        columnAnimation.set(column, { frame: requestAnimationFrame(step), previousSnap });
+        return;
+      }
+      column.scrollTop = to;
+      syncColumnToScroll(part, options, column);
+      column.style.scrollSnapType = previousSnap;
+      columnAnimation.delete(column);
+    };
+
+    columnAnimation.set(column, { frame: requestAnimationFrame(step), previousSnap });
+  };
+
+  const handleColumnScroll = (part: PickerPart, options: PickerOption[]) =>
+    (event: UIEvent<HTMLDivElement>) => {
+      if (event.currentTarget.dataset.locked === 'true') return;
+      syncColumnToScroll(part, options, event.currentTarget);
+    };
+
+  const handleColumnPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const column = event.currentTarget;
+    stopColumnAnimation(column);
+    columnDragState.set(column, {
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      startScrollTop: column.scrollTop,
+      lastY: event.clientY,
+      lastTime: performance.now(),
+      velocity: 0
+    });
+    column.dataset.dragging = 'true';
+    try {
+      column.setPointerCapture(event.pointerId);
+    } catch {
+      // 合成指针事件没有活跃指针时无法捕获，拖拽逻辑仍可通过元素内事件完成
+    }
+  };
+
+  const handleColumnPointerMove = (part: PickerPart, options: PickerOption[]) =>
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      const column = event.currentTarget;
+      const drag = columnDragState.get(column);
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      const now = performance.now();
+      const elapsed = Math.max(1, now - drag.lastTime);
+      const instantVelocity = (drag.lastY - event.clientY) / elapsed;
+      drag.velocity = drag.velocity * 0.7 + instantVelocity * 0.3;
+      drag.lastY = event.clientY;
+      drag.lastTime = now;
+
+      const maxScroll = Math.max(0, column.scrollHeight - column.clientHeight);
+      const deltaY = drag.startY - event.clientY;
+      column.scrollTop = Math.max(0, Math.min(maxScroll, drag.startScrollTop + deltaY));
+      syncColumnToScroll(part, options, column);
+    };
+
+  const handleColumnPointerEnd = (part: PickerPart, options: PickerOption[]) =>
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      const column = event.currentTarget;
+      const drag = columnDragState.get(column);
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      columnDragState.delete(column);
+      delete column.dataset.dragging;
+
+      if (Math.abs(event.clientY - drag.startY) > DRAG_CLICK_THRESHOLD) {
+        suppressColumnClick.set(column, true);
+        window.setTimeout(() => suppressColumnClick.delete(column), 50);
+      }
+
+      const velocity = Math.max(-MAX_SCROLL_VELOCITY, Math.min(MAX_SCROLL_VELOCITY, drag.velocity));
+      const projectedScroll = column.scrollTop + velocity * MOMENTUM_DURATION;
+      const rawIndex = clampIndex(Math.round(projectedScroll / ITEM_HEIGHT), options.length);
+      const index = findEnabledIndex(options, rawIndex);
+      lockColumn(column);
+      animateColumnScroll(part, options, column, index);
+
+      try {
+        if (column.hasPointerCapture(event.pointerId)) {
+          column.releasePointerCapture(event.pointerId);
+        }
+      } catch {
+        // 合成指针事件无需释放捕获
+      }
+    };
+
+  const handleOptionClick = (
+    part: PickerPart,
+    option: PickerOption,
+    index: number,
+    event: ReactMouseEvent<HTMLButtonElement>
+  ) => {
+    if (option.disabled) return;
+    const column = event.currentTarget.parentElement;
+    if (!column || suppressColumnClick.get(column)) return;
+    stopColumnAnimation(column);
+    lockColumn(column);
+    column.scrollTop = index * ITEM_HEIGHT;
+    updatePart(part, option.value);
+  };
+
+  useLayoutEffect(() => {
+    if (!isOpen || activeMode !== 'picker' || !pickerRef.current) return;
+    pickerRef.current.querySelectorAll<HTMLElement>('[data-picker-part]').forEach(column => {
+      lockColumn(column);
+      const part = column.dataset.pickerPart as PickerPart;
+      const options = getColumnOptions(part);
+      const current = getPartValue(part);
+      const index = Math.max(0, options.findIndex(option => option.value === current));
+      column.scrollTop = index * ITEM_HEIGHT;
+    });
+  // 只在打开或切换模式时校准滚动位置，避免用户滚动时与 draft 更新互相覆盖
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeMode, isOpen]);
+
+  const renderStepper = (
+    label: string,
+    current: number,
+    max: number,
+    part: 'hour' | 'minute' | 'second'
+  ) => (
+    <div className="zdy-mobile-datetimepicker-stepper">
+      <span className="zdy-mobile-datetimepicker-stepper-label">{label}</span>
+      <button
+        type="button"
+        className="zdy-mobile-datetimepicker-stepper-button"
+        onClick={() => updateTime(part, (current + max - 1) % max)}
+        aria-label={`减少${label}`}
+      >
+        −
+      </button>
+      <span className="zdy-mobile-datetimepicker-stepper-value">{pad(current)}</span>
+      <button
+        type="button"
+        className="zdy-mobile-datetimepicker-stepper-button"
+        onClick={() => updateTime(part, (current + 1) % max)}
+        aria-label={`增加${label}`}
+      >
+        +
+      </button>
     </div>
   );
+
+  const pickerColumns: { part: PickerPart; label: string; options: PickerOption[] }[] = [
+    { part: 'year', label: '年', options: years },
+    { part: 'month', label: '月', options: months },
+    { part: 'day', label: '日', options: days },
+    ...(showTime ? [
+      { part: 'hour' as const, label: '时', options: hours },
+      { part: 'minute' as const, label: '分', options: minutes },
+      { part: 'second' as const, label: '秒', options: seconds }
+    ] : [])
+  ];
+
+  const renderPicker = () => (
+    <div className="zdy-mobile-datetimepicker-picker" ref={pickerRef}>
+      <div className="zdy-mobile-datetimepicker-picker-indicator" />
+      {pickerColumns.map(column => {
+        const current = getPartValue(column.part);
+        const activeIndex = column.options.findIndex(option => option.value === current);
+        return (
+          <div className="zdy-mobile-datetimepicker-column" key={column.part}>
+            <div className="zdy-mobile-datetimepicker-column-label">{column.label}</div>
+            <div
+              className="zdy-mobile-datetimepicker-column-scroll"
+              data-picker-part={column.part}
+              onScroll={handleColumnScroll(column.part, column.options)}
+              onPointerDown={handleColumnPointerDown}
+              onPointerMove={handleColumnPointerMove(column.part, column.options)}
+              onPointerUp={handleColumnPointerEnd(column.part, column.options)}
+              onPointerCancel={handleColumnPointerEnd(column.part, column.options)}
+            >
+              <div className="zdy-mobile-datetimepicker-column-spacer" />
+              {column.options.map((option, index) => {
+                const distance = activeIndex < 0 ? index : Math.abs(index - activeIndex);
+                const opacity = option.disabled
+                  ? 0.3
+                  : Math.max(0.28, 1 - distance * 0.18);
+                return (
+                  <button
+                    type="button"
+                    key={`${column.part}-${option.value}`}
+                    className={classNames('zdy-mobile-datetimepicker-column-item', {
+                      'zdy-mobile-datetimepicker-column-item--active': option.value === current,
+                      'zdy-mobile-datetimepicker-column-item--disabled': option.disabled
+                    })}
+                    style={{ opacity }}
+                    disabled={option.disabled}
+                    onClick={event => handleOptionClick(column.part, option, index, event)}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+              <div className="zdy-mobile-datetimepicker-column-spacer" />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  const renderCalendar = () => (
+    <>
+      <MCalendar
+        value={draftDate ?? viewDate}
+        disabledDate={disabledDate}
+        onSelect={handleDateSelect}
+        onPanelChange={date => setViewDate(date)}
+      />
+      {showTime && (
+        <div className="zdy-mobile-datetimepicker-time">
+          <div className="zdy-mobile-datetimepicker-time-hint">时间</div>
+          <div className="zdy-mobile-datetimepicker-steppers">
+            {renderStepper('时', hour, 24, 'hour')}
+            {renderStepper('分', minute, 60, 'minute')}
+            {renderStepper('秒', second, 60, 'second')}
+          </div>
+        </div>
+      )}
+    </>
+  );
+
+  const sheet = rendered ? (
+    <div
+      className={classNames('zdy-mobile-datetimepicker-root', {
+        'zdy-mobile-datetimepicker-root--inline': inline,
+        'zdy-mobile-datetimepicker-root--closing': !isOpen
+      })}
+    >
+      <div
+        className="zdy-mobile-datetimepicker-mask"
+        onClick={closeOnMaskClick ? close : undefined}
+      />
+      <div
+        className={classNames('zdy-mobile-datetimepicker-panel', className)}
+        style={style}
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === 'string' ? title : undefined}
+      >
+        <div className="zdy-mobile-datetimepicker-header">
+          <span className="zdy-mobile-datetimepicker-title">{title}</span>
+          <button
+            type="button"
+            className="zdy-mobile-datetimepicker-close"
+            onClick={close}
+            aria-label="关闭"
+          >
+            <Icon type="close" size={18} />
+          </button>
+        </div>
+
+        <div className={classNames('zdy-mobile-datetimepicker-body', {
+          'zdy-mobile-datetimepicker-body--calendar': activeMode === 'calendar'
+        })}
+        >
+          {activeMode === 'picker' ? renderPicker() : renderCalendar()}
+        </div>
+
+        <div className="zdy-mobile-datetimepicker-footer">
+          {allowClear && (
+            <button
+              type="button"
+              className="zdy-mobile-datetimepicker-action zdy-mobile-datetimepicker-action--clear"
+              onClick={() => commit(null)}
+            >
+              清除
+            </button>
+          )}
+          <button
+            type="button"
+            className="zdy-mobile-datetimepicker-action"
+            onClick={close}
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            className="zdy-mobile-datetimepicker-action zdy-mobile-datetimepicker-action--confirm"
+            onClick={() => commit(draftDate)}
+          >
+            确定
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
+  return (
+    <>
+      <button
+        type="button"
+        className={classNames('zdy-mobile-datetimepicker-trigger', {
+          'zdy-mobile-datetimepicker-trigger--disabled': disabled,
+          'zdy-mobile-datetimepicker-trigger--empty': !currentValue
+        }, className)}
+        style={style}
+        disabled={disabled}
+        onClick={() => setIsOpen(true)}
+      >
+        <span className="zdy-mobile-datetimepicker-trigger-text">
+          {currentValue ? formatDate(currentValue, activeFormat) : placeholder}
+        </span>
+        <Icon type="down" size={16} />
+      </button>
+      {inline ? sheet : sheet && createPortal(sheet, document.body)}
+    </>
+  );
 };
+
 export default MDateTimePicker;

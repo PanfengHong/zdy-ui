@@ -32,6 +32,18 @@ const mInputDemo: DemoConfig = {
         </div>
       )
     }
+  ],
+  api: [
+    { prop: 'type', desc: '输入框类型', type: "'text' | 'password' | 'number' | 'email' | 'tel'", default: "'text'" },
+    { prop: 'value', desc: '输入值（受控）', type: 'string | number', default: '-' },
+    { prop: 'onChange', desc: '输入变化回调', type: 'function(event)', default: '-' },
+    { prop: 'placeholder', desc: '占位提示', type: 'string', default: '-' },
+    { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
+    { prop: 'size', desc: '输入框尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
+    { prop: 'prefix', desc: '输入框前缀内容', type: 'ReactNode', default: '-' },
+    { prop: 'suffix', desc: '输入框后缀内容', type: 'ReactNode', default: '-' },
+    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
+    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

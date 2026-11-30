@@ -1,4 +1,386 @@
 @import '../../../styles/variables.less';
-.zdy-mobile-colorpicker {
-  // 组件样式
+
+.zdy-mobile-colorpicker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid @border-color-split;
+  border-radius: 10px;
+  background: #fff;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active:not(:disabled) {
+    background-color: var(--zdy-bg-hover);
+  }
+
+  &--disabled {
+    background-color: #f7f8fa;
+    color: @text-color-disabled;
+    cursor: not-allowed;
+  }
+
+  > svg:last-child {
+    flex: none;
+    color: @text-color-secondary;
+  }
+}
+
+.zdy-mobile-colorpicker-swatch {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid @border-color;
+  border-radius: 50%;
+  background-position: 0 0, 4px 4px, 4px 4px, 0 0;
+  background-size: 8px 8px;
+  overflow: hidden;
+}
+
+.zdy-mobile-colorpicker-swatch-color {
+  position: absolute;
+  inset: 0;
+}
+
+.zdy-mobile-colorpicker-trigger-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ============ 底部弹层 ============
+
+.zdy-mobile-colorpicker-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  &--inline {
+    position: absolute;
+  }
+}
+
+.zdy-mobile-colorpicker-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(15, 23, 42, 0.45);
+  animation: zdy-mobile-colorpicker-fade-in 0.22s ease;
+}
+
+.zdy-mobile-colorpicker-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 88%;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+  box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  animation: zdy-mobile-colorpicker-slide-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zdy-mobile-colorpicker-header {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 6px 56px;
+  border-bottom: 1px solid @border-color-split;
+}
+
+.zdy-mobile-colorpicker-title {
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.zdy-mobile-colorpicker-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: @text-color-secondary;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background-color: var(--zdy-bg-hover);
+  }
+}
+
+.zdy-mobile-colorpicker-body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.zdy-mobile-colorpicker-sv {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zdy-mobile-colorpicker-sv-white,
+.zdy-mobile-colorpicker-sv-black {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zdy-mobile-colorpicker-sv-white {
+  background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+}
+
+.zdy-mobile-colorpicker-sv-black {
+  background: linear-gradient(to top, #000, rgba(0, 0, 0, 0));
+}
+
+.zdy-mobile-colorpicker-sv-thumb,
+.zdy-mobile-colorpicker-slider-thumb {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.zdy-mobile-colorpicker-slider-thumb {
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+}
+
+.zdy-mobile-colorpicker-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.zdy-mobile-colorpicker-slider-label,
+.zdy-mobile-colorpicker-value-label {
+  flex: none;
+  width: 48px;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+}
+
+.zdy-mobile-colorpicker-hue,
+.zdy-mobile-colorpicker-alpha {
+  position: relative;
+  flex: 1;
+  height: 44px;
+  border-radius: 22px;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zdy-mobile-colorpicker-hue {
+  background: linear-gradient(
+    to right,
+    #ff0000 0%,
+    #ffff00 17%,
+    #00ff00 33%,
+    #00ffff 50%,
+    #0000ff 67%,
+    #ff00ff 83%,
+    #ff0000 100%
+  );
+}
+
+.zdy-mobile-colorpicker-alpha {
+  background-position: 0 0, 4px 4px, 4px 4px, 0 0;
+  background-size: 8px 8px;
+  overflow: hidden;
+}
+
+.zdy-mobile-colorpicker-alpha-gradient {
+  position: absolute;
+  inset: 0;
+}
+
+.zdy-mobile-colorpicker-value-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+}
+
+.zdy-mobile-colorpicker-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid @border-color-split;
+  border-radius: @border-radius-base;
+  background: @background-color-hover;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+}
+
+.zdy-mobile-colorpicker-clear {
+  flex: none;
+  min-width: 56px;
+  height: 44px;
+  padding: 0 8px;
+  border: none;
+  border-radius: @border-radius-sm;
+  background: transparent;
+  color: @error-color;
+  font-size: @mobile-font-size-small;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background-color: @background-color-hover;
+  }
+}
+
+.zdy-mobile-colorpicker-preset-group {
+  padding-top: 8px;
+}
+
+.zdy-mobile-colorpicker-preset-label {
+  padding: 8px 0;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+}
+
+.zdy-mobile-colorpicker-preset-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zdy-mobile-colorpicker-preset {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px @border-color-split;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    box-shadow: 0 0 0 2px @primary-color;
+  }
+}
+
+.zdy-mobile-colorpicker-footer {
+  flex: none;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid @border-color-split;
+  background-color: #f2f4f8;
+}
+
+.zdy-mobile-colorpicker-done {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: @primary-color;
+  color: #fff;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: @primary-color-active;
+  }
+}
+
+// 退出动画
+.zdy-mobile-colorpicker-root--closing {
+  .zdy-mobile-colorpicker-mask {
+    animation: zdy-mobile-colorpicker-fade-out 0.22s ease forwards;
+  }
+
+  .zdy-mobile-colorpicker-panel {
+    animation: zdy-mobile-colorpicker-slide-down 0.22s ease forwards;
+  }
+}
+
+@keyframes zdy-mobile-colorpicker-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zdy-mobile-colorpicker-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zdy-mobile-colorpicker-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes zdy-mobile-colorpicker-slide-down {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
 }
