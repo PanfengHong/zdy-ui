@@ -163,31 +163,27 @@ const buildRoot = (route, info) => {
 
   if (info.kind === 'home') {
     return `
-      <noscript>
-        <main class="seo-preboot" style="${style}">
-          <h1>${escapeHtml(getMeta(route, info).title)}</h1>
-          <p>${escapeHtml(siteDescription)}</p>
-          <h2>快速开始</h2>
-          <pre><code>npm install zdy-design</code></pre>
-          <h2>组件导航</h2>
-          <ul>
-            <li><a href="${escapeHtml(overviewUrl)}">组件总览</a></li>
-            ${componentLinks}
-          </ul>
-          <p><a href="${githubUrl}">GitHub 仓库</a> · <a href="${npmUrl}">npm 包</a></p>
-        </main>
-      </noscript>`;
+      <main class="seo-preboot" style="${style}">
+        <h1>${escapeHtml(getMeta(route, info).title)}</h1>
+        <p>${escapeHtml(siteDescription)}</p>
+        <h2>快速开始</h2>
+        <pre><code>npm install zdy-design</code></pre>
+        <h2>组件导航</h2>
+        <ul>
+          <li><a href="${escapeHtml(overviewUrl)}">组件总览</a></li>
+          ${componentLinks}
+        </ul>
+        <p><a href="${githubUrl}">GitHub 仓库</a> · <a href="${npmUrl}">npm 包</a></p>
+      </main>`;
   }
 
   return `
-      <noscript>
-        <main class="seo-preboot" style="${style}">
-          <p><a href="${escapeHtml(homeUrl)}">Zdy Design 首页</a> / ${escapeHtml(info.label)}</p>
-          <h1>${escapeHtml(getMeta(route, info).title)}</h1>
-          <p>${escapeHtml(getMeta(route, info).description)}</p>
-          <p><a href="${escapeHtml(overviewUrl)}">查看全部组件</a> · <a href="${githubUrl}">GitHub 仓库</a></p>
-        </main>
-      </noscript>`;
+      <main class="seo-preboot" style="${style}">
+        <p><a href="${escapeHtml(homeUrl)}">Zdy Design 首页</a> / ${escapeHtml(info.label)}</p>
+        <h1>${escapeHtml(getMeta(route, info).title)}</h1>
+        <p>${escapeHtml(getMeta(route, info).description)}</p>
+        <p><a href="${escapeHtml(overviewUrl)}">查看全部组件</a> · <a href="${githubUrl}">GitHub 仓库</a></p>
+      </main>`;
 };
 
 const restoreScript = `
@@ -200,7 +196,7 @@ const restoreScript = `
       })();
     </script>`;
 
-const template = readFileSync(templatePath, 'utf8');
+const template = readFileSync(templatePath, 'utf8').replace(/\r\n/g, '\n');
 
 for (const [route, info] of routeMap) {
   let html = template;

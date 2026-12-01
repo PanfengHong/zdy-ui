@@ -140,7 +140,11 @@ const avatarDemo: DemoConfig = {
     },
     {
       title: '头像组 - 最大数量限制',
-      code: `<Avatar.Group maxCount={3}>\n  <Avatar src="..." />\n  ...\n</Avatar.Group>`,
+      desc: '点击 +N 会打开弹窗展示全部头像；弹窗渲染到 body，不会被 overflow 容器截断。',
+      code: `<Avatar.Group maxCount={3}>
+  <Avatar src="..." />
+  ...
+</Avatar.Group>`,
       render: (
         <Avatar.Group maxCount={3}>
           <Avatar src={avatarUrl('11')} />

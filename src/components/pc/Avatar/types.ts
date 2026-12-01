@@ -37,12 +37,10 @@ export interface AvatarProps extends BaseComponentProps {
 
 /** Avatar.Group 组件 Props */
 export interface AvatarGroupProps extends BaseComponentProps {
-  /** 最大显示数量，超出以 +N 形式展示 */
+  /** 最大显示数量，超出以 +N 形式展示，点击后弹窗显示全部头像 */
   maxCount?: number;
-  /** 超出部分的样式（背景色等） */
+  /** 超出计数头像的样式（背景色等） */
   maxStyle?: React.CSSProperties;
-  /** 头像之间的重叠间距（像素） */
-  maxPopoverPlacement?: 'top' | 'bottom';
   /** 组内头像尺寸 */
   size?: SizeType | number;
   /** 组内头像形状 */

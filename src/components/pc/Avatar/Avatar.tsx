@@ -1,5 +1,7 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import classNames from 'classnames';
+import Dialog from '../Dialog';
 import type { AvatarProps, AvatarGroupProps, AvatarStatus } from './types';
 
 import './Avatar.less';
@@ -147,26 +149,66 @@ const Group: React.FC<AvatarGroupProps> = ({
   style,
 }) => {
   const childrenArray = React.Children.toArray(children);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
-  let renderChildren = childrenArray;
-  let excessCount = 0;
-
-  if (maxCount !== undefined && maxCount >= 0 && childrenArray.length > maxCount) {
-    renderChildren = childrenArray.slice(0, maxCount);
-    excessCount = childrenArray.length - maxCount;
-  }
+  const hasOverflow =
+    maxCount !== undefined && maxCount >= 0 && childrenArray.length > maxCount;
+  const visibleCount = hasOverflow ? (maxCount as number) : childrenArray.length;
+  const renderChildren = childrenArray.slice(0, visibleCount);
+  const excessCount = childrenArray.length - visibleCount;
 
   const numericSize = typeof size === 'number' ? size : SIZE_MAP[size || 'medium'] || 32;
 
+  useEffect(() => {
+    if (!dialogOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDialogOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [dialogOpen]);
+
+  const getAvatarLabel = (child: React.ReactNode): string => {
+    if (!React.isValidElement<AvatarProps>(child)) return '';
+    const { alt, text } = child.props;
+    if (typeof alt === 'string' && alt) return alt;
+    if (typeof text === 'string' || typeof text === 'number') return String(text);
+    return '';
+  };
+
+  const renderAllAvatars = () =>
+    childrenArray.map((child, index) => {
+      const label = getAvatarLabel(child);
+      return (
+        <div className="zdy-avatar-excess-dialog-item" key={`all-${index}`}>
+          {React.isValidElement<AvatarProps>(child)
+            ? React.cloneElement(child, {
+                key: `all-avatar-${index}`,
+                size: size ?? child.props.size,
+                shape: shape ?? child.props.shape,
+              })
+            : child}
+          {label && (
+            <span className="zdy-avatar-excess-dialog-label" title={label}>
+              {label}
+            </span>
+          )}
+        </div>
+      );
+    });
+
   return (
-    <span
-      className={classNames('zdy-avatar-group', className)}
-      style={style}
-    >
+    <span className={classNames('zdy-avatar-group', className)} style={style}>
       {renderChildren.map((child, index) => {
         if (React.isValidElement<AvatarProps>(child)) {
           return React.cloneElement(child, {
-            key: index,
+            key: `visible-${index}`,
             size: size ?? child.props.size,
             shape: shape ?? child.props.shape,
           });
@@ -174,16 +216,43 @@ const Group: React.FC<AvatarGroupProps> = ({
         return child;
       })}
       {excessCount > 0 && (
-        <span
-          className={classNames('zdy-avatar', 'zdy-avatar--excess', shape ? `zdy-avatar--${shape}` : 'zdy-avatar--circle')}
-          style={{
-            width: numericSize,
-            height: numericSize,
-            ...maxStyle,
-          }}
-        >
-          <span className="zdy-avatar-text">+{excessCount}</span>
-        </span>
+        <>
+          <button
+            type="button"
+            className={classNames(
+              'zdy-avatar',
+              'zdy-avatar--excess',
+              'zdy-avatar--excess-trigger',
+              shape ? `zdy-avatar--${shape}` : 'zdy-avatar--circle'
+            )}
+            style={{
+              width: numericSize,
+              height: numericSize,
+              ...maxStyle,
+            }}
+            aria-haspopup="dialog"
+            aria-expanded={dialogOpen}
+            onClick={() => setDialogOpen(true)}
+          >
+            <span className="zdy-avatar-text">+{excessCount}</span>
+          </button>
+          {dialogOpen &&
+            typeof document !== 'undefined' &&
+            createPortal(
+              <Dialog
+                visible
+                className="zdy-avatar-excess-dialog"
+                title={`全部头像 · ${childrenArray.length}`}
+                width={520}
+                onClose={() => setDialogOpen(false)}
+              >
+                <div className="zdy-avatar-excess-dialog-list">
+                  {renderAllAvatars()}
+                </div>
+              </Dialog>,
+              document.body
+            )}
+        </>
       )}
     </span>
   );
