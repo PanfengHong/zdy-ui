@@ -68,6 +68,32 @@
   }
 }
 
+// 圆角堆叠：卡片重叠并按层级产生 3D 纵深
+.zdy-mobile-carousel--stack {
+  overflow: visible;
+}
+
+.zdy-mobile-carousel-track--stack {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+}
+
+.zdy-mobile-carousel--stack .zdy-mobile-carousel-slide {
+  grid-column: 1;
+  grid-row: 1;
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.zdy-mobile-carousel--stack .zdy-mobile-carousel-dots {
+  bottom: 12px;
+}
+
 .zdy-mobile-carousel-dots {
   position: absolute;
   right: 0;

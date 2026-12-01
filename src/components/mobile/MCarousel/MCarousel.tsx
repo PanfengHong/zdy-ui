@@ -45,6 +45,39 @@ const MCarousel = ({
   // 循环衔接时 realIndex 可能落在克隆页，取模映射回真实下标用于指示点
   const displayIndex = count > 0 ? ((realIndex % count) + count) % count : 0;
 
+  const getStackSlideStyle = (index: number): CSSProperties => {
+    let offset = index - displayIndex;
+    const halfCount = count / 2;
+    if (offset > halfCount) offset -= count;
+    if (offset < -halfCount) offset += count;
+
+    const absOffset = Math.abs(offset);
+    const isActive = offset === 0;
+    const scale = isActive ? 1 : Math.max(0.84, 1 - absOffset * 0.1);
+    const translateX = offset * 56;
+    const translateY = absOffset * 6;
+    const translateZ = isActive ? 0 : -absOffset * 90;
+    const opacity = absOffset > 1 ? 0 : Math.max(0.45, 1 - absOffset * 0.3);
+
+    return {
+      justifySelf: 'center',
+      alignSelf: 'center',
+      width: '86%',
+      transform: `translateX(${translateX}px) translateY(${translateY}px) translateZ(${translateZ}px) scale(${scale})`,
+      transformStyle: 'preserve-3d',
+      transformOrigin: 'center center',
+      zIndex: isActive ? 100 : 100 - absOffset * 10,
+      opacity,
+      borderRadius: 12,
+      overflow: 'hidden',
+      boxShadow: isActive
+        ? '0 12px 32px rgba(15, 23, 42, 0.22)'
+        : '0 6px 18px rgba(15, 23, 42, 0.14)',
+      transition: 'all 0.45s cubic-bezier(0.4, 0, 0.2, 1)',
+      pointerEvents: isActive ? 'auto' : 'none'
+    };
+  };
+
   const containerRef = useRef<HTMLDivElement>(null);
   const widthRef = useRef(0);
   const reportedRef = useRef(initialIndex);
@@ -125,6 +158,12 @@ const MCarousel = ({
       afterChange?.(settled);
     }
   };
+
+  useEffect(() => {
+    if (effect === 'slide' || reportedRef.current === displayIndex) return;
+    reportedRef.current = displayIndex;
+    afterChange?.(displayIndex);
+  }, [afterChange, displayIndex, effect]);
 
   const pointerDrag = usePointerDrag({
     enabled: count > 1,
@@ -256,7 +295,17 @@ const MCarousel = ({
                 {item}
               </div>
             ))
-          : slides}
+          : effect === 'stack'
+            ? items.map((item, index) => (
+                <div
+                  key={`stack-${index}`}
+                  className="zdy-mobile-carousel-slide zdy-mobile-carousel-slide--stack"
+                  style={getStackSlideStyle(index)}
+                >
+                  {item}
+                </div>
+              ))
+            : slides}
       </div>
 
       {dots && count > 1 && (

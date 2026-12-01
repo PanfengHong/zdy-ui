@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { BaseComponentProps } from '../../../types';
 
-export type MCarouselEffect = 'slide' | 'fade';
+export type MCarouselEffect = 'slide' | 'fade' | 'stack';
 
 export interface MCarouselProps extends BaseComponentProps {
   /** 是否自动播放，默认 true */

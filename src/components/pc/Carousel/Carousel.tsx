@@ -138,6 +138,13 @@ const Carousel: React.FC<BaseCarouselProps> = ({
     afterChange?.(realIndex);
   }, [activeIndex, effect, realIndex, afterChange]);
 
+  const stopAutoplay = useCallback(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
   const startAutoplay = useCallback(() => {
     stopAutoplay();
     if (autoplay && count > 1) {
@@ -147,14 +154,7 @@ const Carousel: React.FC<BaseCarouselProps> = ({
         }
       }, interval);
     }
-  }, [autoplay, interval, count, next, isPaused]);
-
-  const stopAutoplay = useCallback(() => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-  }, []);
+  }, [autoplay, interval, count, next, isPaused, stopAutoplay]);
 
   useEffect(() => {
     startAutoplay();
@@ -219,11 +219,11 @@ const Carousel: React.FC<BaseCarouselProps> = ({
       const isActive = offset === 0;
 
       const z = isActive ? 100 : 100 - absOffset * 10;
-      const scale = isActive ? 1 : Math.max(0.82, 1 - absOffset * 0.12);
-      const translateX = offset * 80;
-      const translateY = absOffset * 6;
-      const translateZ = isActive ? 0 : -absOffset * 120;
-      const opacity = absOffset > 1 ? 0 : Math.max(0.4, 1 - absOffset * 0.3);
+      const scale = isActive ? 1 : Math.max(0.84, 1 - absOffset * 0.1);
+      const translateX = offset * 76;
+      const translateY = absOffset * 8;
+      const translateZ = isActive ? 0 : -absOffset * 110;
+      const opacity = absOffset > 1 ? 0 : Math.max(0.45, 1 - absOffset * 0.3);
 
       return {
         width: '85%',
@@ -231,8 +231,14 @@ const Carousel: React.FC<BaseCarouselProps> = ({
         alignSelf: 'center',
         transform: `translateX(${translateX}px) translateY(${translateY}px) translateZ(${translateZ}px) scale(${scale})`,
         transformStyle: 'preserve-3d',
+        transformOrigin: 'center center',
         zIndex: z,
         opacity,
+        borderRadius: 12,
+        overflow: 'hidden',
+        boxShadow: isActive
+          ? '0 16px 40px rgba(15, 23, 42, 0.22)'
+          : '0 8px 24px rgba(15, 23, 42, 0.14)',
         transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
         pointerEvents: isActive ? 'auto' : 'none',
       };

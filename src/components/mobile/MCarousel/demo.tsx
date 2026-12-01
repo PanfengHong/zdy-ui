@@ -57,6 +57,15 @@ const FadeDemo = () => (
   </div>
 );
 
+const StackDemo = () => (
+  <div className="mdemo-stack">
+    <MCarousel effect="stack" interval={2500}>
+      {slides.map((_, index) => renderSlide(index))}
+    </MCarousel>
+    <p className="mdemo-tip">effect="stack" 以圆角卡片堆叠切换，当前卡片在最前方并显示阴影。</p>
+  </div>
+);
+
 const ManualDemo = () => (
   <div className="mdemo-stack">
     <MCarousel autoplay={false} loop={false}>
@@ -79,7 +88,7 @@ const HeightDemo = () => (
 
 const mCarouselDemo: DemoConfig = {
   intro:
-    '移动端走马灯用于轮播运营位、活动 Banner 与卡片推荐。支持左右拖拽跟手滑动、松手吸附，循环时首尾无缝衔接；可配置自动播放、淡入淡出效果、指示点与容器高度，触摸时自动暂停。',
+    '移动端走马灯用于轮播运营位、活动 Banner 与卡片推荐。支持左右拖拽跟手滑动、松手吸附，循环时首尾无缝衔接；可配置自动播放、淡入淡出与圆角堆叠效果、指示点与容器高度，触摸时自动暂停。',
   demos: [
     {
       title: '基础用法',
@@ -98,6 +107,14 @@ const mCarouselDemo: DemoConfig = {
   {slides.map((_, index) => renderSlide(index))}
 </MCarousel>`,
       render: <FadeDemo />
+    },
+    {
+      title: '圆角堆叠',
+      desc: 'effect="stack" 以圆角卡片 3D 堆叠切换，当前卡片置顶并带阴影。',
+      code: `<MCarousel effect="stack" interval={2500}>
+  {slides.map((_, index) => renderSlide(index))}
+</MCarousel>`,
+      render: <StackDemo />
     },
     {
       title: '手动切换',
@@ -119,7 +136,7 @@ const mCarouselDemo: DemoConfig = {
   api: [
     { prop: 'autoplay', desc: '是否自动播放', type: 'boolean', default: 'true' },
     { prop: 'interval', desc: '自动播放间隔（毫秒）', type: 'number', default: '3000' },
-    { prop: 'effect', desc: '切换效果', type: "'slide' | 'fade'", default: "'slide'" },
+    { prop: 'effect', desc: '切换效果', type: "'slide' | 'fade' | 'stack'", default: "'slide'" },
     { prop: 'dots', desc: '是否显示指示点', type: 'boolean', default: 'true' },
     { prop: 'loop', desc: '是否循环播放', type: 'boolean', default: 'true' },
     { prop: 'pauseOnTouch', desc: '触摸/拖动时暂停自动播放', type: 'boolean', default: 'true' },

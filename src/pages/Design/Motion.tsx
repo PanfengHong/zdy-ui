@@ -56,7 +56,7 @@ const pickerSpecs: MotionSpecRow[] = [
 
 const feedbackSpecs: MotionSpecRow[] = [
   { name: 'Carousel', effect: 'slide / fade 切换', duration: '0.5s', easing: 'ease' },
-  { name: 'Carousel', effect: 'stack 3D 堆叠', duration: '0.5s', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+  { name: 'Carousel', effect: 'stack 3D 圆角卡片堆叠', duration: '0.5s', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
   { name: 'Loading', effect: '圆点错峰渐隐，形成旋转拖尾', duration: '1.2s', easing: 'linear infinite' },
   { name: 'Message / Toast', effect: '下拉淡入 / 缩放淡入淡出', duration: '0.24s / 0.18s', easing: 'ease' },
 ];

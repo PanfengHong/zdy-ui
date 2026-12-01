@@ -1,6 +1,8 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import Carousel from './Carousel';
+import type { CarouselEffect } from './types';
 
 const slides = [
   { color: 'rgb(54, 77, 121)', title: '1', desc: '这里输入描述' },
@@ -30,7 +32,7 @@ const renderSlide = (color: string, title: string, desc: string) => (
 
 const EffectCarouselDemo = () => {
   const [autoplay, setAutoplay] = useState(true);
-  const [effect, setEffect] = useState<'slide' | 'fade' | 'stack'>('slide');
+  const [effect, setEffect] = useState<CarouselEffect>('slide');
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -45,12 +47,12 @@ const EffectCarouselDemo = () => {
         </label>
         <select
           value={effect}
-          onChange={(e) => setEffect(e.target.value as any)}
+          onChange={(e) => setEffect(e.target.value as CarouselEffect)}
           style={{ padding: '4px 8px', borderRadius: 4 }}
         >
           <option value="slide">滑动效果 (slide)</option>
           <option value="fade">淡入淡出 (fade)</option>
-          <option value="stack">层次堆叠 (stack)</option>
+          <option value="stack">圆角堆叠 (stack)</option>
         </select>
       </div>
       <div style={{ width: 500, maxWidth: '100%' }}>
@@ -104,7 +106,7 @@ const carouselDemo: DemoConfig = {
       ),
     },
     {
-      title: '层次堆叠效果',
+      title: '圆角堆叠效果',
       code: `<Carousel effect="stack" interval={3000}>\n  ...\n</Carousel>`,
       render: (
         <>
@@ -118,7 +120,7 @@ const carouselDemo: DemoConfig = {
             </Carousel>
           </div>
           <p style={{ color: '#999', marginTop: 8 }}>
-            当前幻灯片在最前面，其他幻灯片按层次堆叠在后面，产生3D视觉效果
+            当前幻灯片在最前面，其他圆角卡片按层次堆叠在后面，产生带阴影的 3D 视觉效果
           </p>
         </>
       ),
