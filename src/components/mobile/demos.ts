@@ -25,6 +25,7 @@ import MProgressDemo from './MProgress/demo';
 import MSkeletonDemo from './MSkeleton/demo';
 import MToastDemo from './MToast/demo';
 import MMessageDemo from './MMessage/demo';
+import MNavBarDemo from './MNavBar/demo';
 import MWatermarkDemo from './MWatermark/demo';
 import MGridDemo from './MGrid/demo';
 import MLayoutDemo from './MLayout/demo';
@@ -71,6 +72,7 @@ export const mobileDemoConfigs: Record<string, DemoConfig> = {
   MSkeleton: MSkeletonDemo,
   MToast: MToastDemo,
   MMessage: MMessageDemo,
+  MNavBar: MNavBarDemo,
   MWatermark: MWatermarkDemo,
   MGrid: MGridDemo,
   MLayout: MLayoutDemo,

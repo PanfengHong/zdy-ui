@@ -162,6 +162,7 @@ export const mobileMenuGroups: MenuGroup[] = [
     label: '展示',
     items: [
       { id: 'm-menu', label: 'MMenu 菜单', icon: '📋', type: 'component', component: 'MMenu', path: '/components/MMenu?platform=mobile' },
+      { id: 'm-navbar', label: 'MNavBar 导航栏', icon: '🧭', type: 'component', component: 'MNavBar', path: '/components/MNavBar?platform=mobile' },
       { id: 'm-carousel', label: 'MCarousel 走马灯', icon: '🎠', type: 'component', component: 'MCarousel', path: '/components/MCarousel?platform=mobile' },
       { id: 'm-table', label: 'MTable 表格', icon: '📋', type: 'component', component: 'MTable', path: '/components/MTable?platform=mobile' },
       { id: 'm-list', label: 'MList 列表', icon: '📝', type: 'component', component: 'MList', path: '/components/MList?platform=mobile' },

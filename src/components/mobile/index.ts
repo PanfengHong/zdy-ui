@@ -23,6 +23,7 @@ export { default as MToast } from './MToast';
 
 // 展示组件
 export { default as MMenu } from './MMenu';
+export { default as MNavBar } from './MNavBar';
 export { default as MCarousel } from './MCarousel';
 export { default as MTable } from './MTable';
 export { default as MList } from './MList';

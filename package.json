@@ -380,6 +380,11 @@
       "require": "./dist/mobile/MMessage.js",
       "types": "./dist/mobile/MMessage.d.ts"
     },
+    "./mobile/MNavBar": {
+      "import": "./dist/mobile/MNavBar.js",
+      "require": "./dist/mobile/MNavBar.js",
+      "types": "./dist/mobile/MNavBar.d.ts"
+    },
     "./mobile/MPagination": {
       "import": "./dist/mobile/MPagination.js",
       "require": "./dist/mobile/MPagination.js",
