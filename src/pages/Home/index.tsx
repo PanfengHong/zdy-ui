@@ -88,7 +88,7 @@ const HomePage = () => {
             shape="round"
             size="large"
           >
-            v1.0 正式发布
+            v2.0 正式发布
           </Tag>
           <h1 className="home-hero-title">
             Zdy <span className="highlight">Design</span>
