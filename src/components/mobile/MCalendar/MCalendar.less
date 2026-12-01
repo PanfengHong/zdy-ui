@@ -3,7 +3,7 @@
 .zdy-mobile-calendar {
   width: 100%;
   overflow: hidden;
-  background: @background-color-hover;
+  background: #fff;
   border: 1px solid @border-color-split;
   border-radius: @border-radius-lg;
 
@@ -87,6 +87,7 @@
   }
 
   &-cell {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -96,9 +97,10 @@
     padding: 0;
     color: @text-color;
     font-size: @mobile-font-size-base;
-    background: #fff;
-    border: 1px solid @border-color-split;
-    margin: -1px 0 0 -1px;
+    background: transparent;
+    border: none;
+    border-radius: @border-radius-sm;
+    margin: 0;
     -webkit-tap-highlight-color: transparent;
 
     &:active:not(&--disabled) {
@@ -107,11 +109,20 @@
 
     &-value {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 2px;
       min-width: 28px;
-      height: 28px;
+      height: 32px;
       border-radius: 50%;
+    }
+
+    &-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: @primary-color;
     }
 
     &-extra {
@@ -124,21 +135,34 @@
       color: @text-color-disabled;
     }
 
+    // 今天在数字下方增加圆点，与选中态的整格背景高亮区分
     &--today &-value {
-      background: @primary-color;
-      color: #fff;
-    }
-
-    &--selected &-value {
       color: @primary-color;
       font-weight: 600;
     }
 
-    // 今天同时被选中时保留蓝底白字，避免字体被同色圆圈遮挡
-    &--today&--selected &-value {
-      background: @primary-color;
+    // 选中态整格高亮，保证在月视图中足够醒目
+    &--selected {
       color: #fff;
+      background: @primary-color;
       font-weight: 600;
+    }
+
+    &--selected &-value {
+      color: #fff;
+      box-shadow: none;
+    }
+
+    &--today&--selected &-dot {
+      background: #fff;
+    }
+
+    &--selected &-extra {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    &--selected:active:not(&--disabled) {
+      background: @primary-color-active;
     }
 
     &--disabled {

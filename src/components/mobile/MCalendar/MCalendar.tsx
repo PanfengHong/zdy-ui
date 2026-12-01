@@ -135,7 +135,10 @@ const MCalendar: React.FC<MCalendarProps> = ({
                   disabled={disabled}
                   onClick={() => handleDateSelect(date)}
                 >
-                  <span className="zdy-mobile-calendar-cell-value">{date.getDate()}</span>
+                  <span className="zdy-mobile-calendar-cell-value">
+                    {date.getDate()}
+                    {isToday(date) && <span className="zdy-mobile-calendar-cell-dot" />}
+                  </span>
                   {dateCellRender && <span className="zdy-mobile-calendar-cell-extra">{dateCellRender(date)}</span>}
                 </button>
               );
