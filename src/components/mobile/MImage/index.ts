@@ -1,2 +1,2 @@
 export { default } from './MImage';
-export type { MImageProps, MImageFit } from './MImage';
+export type { MImageProps, MImageFit, MImageHandle } from './MImage';

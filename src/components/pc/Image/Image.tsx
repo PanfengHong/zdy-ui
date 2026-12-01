@@ -1,14 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { createRef, forwardRef, useImperativeHandle } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
-import type { MouseEventHandler, ReactEventHandler } from 'react';
 
+import { closeStaticPreview, showStaticPreview, useImage } from '../../shared/Image';
+import type { ImageHandle } from '../../shared/Image';
+import type { ForwardRefExoticComponent, RefAttributes } from 'react';
 import type { ImageProps } from './types';
 import './Image.less';
 
-type ImageStatus = 'loading' | 'loaded' | 'error';
+type ImageComponent = ForwardRefExoticComponent<ImageProps & RefAttributes<ImageHandle>> & {
+  show: (source: string | string[], index?: number) => void;
+  close: () => void;
+};
 
-const Image = ({
+const ImageBase = forwardRef<ImageHandle, ImageProps>(({
   src,
   alt = '',
   width,
@@ -16,61 +21,35 @@ const Image = ({
   fit = 'cover',
   lazy = false,
   preview = false,
+  previewSrcList,
   placeholder,
   fallback,
   className = '',
   style,
   onClick,
   onLoad,
-  onError
-}: ImageProps) => {
-  const imgRef = useRef<HTMLImageElement>(null);
-  const [status, setStatus] = useState<ImageStatus>('loading');
-  const [previewVisible, setPreviewVisible] = useState(false);
+  onError,
+  onPreviewClose
+}, ref) => {
+  const {
+    imgRef,
+    status,
+    showError,
+    showPlaceholder,
+    previewVisible,
+    previewSrc,
+    previewIndex,
+    previewCount,
+    canPreviewGroup,
+    closePreview,
+    show,
+    switchPreview,
+    handleClick,
+    handleLoad,
+    handleError
+  } = useImage({ src, preview, previewSrcList, onPreviewClose, onClick, onLoad, onError });
 
-  // 地址变化时重置状态，并处理缓存图片（complete 时不会再触发 load）
-  useEffect(() => {
-    setStatus('loading');
-    const img = imgRef.current;
-    if (img?.complete) {
-      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
-    }
-  }, [src]);
-
-  // 预览态：ESC 关闭并锁定页面滚动
-  useEffect(() => {
-    if (!previewVisible) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPreviewVisible(false);
-    };
-    document.addEventListener('keydown', handleKeyDown);
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [previewVisible]);
-
-  const handleClick: MouseEventHandler<HTMLDivElement> = event => {
-    onClick?.(event);
-    if (preview && status === 'loaded') {
-      setPreviewVisible(true);
-    }
-  };
-
-  const handleLoad: ReactEventHandler<HTMLImageElement> = event => {
-    setStatus('loaded');
-    onLoad?.(event);
-  };
-
-  const handleError: ReactEventHandler<HTMLImageElement> = event => {
-    setStatus('error');
-    onError?.(event);
-  };
+  useImperativeHandle(ref, () => ({ show, close: closePreview }), [show, closePreview]);
 
   return (
     <>
@@ -96,24 +75,63 @@ const Image = ({
             onError={handleError}
           />
         )}
-        {status === 'loading' && (
+        {showPlaceholder && (
           <span className="zdy-image-placeholder">{placeholder ?? '加载中'}</span>
         )}
-        {(status === 'error' || !src) && (
+        {showError && (
           <span className="zdy-image-error">{fallback ?? '加载失败'}</span>
         )}
       </div>
 
-      {preview &&
-        previewVisible &&
+      {previewVisible &&
         createPortal(
-          <div className="zdy-image-preview" onClick={() => setPreviewVisible(false)}>
-            <img src={src} alt={alt} onClick={event => event.stopPropagation()} />
+          <div className="zdy-image-preview" onClick={closePreview}>
+            <img
+              key={`${previewIndex}-${previewSrc}`}
+              className="zdy-image-preview-img"
+              src={previewSrc}
+              alt={alt}
+              onClick={event => event.stopPropagation()}
+            />
+            {canPreviewGroup && (
+              <>
+                <button
+                  type="button"
+                  className="zdy-image-preview-nav zdy-image-preview-nav--prev"
+                  aria-label="上一张"
+                  disabled={previewIndex === 0}
+                  onClick={event => {
+                    event.stopPropagation();
+                    switchPreview(-1);
+                  }}
+                >
+                  ‹
+                </button>
+                <span
+                  className="zdy-image-preview-counter"
+                  onClick={event => event.stopPropagation()}
+                >
+                  {previewIndex + 1} / {previewCount}
+                </span>
+                <button
+                  type="button"
+                  className="zdy-image-preview-nav zdy-image-preview-nav--next"
+                  aria-label="下一张"
+                  disabled={previewIndex === previewCount - 1}
+                  onClick={event => {
+                    event.stopPropagation();
+                    switchPreview(1);
+                  }}
+                >
+                  ›
+                </button>
+              </>
+            )}
             <button
               type="button"
               className="zdy-image-preview-close"
               aria-label="关闭预览"
-              onClick={() => setPreviewVisible(false)}
+              onClick={closePreview}
             >
               ×
             </button>
@@ -122,6 +140,19 @@ const Image = ({
         )}
     </>
   );
+});
+
+const Image = ImageBase as ImageComponent;
+
+Image.displayName = 'Image';
+
+Image.show = (source, index = 0) => {
+  if (typeof document === 'undefined') return;
+  const ref = createRef<ImageHandle>();
+  showStaticPreview(onClose => <ImageBase ref={ref} onPreviewClose={onClose} preview />);
+  ref.current?.show(source, index);
 };
+
+Image.close = closeStaticPreview;
 
 export default Image;
