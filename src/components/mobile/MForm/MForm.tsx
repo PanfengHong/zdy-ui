@@ -349,16 +349,18 @@ export const MFormItem = ({
           {colon && typeof label === 'string' && <span>：</span>}
         </div>
       )}
-      <div className="zdy-mobile-form-item-control">{enhancedChildren}</div>
-      {(error || help) && (
-        <div className={classNames('zdy-mobile-form-item-message', {
-          'zdy-mobile-form-item-message--error': Boolean(error)
-        })}
-        >
-          {error ?? help}
-        </div>
-      )}
-      {extra && <div className="zdy-mobile-form-item-extra">{extra}</div>}
+      <div className="zdy-mobile-form-item-control">
+        {enhancedChildren}
+        {(error || help) && (
+          <div className={classNames('zdy-mobile-form-item-message', {
+            'zdy-mobile-form-item-message--error': Boolean(error)
+          })}
+          >
+            {error ?? help}
+          </div>
+        )}
+        {extra && <div className="zdy-mobile-form-item-extra">{extra}</div>}
+      </div>
     </div>
   );
 };
