@@ -177,7 +177,8 @@ export default defineConfig((): UserConfig => {
         },
       },
       build: {
-        emptyOutDir: true,
+        // 不清空目录，避免沙箱环境下删除旧静态页失败；SEO 脚本会覆盖全部已知路由。
+        emptyOutDir: false,
         outDir: path.resolve(dirname, 'dist-demo'),
       },
     };

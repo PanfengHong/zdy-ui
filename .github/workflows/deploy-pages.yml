@@ -49,6 +49,7 @@ jobs:
           # Dynamically infer Pages base from the repository name so the workflow
           # stays correct if the repo is forked or renamed.
           BASE: "/${{ github.event.repository.name }}/"
+          SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
         run: npm run build:demo
 
       - name: Setup Pages
