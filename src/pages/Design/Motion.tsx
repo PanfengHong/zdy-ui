@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Carousel, Collapse, Loading, Table } from '../../components/pc';
+import { Button, Carousel, Collapse, Loading, Table, Tabs } from '../../components/pc';
 import type { TableColumn, TableRecord } from '../../components/pc/Table/types';
 import MDateTimePicker from '../../components/mobile/MDateTimePicker/MDateTimePicker';
 import MSwipeAction from '../../components/mobile/MSwipeAction/MSwipeAction';
@@ -54,6 +54,19 @@ const pickerSpecs: MotionSpecRow[] = [
   { name: 'MDateTimePicker', effect: '选项透明度按距选中项距离渐变', duration: '随滚动实时', easing: '—' },
 ];
 
+const tabsSpecs: MotionSpecRow[] = [
+  { name: 'Tabs', effect: '滑块按测量宽度与位置平移，首次就绪淡入', duration: '0.3s / 0.2s', easing: 'cubic-bezier(0.4, 0, 0.2, 1) / ease' },
+  { name: 'MTabs', effect: '滑块平移与内容轨道同步位移', duration: '0.3s', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+  { name: 'MTabs', effect: '页签按压缩放反馈', duration: '0.1s', easing: 'ease' },
+];
+
+const introSpecs: MotionSpecRow[] = [
+  { name: 'Intro', effect: '高亮框从当前目标平移到下一目标（位置与尺寸）', duration: '0.3s', easing: 'ease' },
+  { name: 'MIntro', effect: '高亮框 top / left / width / height 连续过渡', duration: '0.25s', easing: 'ease' },
+  { name: 'Intro', effect: '提示卡缩放淡入（辅助反馈）', duration: '0.25s', easing: 'ease' },
+  { name: 'MIntro', effect: '提示卡淡入并上移 4px（辅助反馈）', duration: '0.22s', easing: 'ease' },
+];
+
 const feedbackSpecs: MotionSpecRow[] = [
   { name: 'Carousel', effect: 'slide / fade 切换', duration: '0.5s', easing: 'ease' },
   { name: 'Carousel', effect: 'stack 3D 圆角卡片堆叠', duration: '0.5s', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
@@ -70,6 +83,8 @@ const carouselSlides = [
 const DesignMotionPage = () => {
   const [dialogReplayKey, setDialogReplayKey] = useState(0);
   const [effect, setEffect] = useState<DemoTabsEffect>('slide');
+  const [introStep, setIntroStep] = useState(0);
+  const introIndex = introStep % 2;
 
   return (
     <section className="design-section">
@@ -197,6 +212,61 @@ const DesignMotionPage = () => {
             </div>
           </div>
           <MotionSpec rows={pickerSpecs} />
+        </div>
+
+        <h3>导航与引导</h3>
+        <p>
+          页签滑块通过测量页签宽度与位置后使用 transform 平移，避免触发布局动画；
+          移动端内容轨道与滑块使用同一条曲线。新手引导的主动效是高亮框从一个目标
+          平滑移动到下一个目标，提示卡只做轻量反馈，不承担主要动效。
+        </p>
+        <div className="motion-demo-grid">
+          <div className="motion-demo-card">
+            <div className="motion-demo-head">
+              <div>
+                <h4>Tabs 滑块动效</h4>
+                <p>点击不同页签，观察滑块按目标页签宽度与位置平移。</p>
+              </div>
+            </div>
+            <div className="motion-demo-stage">
+              <Tabs defaultActiveKey="1">
+                <Tabs.TabPane tabKey="1" title="概览">
+                  概览内容
+                </Tabs.TabPane>
+                <Tabs.TabPane tabKey="2" title="详情">
+                  详情内容
+                </Tabs.TabPane>
+                <Tabs.TabPane tabKey="3" title="设置">
+                  设置内容
+                </Tabs.TabPane>
+              </Tabs>
+            </div>
+            <MotionSpec rows={tabsSpecs} />
+          </div>
+          <div className="motion-demo-card">
+            <div className="motion-demo-head">
+              <div>
+                <h4>Intro 高亮框移动</h4>
+                <p>点击“下一步”，观察同一个高亮框从目标 A 平滑移动到目标 B，再返回。</p>
+              </div>
+              <Button size="small" onClick={() => setIntroStep(step => step + 1)}>下一步</Button>
+            </div>
+            <div className="motion-demo-stage motion-demo-stage--intro">
+              <div className="motion-intro-demo">
+                <div className="motion-intro-demo-target">目标 A</div>
+                <div className="motion-intro-demo-target">目标 B</div>
+                <div
+                  className="motion-intro-demo-highlight"
+                  style={{ left: introIndex === 0 ? '0%' : '50%', marginLeft: introIndex === 0 ? 0 : 6 }}
+                >
+                  <div className="motion-intro-demo-tooltip">
+                    第 {introIndex + 1} 步 / 共 2 步
+                  </div>
+                </div>
+              </div>
+            </div>
+            <MotionSpec rows={introSpecs} />
+          </div>
         </div>
 
         <h3>切换与反馈</h3>

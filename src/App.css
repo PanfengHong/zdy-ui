@@ -1315,6 +1315,53 @@
   border-radius: 6px;
 }
 
+.motion-demo-stage--intro {
+  align-items: flex-start;
+  min-height: 170px;
+  padding-top: 28px;
+}
+
+.motion-intro-demo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: min(420px, 100%);
+}
+
+.motion-intro-demo-target {
+  padding: 18px 12px;
+  color: #666;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+}
+
+.motion-intro-demo-highlight {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: calc(50% - 6px);
+  border: 2px solid #1677ff;
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px rgba(22, 119, 255, 0.12);
+  pointer-events: none;
+  transition: left 0.3s ease, margin-left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.motion-intro-demo-tooltip {
+  position: absolute;
+  bottom: -36px;
+  left: -2px;
+  padding: 6px 10px;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  background: #1677ff;
+  border-radius: 6px;
+}
+
 @media (max-width: 768px) {
   .motion-demo-head {
     flex-direction: column;
@@ -1323,7 +1370,7 @@
 
 /* CSS 页面 */
 .design-content h4 {
-  margin: 24px 0 8px;
+  margin: 0;
   color: #333;
   font-size: 14px;
   font-weight: 600;
