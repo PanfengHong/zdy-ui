@@ -501,7 +501,8 @@
     "lint": "eslint .",
     "build:demo": "BUILD_MODE=demo vite build",
     "preview": "vite preview",
-    "preview:demo": "vite preview --distDir dist-demo --port 4173"
+    "preview:demo": "vite preview --distDir dist-demo --port 4173",
+    "prepare": "husky"
   },
   "peerDependencies": {
     "react": ">=17.0.0",
@@ -514,6 +515,8 @@
     "react-router-dom": "^7.18.2"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^9.39.1",
     "@testing-library/react": "^16.3.1",
     "@types/node": "^24.10.1",
@@ -524,6 +527,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "husky": "^9.1.7",
     "less": "^4.5.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
