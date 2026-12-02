@@ -55,13 +55,44 @@
   &-content {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 8px;
   }
 
   &-item {
+    box-sizing: border-box;
+    width: 112px;
+    padding: 10px 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
+
+    &--clickable {
+      border: 0;
+      border-radius: var(--zdy-border-radius-base);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: var(--zdy-bg-hover);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--zdy-color-primary);
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  &-item-label {
+    max-width: 100%;
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

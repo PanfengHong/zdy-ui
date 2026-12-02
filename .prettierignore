@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-demo
+coverage
+.screenshots
+public
+.codebuddy
+package-lock.json
+pnpm-lock.yaml
+*.tgz

@@ -49,7 +49,7 @@ const PanelContent: React.FC<{
   };
 
   const defaultExpandIcon = expandIcon !== undefined ? expandIcon : (
-    <Icon type="right" size={14} color="currentColor" />
+    <Icon type="chevron-right" size={14} color="currentColor" />
   );
 
   const childrenNode = shouldRender || !hidden ? children : null;

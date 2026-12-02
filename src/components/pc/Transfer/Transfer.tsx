@@ -195,7 +195,7 @@ const Transfer: React.FC<TransferProps> = ({
   defaultTargetKeys = [],
   selectedKeys: controlledSelectedKeys,
   titles = ["源列表", "目标列表"],
-  operations = [<Icon type="right" />, <Icon type="left" />],
+  operations = [<Icon type="chevron-right" />, <Icon type="chevron-left" />],
   showSearch = false,
   filterOption = defaultFilter,
   listStyle,

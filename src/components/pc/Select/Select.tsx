@@ -154,7 +154,7 @@ const Select = ({
         <div className="zdy-select-trigger" onClick={handleToggle}>
           <span className="zdy-select-value">{displayValue}</span>
           <span className="zdy-select-arrow">
-            <Icon type="down" size={14} color="currentColor" />
+            <Icon type="chevron-down" size={14} color="currentColor" />
           </span>
         </div>
       </div>

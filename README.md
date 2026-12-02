@@ -14,7 +14,7 @@ git: https://github.com/PanfengHong/zdy-ui
 - **按需加载 / Tree-shaking**：通过 `exports` 子路径支持单组件引入，配合 Vite/Rollup 的 Tree-shaking 进一步减小体积。
 - **主题变量**：基于 Less 变量统一管理主色、字号、圆角、阴影等设计 Token，便于定制主题。
 - **无障碍**：关键交互组件支持键盘操作与 ARIA 属性。
-- **零额外运行时依赖**：除 `react` / `react-dom` / `classnames` 外不依赖任何第三方库。
+- **依赖精简**：运行时仅依赖 `react` / `react-dom` / `classnames`；图标统一使用 Lucide（`lucide-react`，按需引入），本地图标实现保留以便后续自研替换。
 
 ## 技术栈
 
@@ -27,6 +27,7 @@ git: https://github.com/PanfengHong/zdy-ui
 | 类型检查 | tsc（`tsconfig.types.json` 独立产出 `.d.ts`） |
 | 代码规范 | ESLint 9 + typescript-eslint                  |
 | 类名组合 | classnames                                    |
+| 图标     | Lucide（`lucide-react`，按需引入）            |
 | 包管理   | npm                                           |
 
 ## 组件总览

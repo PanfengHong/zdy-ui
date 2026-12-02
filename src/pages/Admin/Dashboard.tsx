@@ -15,10 +15,10 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { label: '总用户数', value: '12,846', delta: '12.5%', up: true, icon: 'people', tone: 'blue' },
+  { label: '总用户数', value: '12,846', delta: '12.5%', up: true, icon: 'users', tone: 'blue' },
   { label: '今日订单', value: '1,024', delta: '8.2%', up: true, icon: 'package', tone: 'green' },
   { label: '本月销售额', value: '¥ 328,560', delta: '15.4%', up: true, icon: 'heart', tone: 'orange' },
-  { label: '待处理工单', value: '23', delta: '4.1%', up: false, icon: 'warning', tone: 'red' },
+  { label: '待处理工单', value: '23', delta: '4.1%', up: false, icon: 'circle-exclamation-point', tone: 'red' },
 ];
 
 const visitTrend = [
@@ -164,7 +164,7 @@ const AdminDashboardPage = () => {
               <span className="admin-stat-label">{item.label}</span>
               <strong className="admin-stat-value">{item.value}</strong>
               <span className={`admin-stat-trend ${item.up ? 'is-up' : 'is-down'}`}>
-                <Icon type={item.up ? 'caret-up' : 'caret-down'} size={12} />
+                <Icon type={item.up ? 'arrow-up' : 'arrow-down'} size={12} />
                 {item.delta}
                 <i>较上周</i>
               </span>

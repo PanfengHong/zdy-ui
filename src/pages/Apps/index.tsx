@@ -27,7 +27,7 @@ const AppsPage = () => (
           </span>
           <span className="apps-card-footer">
             <span>React · TypeScript</span>
-            <Icon type="right" size={16} />
+            <Icon type="chevron-right" size={16} />
           </span>
         </Link>
       </div>

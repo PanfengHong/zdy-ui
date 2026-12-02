@@ -230,7 +230,7 @@ const Pagination: React.FC<PaginationProps> = ({
           onClick={goPrev}
           disabled={disabled || current <= 1}
         >
-          <Icon type="left" size={14} color="currentColor" />
+          <Icon type="chevron-left" size={14} color="currentColor" />
         </button>
         <span className="zdy-pagination-simple-pager">
           <input
@@ -253,7 +253,7 @@ const Pagination: React.FC<PaginationProps> = ({
           onClick={goNext}
           disabled={disabled || current >= totalPages}
         >
-          <Icon type="right" size={14} color="currentColor" />
+          <Icon type="chevron-right" size={14} color="currentColor" />
         </button>
       </div>
     );
@@ -274,7 +274,7 @@ const Pagination: React.FC<PaginationProps> = ({
         onClick={goPrev}
         disabled={disabled || current <= 1}
       >
-        <Icon type="left" size={14} color="currentColor" />
+        <Icon type="chevron-left" size={14} color="currentColor" />
       </button>
 
       {/* 页码列表 */}
@@ -288,7 +288,7 @@ const Pagination: React.FC<PaginationProps> = ({
         onClick={goNext}
         disabled={disabled || current >= totalPages}
       >
-        <Icon type="right" size={14} color="currentColor" />
+        <Icon type="chevron-right" size={14} color="currentColor" />
       </button>
 
       {sizeChanger}

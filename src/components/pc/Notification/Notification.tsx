@@ -44,10 +44,10 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
   };
 
   const iconMap: Record<NotificationType, React.ReactNode> = {
-    success: (<Icon type='confirm' />),
+    success: (<Icon type='circle-check' />),
     info: (<Icon type='info' />),
-    warning: (<Icon type='warning' />),
-    error: (<Icon type='error' />)
+    warning: (<Icon type='circle-exclamation-point' />),
+    error: (<Icon type='circle-x' />)
   };
 
   return (

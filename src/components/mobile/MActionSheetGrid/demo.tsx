@@ -18,7 +18,7 @@ const stateActions: MActionSheetGridAction[] = [
   { key: 'service', icon: <Icon type="message" size={24} />, label: '客服', dot: true },
   { key: 'cart', icon: <Icon type="cart" size={24} />, label: '购物车', badge: 5 },
   { key: 'favorite', icon: <Icon type="star" size={24} />, label: '已收藏', color: 'var(--zdy-color-warning)' },
-  { key: 'settings', icon: <Icon type="setting" size={24} />, label: '设置', disabled: true },
+  { key: 'settings', icon: <Icon type="settings" size={24} />, label: '设置', disabled: true },
   { key: 'order', icon: <Icon type="package" size={24} />, label: '订单' },
   { key: 'shop', icon: <Icon type="shop" size={24} />, label: '店铺' },
   { key: 'home', icon: <Icon type="home" size={24} />, label: '首页' },
@@ -99,7 +99,7 @@ const mActionSheetGridDemo: DemoConfig = {
   actions={[
     { key: 'service', icon: <Icon type="message" />, label: '客服', dot: true },
     { key: 'cart', icon: <Icon type="cart" />, label: '购物车', badge: 5 },
-    { key: 'settings', icon: <Icon type="setting" />, label: '设置', disabled: true }
+    { key: 'settings', icon: <Icon type="settings" />, label: '设置', disabled: true }
   ]}
   cancelText={null}
   onClose={() => setVisible(false)}

@@ -8,7 +8,7 @@ import './Tree.less';
 // 默认 switcher 箭头图标
 const DefaultSwitcher: React.FC<{ expanded: boolean }> = ({ expanded }) => (
   <Icon
-    type="caret-right"
+    type="chevron-right"
     size={10}
     color="currentColor"
     style={{ transform: expanded ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s ease' }}

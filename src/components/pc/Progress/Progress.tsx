@@ -16,10 +16,10 @@ const statusColorMap: Record<string, string> = {
 
 const statusIconMap: Record<string, React.ReactNode> = {
   success: (
-    <Icon type="confirm" />
+    <Icon type="circle-check" />
   ),
   exception: (
-    <Icon type="error" />
+    <Icon type="circle-x" />
   )
 };
 

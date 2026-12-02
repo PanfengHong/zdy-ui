@@ -144,11 +144,11 @@ const tagDemo: DemoConfig = {
     },
     {
       title: '胶囊形状',
-      code: `<Tag color="blue" shape="round" icon={<Icon type="confirm" />}>v1.0 正式发布</Tag>
+      code: `<Tag color="blue" shape="round" icon={<Icon type="circle-check" />}>v1.0 正式发布</Tag>
 <Tag.CheckableTag size="small" shape="round" defaultChecked>胶囊标签</Tag.CheckableTag>`,
       render: (
         <>
-          <Tag color="blue" shape="round" icon={<Icon type="confirm" />}>v1.0 正式发布</Tag>
+          <Tag color="blue" shape="round" icon={<Icon type="circle-check" />}>v1.0 正式发布</Tag>
           <Tag.CheckableTag size="small" shape="round" defaultChecked>胶囊标签</Tag.CheckableTag>
         </>
       ),

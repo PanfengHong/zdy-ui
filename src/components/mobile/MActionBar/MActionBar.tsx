@@ -112,7 +112,7 @@ const MActionBar: React.FC<MActionBarProps> = ({
                 onClick={() => setMoreOpen(true)}
               >
                 <span className="zdy-mobile-action-bar-icon">
-                  <Icon type="more-horizontal" size={22} />
+                  <Icon type="more" size={22} />
                 </span>
                 <span className="zdy-mobile-action-bar-icon-label">更多</span>
               </button>

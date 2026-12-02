@@ -233,7 +233,7 @@ const MCascader = ({
                 >
                   <span className="zdy-mobile-cascader-option-label">{option.label}</span>
                   {hasChildren ? (
-                    <Icon type="right" size={16} />
+                    <Icon type="chevron-right" size={16} />
                   ) : selected ? (
                     <Icon type="check" size={16} />
                   ) : null}
@@ -271,7 +271,7 @@ const MCascader = ({
           {displayContent}
         </span>
         <Icon
-          type="down"
+          type="chevron-down"
           size={14}
           className={classNames('zdy-mobile-cascader-arrow', {
             'zdy-mobile-cascader-arrow--opened': opened

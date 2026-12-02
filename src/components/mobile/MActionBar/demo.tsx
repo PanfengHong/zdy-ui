@@ -11,7 +11,7 @@ const actionIcons = {
   shop: <Icon type="shop" size={22} />,
   favorite: <Icon type="star" size={22} />,
   order: <Icon type="package" size={22} />,
-  settings: <Icon type="setting" size={22} />,
+  settings: <Icon type="settings" size={22} />,
 };
 
 const baseIcons: MActionBarIconAction[] = [

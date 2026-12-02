@@ -564,7 +564,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
           <span className="zdy-color-picker-trigger-block" style={{ background: triggerColorStr }} />
           {showText && <span className="zdy-color-picker-trigger-text">{displayText}</span>}
           <span className="zdy-color-picker-trigger-arrow">
-            <Icon type="down" size={12} color="currentColor" />
+            <Icon type="chevron-down" size={12} color="currentColor" />
           </span>
         </div>
       </div>

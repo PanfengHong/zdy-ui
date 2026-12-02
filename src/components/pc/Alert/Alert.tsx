@@ -34,10 +34,10 @@ const Alert: React.FC<BaseAlertProps> = ({
     >
       {showIcon && (
         <span className="zdy-alert-icon" style={{ color: ALERT_ICON_COLOR[type] }}>
-          {type === 'success' && (<Icon type="confirm" size={16} />)}
+          {type === 'success' && (<Icon type="circle-check" size={16} />)}
           {type === 'info' && (<Icon type="info" size={16} />)}
-          {type === 'warning' && (<Icon type="warning" size={16} />)}
-          {type === 'error' && (<Icon type="error" size={16} />)}
+          {type === 'warning' && (<Icon type="circle-exclamation-point" size={16} />)}
+          {type === 'error' && (<Icon type="circle-x" size={16} />)}
         </span>
       )}
 

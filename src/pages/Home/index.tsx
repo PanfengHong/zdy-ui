@@ -84,7 +84,7 @@ const HomePage = () => {
           <Tag
             className="home-hero-badge"
             color="blue"
-            icon={<Icon type="confirm" size={14} />}
+            icon={<Icon type="circle-check" size={14} />}
             shape="round"
             size="large"
           >
@@ -281,7 +281,7 @@ const HomePage = () => {
             <Link to="/components/overview">
               <Button type="primary" shape="round">
                 浏览全部组件
-                <Icon type="right" size={14} className="home-guide-btn-icon" />
+                <Icon type="chevron-right" size={14} className="home-guide-btn-icon" />
               </Button>
             </Link>
           </div>

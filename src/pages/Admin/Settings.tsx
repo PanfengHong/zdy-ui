@@ -176,7 +176,7 @@ const AdminSettingsPage = () => {
                 清理系统缓存
               </Button>
               <Button type="danger" onClick={() => Message.error('重置系统需要二次确认（演示）')}>
-                <Icon type="warning" size={14} />
+                <Icon type="circle-exclamation-point" size={14} />
                 重置系统配置
               </Button>
             </div>

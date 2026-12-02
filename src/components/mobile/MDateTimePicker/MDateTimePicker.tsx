@@ -710,7 +710,7 @@ const MDateTimePicker = ({
         <span className="zdy-mobile-datetimepicker-trigger-text">
           {currentValue ? formatDate(currentValue, activeFormat) : placeholder}
         </span>
-        <Icon type="down" size={16} />
+        <Icon type="chevron-down" size={16} />
       </button>
       {inline ? sheet : sheet && createPortal(sheet, document.body)}
     </>

@@ -246,7 +246,7 @@ const Cascader = ({
           </button>
         )}
         <span className={classNames('zdy-cascader-arrow', { 'zdy-cascader-arrow--open': open })}>
-          <Icon type="down" size={14} />
+          <Icon type="chevron-down" size={14} />
         </span>
       </div>
 
@@ -282,7 +282,7 @@ const Cascader = ({
                       >
                         <span className="zdy-cascader-option-label">{option.label}</span>
                         {option.children?.length ? (
-                          <Icon type="right" size={12} />
+                          <Icon type="chevron-right" size={12} />
                         ) : selected ? (
                           <Icon type="check" size={14} />
                         ) : null}

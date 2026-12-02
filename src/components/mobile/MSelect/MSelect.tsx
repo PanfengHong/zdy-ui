@@ -196,7 +196,7 @@ const MSelect = ({
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <Icon
-          type="down"
+          type="chevron-down"
           size={14}
           className={classNames('zdy-mobile-select-arrow', {
             'zdy-mobile-select-arrow--opened': opened

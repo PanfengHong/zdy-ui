@@ -119,10 +119,10 @@ const collapseDemo: DemoConfig = {
     },
     {
       title: '自定义展开图标',
-      code: `<Collapse expandIcon={<Icon type="down" size={14} />} defaultActiveKey={['1']}>\n  <Collapse.Panel panelKey="1" header="面板一">内容一</Collapse.Panel>\n  <Collapse.Panel panelKey="2" header="面板二">内容二</Collapse.Panel>\n</Collapse>`,
+      code: `<Collapse expandIcon={<Icon type="chevron-down" size={14} />} defaultActiveKey={['1']}>\n  <Collapse.Panel panelKey="1" header="面板一">内容一</Collapse.Panel>\n  <Collapse.Panel panelKey="2" header="面板二">内容二</Collapse.Panel>\n</Collapse>`,
       render: (
         <Collapse
-          expandIcon={<Icon type="down" size={14} color="currentColor" />}
+          expandIcon={<Icon type="chevron-down" size={14} color="currentColor" />}
           defaultActiveKey={['1']}
         >
           <Collapse.Panel panelKey="1" header="This is panel header 1">

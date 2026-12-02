@@ -98,7 +98,7 @@ const MCalendar: React.FC<MCalendarProps> = ({
       {headerRender ? headerRender(viewDate, currentMode) : (
         <div className="zdy-mobile-calendar-header">
           <button type="button" className="zdy-mobile-calendar-nav" aria-label="上一个" onClick={goPrev}>
-            <Icon type="left" size={18} />
+            <Icon type="chevron-left" size={18} />
           </button>
           <button
             type="button"
@@ -108,7 +108,7 @@ const MCalendar: React.FC<MCalendarProps> = ({
             {headerTitle}
           </button>
           <button type="button" className="zdy-mobile-calendar-nav" aria-label="下一个" onClick={goNext}>
-            <Icon type="right" size={18} />
+            <Icon type="chevron-right" size={18} />
           </button>
           <button type="button" className="zdy-mobile-calendar-today" onClick={goToday}>今天</button>
         </div>

@@ -309,7 +309,7 @@ const MColorPicker = ({
           />
         </span>
         {showText && <span className="zdy-mobile-colorpicker-trigger-text">{displayText}</span>}
-        <Icon type="down" size={16} />
+        <Icon type="chevron-down" size={16} />
       </button>
       {inline ? sheet : sheet && createPortal(sheet, document.body)}
     </>

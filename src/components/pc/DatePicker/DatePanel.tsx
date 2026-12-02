@@ -37,11 +37,11 @@ const DatePanel: React.FC<DatePanelProps> = ({
     <div className={classNames('zdy-picker-panel', 'zdy-picker-date-panel', className)}>
       <div className="zdy-picker-panel-header">
         <button className="zdy-picker-panel-btn" onClick={goPrev} title="上个月">
-          <Icon type='left' />
+          <Icon type='chevron-left' />
         </button>
         <span className="zdy-picker-panel-title">{title}</span>
         <button className="zdy-picker-panel-btn" onClick={goNext} title="下个月">
-          <Icon type='right' />
+          <Icon type='chevron-right' />
         </button>
       </div>
       <div className="zdy-picker-panel-body">

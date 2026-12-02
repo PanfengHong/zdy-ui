@@ -69,13 +69,13 @@ const buttonDemo: DemoConfig = {
     },
     {
       title: '前后缀图标',
-      code: `<Button type="primary" prefix={<Icon type="add" size={14} />}>新增</Button>\n<Button type="default" prefix={<Icon type="search" size={14} />}>搜索</Button>\n<Button type="default" suffix={<Icon type="caret-down" size={14} />}>下拉</Button>\n<Button type="primary" prefix={<Icon type="back" size={14} />} suffix={<Icon type="forward" size={14} />}>导航</Button>`,
+      code: `<Button type="primary" prefix={<Icon type="add" size={14} />}>新增</Button>\n<Button type="default" prefix={<Icon type="search" size={14} />}>搜索</Button>\n<Button type="default" suffix={<Icon type="chevron-down" size={14} />}>下拉</Button>\n<Button type="primary" prefix={<Icon type="arrow-left" size={14} />} suffix={<Icon type="arrow-right" size={14} />}>导航</Button>`,
       render: (
         <div className="button-group">
           <Button type="primary" prefix={<Icon type="add" size={14} color="#fff" />}>新增</Button>
           <Button type="default" prefix={<Icon type="search" size={14} />}>搜索</Button>
-          <Button type="default" suffix={<Icon type="caret-down" size={14} />}>下拉</Button>
-          <Button type="primary" prefix={<Icon type="left" size={14} color="#fff" />} suffix={<Icon type="right" size={14} color="#fff" />}>导航</Button>
+          <Button type="default" suffix={<Icon type="chevron-down" size={14} />}>下拉</Button>
+          <Button type="primary" prefix={<Icon type="chevron-left" size={14} color="#fff" />} suffix={<Icon type="chevron-right" size={14} color="#fff" />}>导航</Button>
         </div>
       ),
     },

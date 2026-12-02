@@ -57,7 +57,7 @@ const AdminFormPage = () => {
         </div>
         <div className="admin-page-actions">
           <Button onClick={handleReset}>
-            <Icon type="cancel" size={14} />
+            <Icon type="circle-x" size={14} />
             重置表单
           </Button>
         </div>

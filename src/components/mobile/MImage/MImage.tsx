@@ -232,7 +232,7 @@ const MImageBase = forwardRef<MImageHandle, MImageProps>(({
               switchPreview(-1);
             }}
           >
-            <Icon type="left" size={20} />
+            <Icon type="chevron-left" size={20} />
           </button>
           <span
             className="zdy-mobile-image-preview-counter"
@@ -252,7 +252,7 @@ const MImageBase = forwardRef<MImageHandle, MImageProps>(({
               switchPreview(1);
             }}
           >
-            <Icon type="right" size={20} />
+            <Icon type="chevron-right" size={20} />
           </button>
         </>
       )}

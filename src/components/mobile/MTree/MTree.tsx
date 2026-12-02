@@ -223,7 +223,7 @@ const MTree = ({
                 disabled={nodeDisabled}
                 aria-label={expanded ? '收起' : '展开'}
               >
-                {switcherIcon ?? <Icon type={expanded ? 'down' : 'right'} size={16} />}
+                {switcherIcon ?? <Icon type={expanded ? 'chevron-down' : 'chevron-right'} size={16} />}
               </button>
             )}
 

@@ -37,7 +37,7 @@ const AdminLoginPage = () => {
     <div className="admin-login">
       <aside className="admin-login-panel">
         <Link className="admin-login-back" to="/">
-          <Icon type="back" size={14} />
+          <Icon type="arrow-left" size={14} />
           返回组件库官网
         </Link>
 
@@ -60,7 +60,7 @@ const AdminLoginPage = () => {
         <ul className="admin-login-features">
           {highlights.map((item) => (
             <li key={item}>
-              <Icon type="confirm" size={14} color="#4ade80" />
+              <Icon type="circle-check" size={14} color="#4ade80" />
               {item}
             </li>
           ))}
@@ -118,7 +118,7 @@ const AdminLoginPage = () => {
                 type="password"
                 size="large"
                 placeholder="请输入密码"
-                prefix={<Icon type="shield-check" size={14} />}
+                prefix={<Icon type="lock" size={14} />}
               />
             </FormItem>
 

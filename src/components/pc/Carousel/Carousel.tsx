@@ -305,7 +305,7 @@ const Carousel: React.FC<BaseCarouselProps> = ({
             type="button"
           >
             <span className="carousel-arrow-icon">
-              <Icon type="left" size={16} />
+              <Icon type="chevron-left" size={16} />
             </span>
           </button>
           <button
@@ -315,7 +315,7 @@ const Carousel: React.FC<BaseCarouselProps> = ({
             type="button"
           >
             <span className="carousel-arrow-icon">
-              <Icon type="right" size={16} />
+              <Icon type="chevron-right" size={16} />
             </span>
           </button>
         </>

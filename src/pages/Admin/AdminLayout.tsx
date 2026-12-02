@@ -14,9 +14,9 @@ interface AdminNavItem {
 
 const navItems: AdminNavItem[] = [
   { key: 'dashboard', label: '工作台', icon: 'home', desc: '数据概览与待办' },
-  { key: 'users', label: '用户管理', icon: 'people', desc: '用户列表与编辑' },
+  { key: 'users', label: '用户管理', icon: 'users', desc: '用户列表与编辑' },
   { key: 'form', label: '表单页', icon: 'edit', desc: '表单控件与校验' },
-  { key: 'settings', label: '系统设置', icon: 'setting', desc: '参数与安全配置' },
+  { key: 'settings', label: '系统设置', icon: 'settings', desc: '参数与安全配置' },
 ];
 
 const notices = [
@@ -80,7 +80,7 @@ const AdminLayout = () => {
 
         <div className="admin-sider-footer">
           <Link className="admin-back-link" to="/" title="返回组件库官网">
-            <Icon type="back" size={16} />
+            <Icon type="arrow-left" size={16} />
             {!collapsed && <span>返回组件库</span>}
           </Link>
         </div>
@@ -95,7 +95,7 @@ const AdminLayout = () => {
               title={collapsed ? '展开菜单' : '收起菜单'}
               onClick={() => setCollapsed((value) => !value)}
             >
-              <Icon type={collapsed ? 'right' : 'left'} size={16} />
+              <Icon type={collapsed ? 'chevron-right' : 'chevron-left'} size={16} />
             </button>
             <div className="admin-crumb">
               <Breadcrumb
@@ -154,7 +154,7 @@ const AdminLayout = () => {
                     className="admin-pop-item"
                     onClick={() => Message.info('账号设置页面演示中')}
                   >
-                    <Icon type="setting" size={14} />
+                    <Icon type="settings" size={14} />
                     账号设置
                   </button>
                   <div className="admin-pop-divider" />
@@ -163,7 +163,7 @@ const AdminLayout = () => {
                     className="admin-pop-item admin-pop-item--danger"
                     onClick={handleLogout}
                   >
-                    <Icon type="back" size={14} />
+                    <Icon type="arrow-left" size={14} />
                     退出登录
                   </button>
                 </div>
@@ -175,7 +175,7 @@ const AdminLayout = () => {
                   <span className="admin-user-name">{user?.displayName ?? '管理员'}</span>
                   <span className="admin-user-role">{user?.role ?? '管理员'}</span>
                 </span>
-                <Icon type="down" size={12} color="#9ca3af" />
+                <Icon type="chevron-down" size={12} color="#9ca3af" />
               </button>
             </Popover>
           </div>

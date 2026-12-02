@@ -344,7 +344,7 @@ const MPagination = ({
             disabled={disabled || activePage <= 1}
             onClick={goPrev}
           >
-            {mode === 'simple' ? '上一页' : <Icon type="left" size={20} />}
+            {mode === 'simple' ? '上一页' : <Icon type="chevron-left" size={20} />}
           </button>
 
           {mode === 'simple' ? (
@@ -366,7 +366,7 @@ const MPagination = ({
               <span className="zdy-mobile-pagination-current-value">{activePage}</span>
               <span className="zdy-mobile-pagination-current-sep">/</span>
               <span>{totalPages}</span>
-              <Icon type="caret-down" size={14} />
+              <Icon type="chevron-down" size={14} />
             </button>
           ) : (
             <div className="zdy-mobile-pagination-pages" ref={stripRef} aria-label="页码列表">
@@ -401,7 +401,7 @@ const MPagination = ({
               onClick={() => (openPanel === 'size' ? closeSheet() : openSheet('size'))}
             >
               <span>{currentPageSize} 条/页</span>
-              <Icon type="caret-down" size={12} />
+              <Icon type="chevron-down" size={12} />
             </button>
           )}
 
@@ -412,7 +412,7 @@ const MPagination = ({
             disabled={disabled || activePage >= totalPages}
             onClick={goNext}
           >
-            {mode === 'simple' ? '下一页' : <Icon type="right" size={20} />}
+            {mode === 'simple' ? '下一页' : <Icon type="chevron-right" size={20} />}
           </button>
         </div>
       </div>

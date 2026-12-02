@@ -519,6 +519,8 @@
     "build:barrels": "node scripts/generate-barrels.mjs",
     "build:all": "npm run build",
     "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "build:demo": "node scripts/build-demo.mjs",
     "seo:generate": "node scripts/generate-seo.mjs",
     "preview": "vite preview",
@@ -531,6 +533,7 @@
   },
   "dependencies": {
     "classnames": "^2.5.1",
+    "lucide-react": "^1.85.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.18.2"
@@ -550,6 +553,7 @@
     "globals": "^16.5.0",
     "husky": "^9.1.7",
     "less": "^4.5.1",
+    "prettier": "^3.10.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^8.2.2",

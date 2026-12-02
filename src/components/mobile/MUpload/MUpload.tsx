@@ -306,7 +306,7 @@ const MUpload = ({
               );
             }}
           >
-            <Icon type="left" size={18} />
+            <Icon type="chevron-left" size={18} />
           </button>
           <button
             type="button"
@@ -317,7 +317,7 @@ const MUpload = ({
               setPreviewIndex(index => (index === null ? null : (index + 1) % previewFiles.length));
             }}
           >
-            <Icon type="right" size={18} />
+            <Icon type="chevron-right" size={18} />
           </button>
           <span className="zdy-mobile-upload-preview-counter">
             {(previewIndex ?? 0) + 1} / {previewFiles.length}

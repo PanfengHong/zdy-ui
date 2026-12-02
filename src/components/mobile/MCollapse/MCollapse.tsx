@@ -48,7 +48,7 @@ const PanelContent: React.FC<{
   };
 
   const defaultExpandIcon =
-    expandIcon !== undefined ? expandIcon : <Icon type="right" size={16} color="currentColor" />;
+    expandIcon !== undefined ? expandIcon : <Icon type="chevron-right" size={16} color="currentColor" />;
   // destroyInactivePanel 的内容等收起动画结束后再卸载，避免动画过程中高度塌陷
   const childrenNode = renderContent || !hidden ? children : null;
 
