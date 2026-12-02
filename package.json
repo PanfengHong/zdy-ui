@@ -260,10 +260,20 @@
       "require": "./dist/pc/Watermark.js",
       "types": "./dist/pc/Watermark.d.ts"
     },
+    "./mobile/MActionBar": {
+      "import": "./dist/mobile/MActionBar.js",
+      "require": "./dist/mobile/MActionBar.js",
+      "types": "./dist/mobile/MActionBar.d.ts"
+    },
     "./mobile/MActionSheet": {
       "import": "./dist/mobile/MActionSheet.js",
       "require": "./dist/mobile/MActionSheet.js",
       "types": "./dist/mobile/MActionSheet.d.ts"
+    },
+    "./mobile/MActionSheetGrid": {
+      "import": "./dist/mobile/MActionSheetGrid.js",
+      "require": "./dist/mobile/MActionSheetGrid.js",
+      "types": "./dist/mobile/MActionSheetGrid.d.ts"
     },
     "./mobile/MAlert": {
       "import": "./dist/mobile/MAlert.js",

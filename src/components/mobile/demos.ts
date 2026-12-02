@@ -1,7 +1,9 @@
 import type { DemoConfig } from '../../pages/Components/Demo/types';
 
 import MAlertDemo from './MAlert/demo';
+import MActionBarDemo from './MActionBar/demo';
 import MActionSheetDemo from './MActionSheet/demo';
+import MActionSheetGridDemo from './MActionSheetGrid/demo';
 import MSwipeActionDemo from './MSwipeAction/demo';
 import MButtonDemo from './MButton/demo';
 import MCarouselDemo from './MCarousel/demo';
@@ -55,7 +57,9 @@ export const mobileDemoConfigs: Record<string, DemoConfig> = {
   MSelect: MSelectDemo,
   MCascader: MCascaderDemo,
   MAlert: MAlertDemo,
+  MActionBar: MActionBarDemo,
   MActionSheet: MActionSheetDemo,
+  MActionSheetGrid: MActionSheetGridDemo,
   MSwipeAction: MSwipeActionDemo,
   MCheckbox: MCheckboxDemo,
   MRadio: MRadioDemo,

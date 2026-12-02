@@ -1,0 +1,162 @@
+@import '../../../styles/variables.less';
+
+.zdy-mobile-action-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 68px;
+  padding: 6px 12px;
+  background: var(--zdy-bg-container);
+  border-top: 1px solid @border-color-split;
+
+  &--fixed {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+  }
+
+  &--safe-area {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+  }
+}
+
+.zdy-mobile-action-bar-icons {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+.zdy-mobile-action-bar-icon-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: @border-radius-sm;
+  background: transparent;
+  color: @text-color-secondary;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: @background-color-hover;
+  }
+
+  &:active,
+  &--active {
+    background: @background-color-hover;
+    color: @primary-color;
+  }
+
+  &--disabled {
+    color: @text-color-disabled;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+
+.zdy-mobile-action-bar-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.zdy-mobile-action-bar-icon-dot {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: @error-color;
+}
+
+.zdy-mobile-action-bar-icon-badge {
+  position: absolute;
+  top: -7px;
+  right: -12px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: @error-color;
+  color: var(--zdy-color-white);
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.zdy-mobile-action-bar-icon-label {
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.zdy-mobile-action-bar-icon-button--disabled {
+  .zdy-mobile-action-bar-icon,
+  .zdy-mobile-action-bar-icon-label {
+    color: @text-color-disabled;
+  }
+}
+
+.zdy-mobile-action-bar-divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 24px;
+  background: @border-color-split;
+}
+
+.zdy-mobile-action-bar-actions {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  min-width: 0;
+
+  > .zdy-mobile-button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  > .zdy-mobile-button:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  > .zdy-mobile-button:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  > .zdy-mobile-button--disabled {
+    opacity: 0.5;
+  }
+}
+
+.zdy-mobile-action-bar-extra {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+}
+

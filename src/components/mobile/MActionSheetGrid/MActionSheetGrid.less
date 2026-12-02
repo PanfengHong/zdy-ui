@@ -1,0 +1,212 @@
+@import '../../../styles/variables.less';
+
+.zdy-mobile-action-sheet-grid-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  &--inline {
+    position: absolute;
+  }
+}
+
+.zdy-mobile-action-sheet-grid-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(15, 23, 42, 0.45);
+  animation: zdy-mobile-action-sheet-grid-fade-in 0.22s ease;
+}
+
+.zdy-mobile-action-sheet-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 82%;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 20px 20px 0 0;
+  background: var(--zdy-bg-container);
+  box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  animation: zdy-mobile-action-sheet-grid-slide-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zdy-mobile-action-sheet-grid-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid @border-color-split;
+  text-align: center;
+}
+
+.zdy-mobile-action-sheet-grid-title {
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.zdy-mobile-action-sheet-grid-description {
+  margin-top: 4px;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+  line-height: 1.5;
+}
+
+.zdy-mobile-action-sheet-grid-actions {
+  display: grid;
+  gap: 4px 0;
+  padding: 12px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.zdy-mobile-action-sheet-grid-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 64px;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: @border-radius-sm;
+  background: transparent;
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: @background-color-hover;
+  }
+
+  &--disabled {
+    color: @text-color-disabled;
+    cursor: not-allowed;
+
+    &:active {
+      background: transparent;
+    }
+  }
+}
+
+.zdy-mobile-action-sheet-grid-item-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.zdy-mobile-action-sheet-grid-item-label {
+  white-space: nowrap;
+}
+
+.zdy-mobile-action-sheet-grid-item-dot {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: @error-color;
+}
+
+.zdy-mobile-action-sheet-grid-item-badge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: @error-color;
+  color: var(--zdy-color-white);
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.zdy-mobile-action-sheet-grid-cancel-wrap {
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: var(--zdy-bg-hover);
+}
+
+.zdy-mobile-action-sheet-grid-cancel {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--zdy-bg-container);
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: @background-color-hover;
+  }
+}
+
+.zdy-mobile-action-sheet-grid-root--closing {
+  .zdy-mobile-action-sheet-grid-mask {
+    animation: zdy-mobile-action-sheet-grid-fade-out 0.22s ease forwards;
+  }
+
+  .zdy-mobile-action-sheet-grid {
+    animation: zdy-mobile-action-sheet-grid-slide-down 0.22s ease forwards;
+  }
+}
+
+@keyframes zdy-mobile-action-sheet-grid-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zdy-mobile-action-sheet-grid-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zdy-mobile-action-sheet-grid-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes zdy-mobile-action-sheet-grid-slide-down {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
