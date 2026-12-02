@@ -9,6 +9,7 @@ import MButtonDemo from './MButton/demo';
 import MCarouselDemo from './MCarousel/demo';
 import MCheckboxDemo from './MCheckbox/demo';
 import MInputDemo from './MInput/demo';
+import MSearchBarDemo from './MSearchBar/demo';
 import MImageDemo from './MImage/demo';
 import MMasonryDemo from './MMasonry/demo';
 import MSelectDemo from './MSelect/demo';
@@ -52,6 +53,7 @@ export const mobileDemoConfigs: Record<string, DemoConfig> = {
   MButton: MButtonDemo,
   MCarousel: MCarouselDemo,
   MInput: MInputDemo,
+  MSearchBar: MSearchBarDemo,
   MImage: MImageDemo,
   MMasonry: MMasonryDemo,
   MSelect: MSelectDemo,

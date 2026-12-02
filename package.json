@@ -420,6 +420,11 @@
       "require": "./dist/mobile/MRate.js",
       "types": "./dist/mobile/MRate.d.ts"
     },
+    "./mobile/MSearchBar": {
+      "import": "./dist/mobile/MSearchBar.js",
+      "require": "./dist/mobile/MSearchBar.js",
+      "types": "./dist/mobile/MSearchBar.d.ts"
+    },
     "./mobile/MSelect": {
       "import": "./dist/mobile/MSelect.js",
       "require": "./dist/mobile/MSelect.js",

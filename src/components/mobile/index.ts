@@ -43,6 +43,7 @@ export { default as MTag } from './MTag';
 
 // 表单组件
 export { default as MInput } from './MInput';
+export { default as MSearchBar } from './MSearchBar';
 export { default as MTextarea } from './MTextarea';
 export { default as MSelect } from './MSelect';
 export { default as MCascader } from './MCascader';

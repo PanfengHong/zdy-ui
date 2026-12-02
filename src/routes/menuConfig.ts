@@ -187,6 +187,7 @@ export const mobileMenuGroups: MenuGroup[] = [
     label: '表单',
     items: [
       { id: 'm-input', label: 'MInput 输入框', icon: '📝', type: 'component', component: 'MInput', path: '/components/MInput?platform=mobile' },
+      { id: 'm-search-bar', label: 'MSearchBar 搜索框', icon: '🔍', type: 'component', component: 'MSearchBar', path: '/components/MSearchBar?platform=mobile' },
       { id: 'm-textarea', label: 'MTextarea 文本域', icon: '📄', type: 'component', component: 'MTextarea', path: '/components/MTextarea?platform=mobile' },
       { id: 'm-select', label: 'MSelect 选择器', icon: '📋', type: 'component', component: 'MSelect', path: '/components/MSelect?platform=mobile' },
       { id: 'm-cascader', label: 'MCascader 级联选择', icon: '🗂️', type: 'component', component: 'MCascader', path: '/components/MCascader?platform=mobile' },
