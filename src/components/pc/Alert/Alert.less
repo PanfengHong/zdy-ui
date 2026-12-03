@@ -3,13 +3,13 @@
 .zdy-alert {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   padding: 8px 12px;
   margin-bottom: 16px;
   border-radius: @border-radius;
   border: 1px solid @border-color;
   font-size: @pc-font-size-base;
-  line-height: 22px;
+  line-height: calc(var(--zdy-font-size-base) * 1.5);
   transition: all 0.2s ease;
 
   &--no-icon {
@@ -76,6 +76,9 @@
 }
 
 .zdy-alert-icon {
+  display: flex;
+  align-items: center;
+  height: 1.5em;
   flex-shrink: 0;
   line-height: 0;
 }
