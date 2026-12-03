@@ -2,8 +2,9 @@
 
 一套基于 React + TypeScript 的跨端组件库，同时提供 PC 端与移动端两套组件实现，覆盖通用、布局、表单、反馈、展示等常用场景，开箱即用。
 
-npm: https://www.npmjs.com/package/zdy-design
-git: https://github.com/PanfengHong/zdy-ui
+- 文档预览：https://panfenghong.github.io/zdy-ui
+- npm：https://www.npmjs.com/package/zdy-design
+- GitHub：https://github.com/PanfengHong/zdy-ui
 
 ## 特性
 
@@ -34,13 +35,13 @@ git: https://github.com/PanfengHong/zdy-ui
 
 ### PC 端组件（49 个）
 
-| 分类 | 组件                                                                                                                                                                                                                                                         |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 通用 | Button 按钮、Icon 图标、Avatar 头像                                                                                                                                                                                                                          |
-| 布局 | Layout 布局、Grid 栅格、Masonry 瀑布流                                                                                                                                                                                                                       |
-| 表单 | Input 输入框、Textarea 文本域、Select 下拉选择、Cascader 级联选择、Radio 单选框、Checkbox 多选框、Switch 开关、Slider 滑块、Rate 评分、Upload 上传、DatePicker 日期选择、TimePicker 时间选择、DateTimePicker 日期时间选择器、ColorPicker 颜色选择器、Form 表单、Transfer 穿梭框 |
-| 反馈 | Dialog 弹框、Drawer 抽屉、Alert 提醒、Message 消息、Notification 通知、Loading 加载、Skeleton 骨架屏、Watermark 水印、Progress 进度条                                                                                                                        |
-| 展示 | Menu 菜单、Carousel 走马灯、Table 表格、List 列表、Breadcrumb 面包屑、Steps 步骤条、Anchor 锚点、Pagination 分页、Tabs 标签页、Tree 树形控件、Calendar 日历、Empty 空状态、Image 图片、Popover 气泡、Collapse 折叠面板、Tag 标签、Intro 引导、Board 看板                 |
+| 分&nbsp;类 | 组件 |
+| --- | --- |
+| 通&nbsp;用 | Button 按钮、Icon 图标、Avatar 头像 |
+| 布&nbsp;局 | Layout 布局、Grid 栅格、Masonry 瀑布流 |
+| 表&nbsp;单 | Input 输入框、Textarea 文本域、Select 下拉选择、Cascader 级联选择、Radio 单选框、Checkbox 多选框、Switch 开关、Slider 滑块、Rate 评分、Upload 上传、DatePicker 日期选择、TimePicker 时间选择、DateTimePicker 日期时间选择器、ColorPicker 颜色选择器、Form 表单、Transfer 穿梭框 |
+| 反&nbsp;馈 | Dialog 弹框、Drawer 抽屉、Alert 提醒、Message 消息、Notification 通知、Loading 加载、Skeleton 骨架屏、Watermark 水印、Progress 进度条 |
+| 展&nbsp;示 | Menu 菜单、Carousel 走马灯、Table 表格、List 列表、Breadcrumb 面包屑、Steps 步骤条、Anchor 锚点、Pagination 分页、Tabs 标签页、Tree 树形控件、Calendar 日历、Empty 空状态、Image 图片、Popover 气泡、Collapse 折叠面板、Tag 标签、Intro 引导、Board 看板 |
 
 ### 移动端组件（47 个）
 
@@ -61,7 +62,7 @@ yarn add zdy-design
 
 > 依赖要求：`react >= 18`、`react-dom >= 18`（推荐 React 19）。
 
-## 引入方式 ✨
+## 引入方式 
 
 组件库支持多种引入方式，**样式会随组件 JS 自动加载，无需手动 import CSS 文件**。
 
