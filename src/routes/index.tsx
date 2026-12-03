@@ -12,6 +12,16 @@ import DesignBorderPage from '../pages/Design/Border';
 import DesignShadowPage from '../pages/Design/Shadow';
 import DesignMotionPage from '../pages/Design/Motion';
 import DesignTokensPage from '../pages/Design/Tokens';
+import DesignIconsPage from '../pages/Design/Icons';
+import DesignInteractionPage from '../pages/Design/Interaction';
+import DesignGridPage from '../pages/Design/Grid';
+import DesignSizePage from '../pages/Design/Size';
+import DesignElevationPage from '../pages/Design/Elevation';
+import DesignThemingPage from '../pages/Design/Theming';
+import DesignAccessibilityPage from '../pages/Design/Accessibility';
+import DesignFeedbackPage from '../pages/Design/Feedback';
+import DesignMicrocopyPage from '../pages/Design/Microcopy';
+import DesignPlatformPage from '../pages/Design/Platform';
 import OverviewPage from '../pages/Components/Overview/Overview';
 import PlatformSwitch from '../pages/Components/PlatformSwitch/PlatformSwitch';
 import ChangelogPage from '../pages/Changelog';
@@ -313,6 +323,16 @@ const AppRoutes = () => {
         <Route path="/design/shadow" element={<DesignShadowPage />} />
         <Route path="/design/motion" element={<DesignMotionPage />} />
         <Route path="/design/tokens" element={<DesignTokensPage />} />
+        <Route path="/design/icons" element={<DesignIconsPage />} />
+        <Route path="/design/interaction" element={<DesignInteractionPage />} />
+        <Route path="/design/grid" element={<DesignGridPage />} />
+        <Route path="/design/size" element={<DesignSizePage />} />
+        <Route path="/design/elevation" element={<DesignElevationPage />} />
+        <Route path="/design/theming" element={<DesignThemingPage />} />
+        <Route path="/design/accessibility" element={<DesignAccessibilityPage />} />
+        <Route path="/design/feedback" element={<DesignFeedbackPage />} />
+        <Route path="/design/microcopy" element={<DesignMicrocopyPage />} />
+        <Route path="/design/platform" element={<DesignPlatformPage />} />
       </Route>
 
       {/* 更新日志 - 独立页面 */}
