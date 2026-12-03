@@ -100,8 +100,6 @@ const calendarDemo: DemoConfig = {
     { prop: 'onChange', desc: '日期变化回调', type: '(date: Date, mode) => void', default: '-' },
     { prop: 'onPanelChange', desc: '面板变化回调', type: '(date: Date, mode) => void', default: '-' },
     { prop: 'onSelect', desc: '选择日期回调', type: '(date: Date) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

@@ -235,8 +235,6 @@ const mProgressDemo: DemoConfig = {
     { prop: 'width', desc: '环形进度条直径', type: 'number', default: '96' },
     { prop: 'gapDegree', desc: '环形缺口角度，范围 0-340', type: 'number', default: '0' },
     { prop: 'ariaLabel', desc: '无障碍名称', type: 'string', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

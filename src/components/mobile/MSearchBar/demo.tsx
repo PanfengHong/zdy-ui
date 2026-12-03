@@ -102,8 +102,6 @@ const mSearchBarDemo: DemoConfig = {
     { prop: 'onCancel', desc: '取消回调', type: '() => void', default: '-' },
     { prop: 'onFocus', desc: '获取焦点回调', type: '(event) => void', default: '-' },
     { prop: 'onBlur', desc: '失去焦点回调', type: '(event) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
   ],
 };
 

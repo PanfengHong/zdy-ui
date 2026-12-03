@@ -168,8 +168,6 @@ const mWatermarkDemo: DemoConfig = {
     { prop: 'font.fontWeight', desc: '字重', type: "'normal' | 'light' | 'bold' | number", default: '400' },
     { prop: 'zIndex', desc: '遮罩层级', type: 'number', default: '9' },
     { prop: 'children', desc: '被水印覆盖的内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

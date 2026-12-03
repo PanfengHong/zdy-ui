@@ -7,6 +7,7 @@ import DemoBlock from '../DemoBlock/DemoBlock';
 import DocsContent from '../DocsContent/DocsContent';
 import { highlightCode } from '../highlightCode';
 import IPhoneFrame from '../IPhoneFrame/IPhoneFrame';
+import '../codeBlock.css';
 import './Demo.css';
 
 // 组件详情页：PC 与移动端的 demo 渲染统一在此实现，配置由各组件目录提供
@@ -43,6 +44,10 @@ const ComponentDemoPage = () => {
   const [englishName, chineseName = ''] = item.label.split(' ');
   const config = isMobile ? mobileDemoConfigs[name] : pcDemoConfigs[name];
   const api = config?.api || [];
+  const staticMethods = config?.staticMethods || [];
+  const staticMethodCode = staticMethods
+    .map(method => `// ${method.desc}\n${method.name}`)
+    .join('\n\n');
   const intro =
     config?.intro ||
     (isMobile
@@ -97,7 +102,7 @@ const ComponentDemoPage = () => {
             <section className="mobile-doc-example" key={demo.title}>
               <h3>{demo.title}</h3>
               {demo.desc && <p>{demo.desc}</p>}
-              <pre className="mobile-doc-code">
+              <pre className="docs-code-block">
                 <code dangerouslySetInnerHTML={{ __html: highlightCode(demo.code) }} />
               </pre>
             </section>
@@ -123,6 +128,28 @@ const ComponentDemoPage = () => {
         <div className="component-group" style={{ marginTop: '32px' }}>
           <h3>API</h3>
           <ApiTable dataSource={api} />
+          {config?.baseProps !== false && (
+            <p className="component-api-common-tip">
+              所有组件均支持 <code>className</code>（string，自定义类名）与 <code>style</code>（CSSProperties，自定义样式）。
+            </p>
+          )}
+        </div>
+      )}
+
+      {staticMethods.length > 0 && (
+        <div className="component-group" style={{ marginTop: '32px' }}>
+          <h3>静态方法</h3>
+          <pre className="docs-code-block">
+            <code dangerouslySetInnerHTML={{ __html: highlightCode(staticMethodCode) }} />
+          </pre>
+          {staticMethods.map(method =>
+            method.params && method.params.length > 0 ? (
+              <div className="component-static-method-params" key={method.name}>
+                <h4>{method.name} 参数</h4>
+                <ApiTable dataSource={method.params} />
+              </div>
+            ) : null
+          )}
         </div>
       )}
     </DocsContent>

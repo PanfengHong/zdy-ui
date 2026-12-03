@@ -106,8 +106,6 @@ const mNavBarDemo: DemoConfig = {
     { prop: 'badge', desc: '导航项数字角标', type: 'string | number', default: '-' },
     { prop: 'dot', desc: '导航项是否显示小红点', type: 'boolean', default: 'false' },
     { prop: 'disabled', desc: '导航项是否禁用', type: 'boolean', default: 'false' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
   ],
 };
 

@@ -72,8 +72,6 @@ const mRateDemo: DemoConfig = {
     { prop: 'size', desc: '星星尺寸，触控区域始终为 44px', type: "'small' | 'default' | 'large'", default: "'default'" },
     { prop: 'aria-label', desc: '评分组无障碍标签', type: 'string', default: "'评分'" },
     { prop: 'onChange', desc: '评分变化回调', type: 'function(value)', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

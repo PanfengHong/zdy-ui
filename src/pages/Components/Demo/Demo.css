@@ -14,75 +14,6 @@
   font-size: 13px;
 }
 
-.mobile-doc-code {
-  margin: 0;
-  padding: 46px 24px 24px;
-  border-radius: 16px;
-  background-color: #23272f;
-  /* macOS 窗口风格的三个圆点，固定在左上角不随代码滚动 */
-  background-image:
-    radial-gradient(circle, #ff5f57 0 5.5px, transparent 5.6px),
-    radial-gradient(circle, #febc2e 0 5.5px, transparent 5.6px),
-    radial-gradient(circle, #28c840 0 5.5px, transparent 5.6px);
-  background-repeat: no-repeat;
-  background-size: 12px 12px;
-  background-position: 24px 22px, 44px 22px, 64px 22px;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
-  color: #dfe3ea;
-  font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
-  font-size: 13px;
-  font-variant-ligatures: none;
-  line-height: 1.95;
-  tab-size: 2;
-  overflow-x: auto;
-}
-
-.mobile-doc-code code {
-  font-family: inherit;
-  font-size: inherit;
-  background: none;
-  color: inherit;
-}
-
-/* 语法高亮：One Dark 配色 */
-.mobile-doc-code .tok-comment {
-  color: #7f848e;
-  font-style: italic;
-}
-
-.mobile-doc-code .tok-string {
-  color: #98c379;
-}
-
-.mobile-doc-code .tok-tag {
-  color: #e06c75;
-}
-
-.mobile-doc-code .tok-attr {
-  color: #d19a66;
-}
-
-.mobile-doc-code .tok-keyword {
-  color: #c678dd;
-}
-
-.mobile-doc-code .tok-function {
-  color: #61afef;
-}
-
-.mobile-doc-code .tok-property {
-  color: #e06c75;
-}
-
-.mobile-doc-code .tok-number,
-.mobile-doc-code .tok-literal {
-  color: #d19a66;
-}
-
-.mobile-doc-code .tok-punct {
-  color: #abb2bf;
-}
-
 .mobile-doc-preview-inner {
   display: flex;
   flex-direction: column;
@@ -167,6 +98,28 @@
   margin: 0 0 8px;
   color: #334155;
   font-size: 16px;
+}
+
+.component-api-common-tip {
+  margin-top: 12px;
+  color: #8c8c8c;
+  font-size: 13px;
+}
+
+.component-api-common-tip a {
+  margin-left: 4px;
+  color: var(--zdy-color-primary);
+}
+
+.component-static-method-params {
+  margin-top: 20px;
+}
+
+.component-static-method-params h4 {
+  margin: 0 0 8px;
+  color: #555;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .mobile-doc-empty p {

@@ -160,8 +160,6 @@ const mLayoutDemo: DemoConfig = {
     { prop: 'fullscreen', desc: '占满视口高度（100dvh），默认由父容器决定高度', type: 'boolean', default: 'false' },
     { prop: 'safeArea', desc: 'Header / Footer 是否避让安全区', type: 'boolean', default: 'true' },
     { prop: 'children', desc: 'Header / Content / Footer 等子节点', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'MLayout.Header', desc: '固定头部，带安全区顶部留白', type: 'ReactNode', default: '-' },
     { prop: 'MLayout.Content', desc: '独立滚动的内容区', type: 'ReactNode', default: '-' },
     { prop: 'MLayout.Footer', desc: '底部操作区，带安全区底部留白', type: 'ReactNode', default: '-' }

@@ -211,12 +211,12 @@ const stepsDemo: DemoConfig = {
     { prop: 'percent', desc: '当前步骤进度百分比', type: 'number', default: '-' },
     { prop: 'type', desc: '类型', type: "'default' | 'navigation'", default: "'default'" },
     { prop: 'onChange', desc: '点击步骤回调', type: '(current) => void', default: '-' },
-    { prop: 'title', desc: '标题', type: 'ReactNode', default: '-' },
-    { prop: 'description', desc: '描述', type: 'ReactNode', default: '-' },
-    { prop: 'icon', desc: '自定义图标', type: 'ReactNode', default: '-' },
-    { prop: 'status', desc: '状态（覆盖自动计算）', type: 'StepStatus', default: '-' },
-    { prop: 'disabled', desc: '是否禁用点击', type: 'boolean', default: 'false' },
-    { prop: 'onClick', desc: '点击回调', type: '(e) => void', default: '-' }
+    { group: "Step", prop: 'title', desc: '标题', type: 'ReactNode', default: '-' },
+    { group: "Step", prop: 'description', desc: '描述', type: 'ReactNode', default: '-' },
+    { group: "Step", prop: 'icon', desc: '自定义图标', type: 'ReactNode', default: '-' },
+    { group: "Step", prop: 'status', desc: '状态（覆盖自动计算）', type: 'StepStatus', default: '-' },
+    { group: "Step", prop: 'disabled', desc: '是否禁用点击', type: 'boolean', default: 'false' },
+    { group: "Step", prop: 'onClick', desc: '点击回调', type: '(e) => void', default: '-' }
   ],
 };
 

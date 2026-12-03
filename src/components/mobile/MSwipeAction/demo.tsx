@@ -112,8 +112,6 @@ const mSwipeActionDemo: DemoConfig = {
     { prop: 'closeOnAction', desc: '点击操作项后是否自动收起', type: 'boolean', default: 'true' },
     { prop: 'onOpen', desc: '展开回调', type: 'function', default: '-' },
     { prop: 'onClose', desc: '收起回调', type: 'function', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'actions[].text', desc: '操作项文案', type: 'ReactNode', default: '-' },
     { prop: 'actions[].danger', desc: '是否为危险操作（红色）', type: 'boolean', default: 'false' },
     { prop: 'actions[].disabled', desc: '是否禁用该操作项', type: 'boolean', default: 'false' },

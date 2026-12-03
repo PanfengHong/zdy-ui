@@ -97,13 +97,9 @@ const tabsDemo: DemoConfig = {
     { prop: 'activeKey', desc: '当前激活标签的 key', type: 'string', default: '-' },
     { prop: 'defaultActiveKey', desc: '默认激活标签的 key', type: 'string', default: '-' },
     { prop: 'onChange', desc: '切换标签回调', type: 'function(key)', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
-    { prop: 'tabKey', desc: '标签唯一标识', type: 'string', default: '-' },
-    { prop: 'title', desc: '标签标题', type: 'ReactNode', default: '-' },
-    { prop: 'disabled', desc: '是否禁用该标签页', type: 'boolean', default: 'false' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
+    { group: "TabPane", prop: 'tabKey', desc: '标签唯一标识', type: 'string', default: '-' },
+    { group: "TabPane", prop: 'title', desc: '标签标题', type: 'ReactNode', default: '-' },
+    { group: "TabPane", prop: 'disabled', desc: '是否禁用该标签页', type: 'boolean', default: 'false' },
   ],
 };
 

@@ -74,8 +74,6 @@ const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate
     { prop: 'onChange', desc: '日期变化回调', type: 'function(date, mode)', default: '-' },
     { prop: 'onPanelChange', desc: '视图变化回调', type: 'function(date, mode)', default: '-' },
     { prop: 'onSelect', desc: '日期点击回调', type: 'function(date)', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

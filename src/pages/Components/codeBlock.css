@@ -1,0 +1,69 @@
+/* 通用代码块：移动端示例、PC 示例代码、静态方法说明共用 */
+.docs-code-block {
+  margin: 0;
+  padding: 46px 24px 24px;
+  border-radius: 16px;
+  background-color: #23272f;
+  /* macOS 窗口风格的三个圆点，固定在左上角不随代码滚动 */
+  background-image:
+    radial-gradient(circle, #ff5f57 0 5.5px, transparent 5.6px),
+    radial-gradient(circle, #febc2e 0 5.5px, transparent 5.6px),
+    radial-gradient(circle, #28c840 0 5.5px, transparent 5.6px);
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
+  background-position: 24px 22px, 44px 22px, 64px 22px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  color: #dfe3ea;
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 13px;
+  font-variant-ligatures: none;
+  line-height: 1.95;
+  tab-size: 2;
+  overflow-x: auto;
+}
+
+.docs-code-block code {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  color: inherit;
+}
+
+/* 语法高亮：One Dark 配色 */
+.docs-code-block .tok-comment {
+  color: #7f848e;
+  font-style: italic;
+}
+
+.docs-code-block .tok-string {
+  color: #98c379;
+}
+
+.docs-code-block .tok-tag {
+  color: #e06c75;
+}
+
+.docs-code-block .tok-attr {
+  color: #d19a66;
+}
+
+.docs-code-block .tok-keyword {
+  color: #c678dd;
+}
+
+.docs-code-block .tok-function {
+  color: #61afef;
+}
+
+.docs-code-block .tok-property {
+  color: #e06c75;
+}
+
+.docs-code-block .tok-number,
+.docs-code-block .tok-literal {
+  color: #d19a66;
+}
+
+.docs-code-block .tok-punct {
+  color: #abb2bf;
+}

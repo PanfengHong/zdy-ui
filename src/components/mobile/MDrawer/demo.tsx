@@ -262,9 +262,8 @@ const mDrawerDemo: DemoConfig = {
     { prop: 'footer', desc: '底部操作区，传 null 隐藏', type: 'ReactNode | null', default: '-' },
     { prop: 'inline', desc: '内联渲染，铺满最近定位父级（预览场景）', type: 'boolean', default: 'false' },
     { prop: 'onClose', desc: '关闭回调', type: 'function', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'bodyClassName', desc: '内容区域自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式（作用于抽屉面板）', type: 'CSSProperties', default: '-' }
+    { group: "抽屉面板", prop: 'bodyClassName', desc: '内容区域自定义类名', type: 'string', default: '-' },
+    { group: "抽屉面板", prop: 'style', desc: '自定义样式（作用于抽屉面板）', type: 'CSSProperties', default: '-' }
   ]
 };
 

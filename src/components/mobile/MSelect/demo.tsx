@@ -100,8 +100,6 @@ const mSelectDemo: DemoConfig = {
     { prop: 'onChange', desc: '选中回调', type: '(value, option) => void', default: '-' },
     { prop: 'onOpen', desc: '弹层打开回调', type: 'function', default: '-' },
     { prop: 'onClose', desc: '弹层关闭回调', type: 'function', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'options[].label', desc: '选项文案', type: 'ReactNode', default: '-' },
     { prop: 'options[].value', desc: '选项值', type: 'string | number', default: '-' },
     { prop: 'options[].disabled', desc: '是否禁用该选项', type: 'boolean', default: 'false' }

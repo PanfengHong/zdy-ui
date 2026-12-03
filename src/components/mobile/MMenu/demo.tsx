@@ -135,14 +135,14 @@ const [selected, setSelected] = useState('goods-list');
     { prop: 'defaultOpenKeys', desc: '默认展开项（非受控）', type: 'string[]', default: '[]' },
     { prop: 'onSelect', desc: '菜单项选中回调', type: '(key: string) => void', default: '-' },
     { prop: 'onOpenChange', desc: '展开项变化回调', type: '(keys: string[]) => void', default: '-' },
-    { prop: 'className', desc: '菜单列表自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '菜单列表自定义样式', type: 'CSSProperties', default: '-' },
-    { prop: 'itemKey', desc: 'MMenu.Item / MMenu.SubMenu 的唯一 key', type: 'string', default: '-' },
-    { prop: 'icon', desc: '菜单项前置图标', type: 'ReactNode', default: '-' },
-    { prop: 'disabled', desc: '菜单项是否禁用', type: 'boolean', default: 'false' },
-    { prop: 'danger', desc: 'MMenu.Item 是否为危险项', type: 'boolean', default: 'false' },
-    { prop: 'title', desc: 'MMenu.SubMenu 的标题', type: 'ReactNode', default: '-' },
-    { prop: 'onClick', desc: 'MMenu.Item 点击回调', type: '() => void', default: '-' }
+    { group: "菜单列表", prop: 'className', desc: '菜单列表自定义类名', type: 'string', default: '-' },
+    { group: "菜单列表", prop: 'style', desc: '菜单列表自定义样式', type: 'CSSProperties', default: '-' },
+    { group: "MMenu.Item / MMenu.SubMenu", prop: 'itemKey', desc: 'MMenu.Item / MMenu.SubMenu 的唯一 key', type: 'string', default: '-' },
+    { group: "MMenu.Item / MMenu.SubMenu", prop: 'icon', desc: '菜单项前置图标', type: 'ReactNode', default: '-' },
+    { group: "MMenu.Item / MMenu.SubMenu", prop: 'disabled', desc: '菜单项是否禁用', type: 'boolean', default: 'false' },
+    { group: "MMenu.Item / MMenu.SubMenu", prop: 'danger', desc: 'MMenu.Item 是否为危险项', type: 'boolean', default: 'false' },
+    { group: "MMenu.Item / MMenu.SubMenu", prop: 'title', desc: 'MMenu.SubMenu 的标题', type: 'ReactNode', default: '-' },
+    { group: "MMenu.Item / MMenu.SubMenu", prop: 'onClick', desc: 'MMenu.Item 点击回调', type: '() => void', default: '-' }
   ]
 };
 

@@ -184,8 +184,6 @@ const paginationDemo: DemoConfig = {
     { prop: 'simple', desc: '简洁模式', type: 'boolean', default: 'false' },
     { prop: 'onChange', desc: '页码改变的回调', type: '(page, pageSize) => void', default: '-' },
     { prop: 'onShowSizeChange', desc: 'pageSize 变化的回调', type: '(current, size) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

@@ -100,8 +100,6 @@ const mRadioDemo: DemoConfig = {
     { prop: 'children', desc: '单选项内容（单个用法）', type: 'ReactNode', default: '-' },
     { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
     { prop: 'onChange', desc: '选中变化回调', type: '(id) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

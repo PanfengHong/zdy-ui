@@ -78,8 +78,6 @@ const [value, setValue] = useState('');
     { prop: 'maxLength', desc: '最大字符数', type: 'number', default: '-' },
     { prop: 'showCount', desc: '是否显示字数', type: 'boolean', default: 'false' },
     { prop: 'autoSize', desc: '是否自适应高度', type: 'boolean', default: 'false' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

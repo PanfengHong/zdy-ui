@@ -98,8 +98,6 @@ const mStepsDemo: DemoConfig = {
     { prop: 'status（Step）', desc: '单步状态，覆盖自动计算', type: 'MStepStatus', default: '-' },
     { prop: 'disabled', desc: '是否禁用点击', type: 'boolean', default: 'false' },
     { prop: 'onClick', desc: '单步点击回调', type: '(e) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

@@ -144,8 +144,6 @@ const mCarouselDemo: DemoConfig = {
     { prop: 'defaultActiveIndex', desc: '初始索引', type: 'number', default: '0' },
     { prop: 'beforeChange', desc: '切换前回调', type: '(from, to) => void', default: '-' },
     { prop: 'afterChange', desc: '切换完成回调', type: '(current) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

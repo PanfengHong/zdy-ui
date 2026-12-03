@@ -329,12 +329,10 @@ const [value, setValue] = useState(30);
     { prop: 'size', desc: '尺寸', type: "'default' | 'small'", default: "'default'" },
     { prop: 'reverse', desc: '是否反向', type: 'boolean', default: 'false' },
     { prop: 'keyboard', desc: '是否支持键盘操作', type: 'boolean', default: 'true' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
-    { prop: 'value', desc: '标记值', type: 'number', default: '-' },
-    { prop: 'label', desc: '标记文案', type: 'ReactNode', default: '-' },
-    { prop: 'style', desc: '标记自定义样式', type: 'CSSProperties', default: '-' },
-    { prop: 'labelStyle', desc: '标记文案自定义样式', type: 'CSSProperties', default: '-' }
+    { group: "marks 配置", prop: 'value', desc: '标记值', type: 'number', default: '-' },
+    { group: "marks 配置", prop: 'label', desc: '标记文案', type: 'ReactNode', default: '-' },
+    { group: "marks 配置", prop: 'style', desc: '标记自定义样式', type: 'CSSProperties', default: '-' },
+    { group: "marks 配置", prop: 'labelStyle', desc: '标记文案自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

@@ -69,8 +69,6 @@ const selectDemo: DemoConfig = {
     { prop: 'placeholder', desc: '占位提示', type: 'string', default: '-' },
     { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
     { prop: 'onChange', desc: '值变化回调', type: 'function(value)', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

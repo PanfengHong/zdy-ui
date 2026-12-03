@@ -73,8 +73,6 @@ const dialogDemo: DemoConfig = {
     { prop: 'maskClosable', desc: '点击遮罩是否关闭', type: 'boolean', default: 'true' },
     { prop: 'onClose', desc: '关闭回调', type: 'function', default: '-' },
     { prop: 'footer', desc: '自定义底部', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

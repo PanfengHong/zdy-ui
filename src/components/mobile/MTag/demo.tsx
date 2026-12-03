@@ -132,8 +132,6 @@ const mTagDemo: DemoConfig = {
     { prop: 'onChange', desc: '显示状态变化回调', type: '(visible) => void', default: '-' },
     { prop: 'checked', desc: '是否选中（CheckableTag 受控）', type: 'boolean', default: '-' },
     { prop: 'defaultChecked', desc: 'CheckableTag 默认是否选中', type: 'boolean', default: 'false' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

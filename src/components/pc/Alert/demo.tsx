@@ -50,8 +50,6 @@ const alertDemo: DemoConfig = {
     { prop: 'closable', desc: '是否可关闭', type: 'boolean', default: 'false' },
     { prop: 'showIcon', desc: '是否显示图标', type: 'boolean', default: 'true' },
     { prop: 'onClose', desc: '关闭回调', type: 'function', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

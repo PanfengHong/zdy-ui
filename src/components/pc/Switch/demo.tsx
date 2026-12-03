@@ -51,8 +51,6 @@ const switchDemo: DemoConfig = {
     { prop: 'onChange', desc: '值变化回调', type: 'function(checked)', default: '-' },
     { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
     { prop: 'size', desc: '尺寸', type: 'SizeType', default: 'medium' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

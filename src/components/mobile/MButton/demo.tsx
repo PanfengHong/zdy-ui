@@ -46,8 +46,6 @@ const mButtonDemo: DemoConfig = {
     { prop: 'suffix', desc: '按钮后置内容', type: 'ReactNode', default: '-' },
     { prop: 'onClick', desc: '点击回调', type: 'function(event)', default: '-' },
     { prop: 'children', desc: '按钮内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

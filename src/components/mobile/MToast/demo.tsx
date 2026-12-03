@@ -217,12 +217,12 @@ MToast.show({ content: '已切换到底部提示', position: 'bottom' });`,
     { prop: 'icon', desc: '自定义图标，传 null 可隐藏默认图标', type: 'ReactNode', default: '-' },
     { prop: 'inline', desc: '在最近定位父级内显示（预览场景）', type: 'boolean', default: 'false' },
     { prop: 'onClose', desc: '关闭回调，声明式用法需要它来同步 visible', type: '() => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
-    { prop: 'MToast.show(config)', desc: '页面级显示提示', type: '(config?: MToastConfig) => void', default: '-' },
-    { prop: 'MToast.hide()', desc: '关闭全部页面级提示', type: '() => void', default: '-' },
-    { prop: 'MToast.success / error / warning / info', desc: '快捷提示', type: '(content?, duration?) => void', default: '-' },
-    { prop: 'MToast.loading', desc: '加载提示，默认不自动关闭', type: '(content?, duration?) => void', default: '-' }
+  ],
+  staticMethods: [
+    { name: 'MToast.show(config)', desc: '页面级显示提示' },
+    { name: 'MToast.hide()', desc: '关闭全部页面级提示' },
+    { name: 'MToast.success / error / warning / info', desc: '快捷提示，参数为 (content?, duration?)' },
+    { name: 'MToast.loading', desc: '加载提示，默认不自动关闭，参数为 (content?, duration?)' },
   ]
 };
 

@@ -129,8 +129,6 @@ const mSwitchDemo: DemoConfig = {
     { prop: 'label', desc: '开关标题，传入后整行可点击', type: 'ReactNode', default: '-' },
     { prop: 'description', desc: '标题下方的说明文字', type: 'ReactNode', default: '-' },
     { prop: 'aria-label', desc: '无标题时的无障碍名称', type: 'string', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

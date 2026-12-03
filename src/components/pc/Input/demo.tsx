@@ -41,8 +41,6 @@ const inputDemo: DemoConfig = {
     { prop: 'size', desc: '输入框尺寸', type: 'SizeType', default: 'medium' },
     { prop: 'prefix', desc: '前缀内容', type: 'ReactNode', default: '-' },
     { prop: 'suffix', desc: '后缀内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

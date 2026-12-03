@@ -312,8 +312,6 @@ const mUploadDemo: DemoConfig = {
     { prop: 'onExceed', desc: '数量或大小超限回调', type: '(files: File[]) => void', default: '-' },
     { prop: 'onPreview', desc: '点击缩略图回调', type: '(file, index) => void', default: '-' },
     { prop: 'onRemove', desc: '移除文件回调', type: '(file: MUploadFile) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

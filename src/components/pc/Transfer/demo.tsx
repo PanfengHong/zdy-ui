@@ -116,10 +116,10 @@ const transferDemo: DemoConfig = {
     { prop: 'onChange', desc: '选项转移回调', type: '(targetKeys, direction, moveKeys) => void', default: '-' },
     { prop: 'onSelectChange', desc: '选中项变化回调', type: '(sourceSelected, targetSelected) => void', default: '-' },
     { prop: 'onSearch', desc: '搜索回调', type: '(direction, value) => void', default: '-' },
-    { prop: 'key', desc: '唯一标识', type: 'string', default: '-' },
-    { prop: 'title', desc: '标题', type: 'string', default: '-' },
-    { prop: 'description', desc: '描述', type: 'string', default: '-' },
-    { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' }
+    { group: "数据项", prop: 'key', desc: '唯一标识', type: 'string', default: '-' },
+    { group: "数据项", prop: 'title', desc: '标题', type: 'string', default: '-' },
+    { group: "数据项", prop: 'description', desc: '描述', type: 'string', default: '-' },
+    { group: "数据项", prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' }
   ],
 };
 

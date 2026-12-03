@@ -89,8 +89,6 @@ const buttonDemo: DemoConfig = {
     { prop: 'prefix', desc: '前缀图标', type: 'ReactNode', default: '-' },
     { prop: 'suffix', desc: '后缀图标', type: 'ReactNode', default: '-' },
     { prop: 'onClick', desc: '点击事件回调', type: 'function', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'children', desc: '按钮内容', type: 'ReactNode', default: '-' }
   ],
 };

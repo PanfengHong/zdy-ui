@@ -81,8 +81,6 @@ const uploadDemo: DemoConfig = {
     { prop: 'onError', desc: '上传失败回调', type: 'function(error, file)', default: '-' },
     { prop: 'onChange', desc: '文件列表变化回调', type: 'function(fileList)', default: '-' },
     { prop: 'onRemove', desc: '移除文件回调', type: 'function(file)', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

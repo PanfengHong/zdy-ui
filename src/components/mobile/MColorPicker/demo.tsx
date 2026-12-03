@@ -101,8 +101,8 @@ const mColorPickerDemo: DemoConfig = {
     { prop: 'closeOnMaskClick', desc: '点击遮罩是否关闭', type: 'boolean', default: 'true' },
     { prop: 'onChange', desc: '颜色变化回调', type: 'function(value, color)', default: '-' },
     { prop: 'onClear', desc: '点击清除按钮回调', type: 'function()', default: '-' },
-    { prop: 'className', desc: '触发器自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '触发器自定义样式', type: 'CSSProperties', default: '-' }
+    { group: "触发器", prop: 'className', desc: '触发器自定义类名', type: 'string', default: '-' },
+    { group: "触发器", prop: 'style', desc: '触发器自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

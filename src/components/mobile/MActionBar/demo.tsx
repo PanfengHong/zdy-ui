@@ -187,8 +187,6 @@ const mActionBarDemo: DemoConfig = {
     { prop: 'disabled', desc: '是否禁用操作项', type: 'boolean', default: 'false' },
     { prop: 'loading', desc: '主操作按钮是否显示加载态', type: 'boolean', default: 'false' },
     { prop: 'onClick', desc: '单项点击回调', type: '() => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
   ],
 };
 

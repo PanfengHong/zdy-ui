@@ -100,8 +100,6 @@ const mListDemo: DemoConfig = {
     { prop: 'pagination', desc: '分页配置，false 表示不分页；由 MPagination 简洁模式渲染', type: 'false | ListPaginationConfig', default: 'false' },
     { prop: 'locale', desc: '空状态文案配置', type: '{ emptyText }', default: '-' },
     { prop: 'children', desc: '自定义列表内容，优先于 dataSource', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

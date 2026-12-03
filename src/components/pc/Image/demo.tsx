@@ -139,14 +139,14 @@ Image.close();`,
     { prop: 'previewSrcList', desc: '预览大图组，传入后预览层支持左右切换', type: 'string[]', default: '-' },
     { prop: 'placeholder', desc: '加载中占位内容', type: 'ReactNode', default: "'加载中'" },
     { prop: 'fallback', desc: '加载失败内容', type: 'ReactNode', default: "'加载失败'" },
-    { prop: 'Image.show(source, index?)', desc: '静态方法：显示单图或图片数组，无需组件实例', type: 'string | string[]', default: '-' },
-    { prop: 'Image.close()', desc: '静态方法：关闭当前预览', type: '() => void', default: '-' },
     { prop: 'onLoad', desc: '图片加载完成回调', type: 'function', default: '-' },
     { prop: 'onError', desc: '图片加载失败回调', type: 'function', default: '-' },
     { prop: 'onClick', desc: '点击回调', type: 'function', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
-  ]
+  ],
+  staticMethods: [
+    { name: 'Image.show(source, index?)', desc: '显示单图或图片数组，无需组件实例' },
+    { name: 'Image.close()', desc: '关闭当前预览' },
+  ],
 };
 
 export default imageDemo;

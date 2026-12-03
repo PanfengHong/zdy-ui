@@ -136,8 +136,6 @@ const mTreeDemo: DemoConfig = {
     { prop: 'onExpand', desc: '展开状态变化回调', type: 'function(keys, info)', default: '-' },
     { prop: 'onSelect', desc: '选中状态变化回调', type: 'function(keys, info)', default: '-' },
     { prop: 'onCheck', desc: '勾选状态变化回调', type: 'function(keys, info)', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

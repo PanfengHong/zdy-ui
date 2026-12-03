@@ -95,8 +95,8 @@ const mPopoverDemo: DemoConfig = {
     { prop: 'closeOnClickOutside', desc: '点击外部是否关闭', type: 'boolean', default: 'true' },
     { prop: 'closeOnEsc', desc: '按 Esc 是否关闭', type: 'boolean', default: 'true' },
     { prop: 'children', desc: '触发器内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '触发器自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '触发器自定义样式', type: 'CSSProperties', default: '-' }
+    { group: "触发器", prop: 'className', desc: '触发器自定义类名', type: 'string', default: '-' },
+    { group: "触发器", prop: 'style', desc: '触发器自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

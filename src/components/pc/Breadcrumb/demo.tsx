@@ -153,16 +153,12 @@ const breadcrumbDemo: DemoConfig = {
   api: [
     { prop: 'separator', desc: '分隔符', type: 'ReactNode', default: '"/"' },
     { prop: 'items', desc: '数据驱动模式的面包屑数据', type: 'Array<{ title, href?, icon?, onClick? }>', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'children', desc: '面包屑子项（声明式模式）', type: 'ReactNode', default: '-' },
-    { prop: 'href', desc: '链接地址', type: 'string', default: '-' },
-    { prop: 'onClick', desc: '点击回调', type: '(e: MouseEvent) => void', default: '-' },
-    { prop: 'icon', desc: '图标', type: 'ReactNode', default: '-' },
-    { prop: 'overlay', desc: '下拉浮层内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
-    { prop: 'children', desc: '内容', type: 'ReactNode', default: '-' }
+    { group: "BreadcrumbItem", prop: 'href', desc: '链接地址', type: 'string', default: '-' },
+    { group: "BreadcrumbItem", prop: 'onClick', desc: '点击回调', type: '(e: MouseEvent) => void', default: '-' },
+    { group: "BreadcrumbItem", prop: 'icon', desc: '图标', type: 'ReactNode', default: '-' },
+    { group: "BreadcrumbItem", prop: 'overlay', desc: '下拉浮层内容', type: 'ReactNode', default: '-' },
+    { group: "BreadcrumbItem", prop: 'children', desc: '内容', type: 'ReactNode', default: '-' }
   ],
 };
 

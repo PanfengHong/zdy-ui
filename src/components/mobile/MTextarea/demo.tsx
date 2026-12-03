@@ -113,8 +113,6 @@ const mTextareaDemo: DemoConfig = {
     { prop: 'autoSize', desc: '是否随内容自动增高', type: 'boolean', default: 'false' },
     { prop: 'minRows', desc: '自动增高的最小行数', type: 'number', default: 'rows' },
     { prop: 'maxRows', desc: '自动增高的最大行数', type: 'number', default: '6' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

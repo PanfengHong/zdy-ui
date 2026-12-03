@@ -1,22 +1,23 @@
 @import '../../../styles/variables.less';
+
 .demo-block {
+  margin-bottom: 16px;
   background: #fff;
   border: 1px solid var(--zdy-border-color-strong);
   border-radius: 8px;
   overflow: hidden;
-  margin-bottom: 16px;
 
   &-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
+    justify-content: space-between;
+    padding: 8px 16px;
     background-color: var(--zdy-bg-light);
     border-bottom: 1px solid var(--zdy-border-color-strong);
   }
 
   &-title {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--zdy-text-color);
   }
@@ -24,92 +25,98 @@
   &-toggle {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    background: none;
-    border: none;
+    gap: 6px;
+    margin-left: auto;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--zdy-text-color-secondary);
     font-size: 12px;
-    color: var(--zdy-text-color-disabled);
+    line-height: 1;
     cursor: pointer;
-    padding: 4px 8px;
-    transition: color 0.2s;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 
     &:hover {
       color: var(--zdy-color-primary);
+      border-color: var(--zdy-color-primary-light);
+      background: var(--zdy-color-primary-light);
+    }
+
+    &.is-active {
+      color: var(--zdy-color-primary);
+      background: var(--zdy-color-primary-light);
     }
   }
 
-  &-body {
-    display: flex;
-    overflow: hidden;
-    align-items: stretch;
-  }
-
   &-preview {
-    flex: 1;
     padding: 24px;
-    background-color: #fff;
+    background: #fff;
     min-height: 100px;
     box-sizing: border-box;
   }
 
   &-code {
-    width: 0;
-    overflow: hidden;
-    transition: width 0.3s ease;
-    display: none;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 
     &.expanded {
-      width: 50%;
-      display: flex;
-      flex-direction: column;
-      border-left: 1px solid var(--zdy-border-color-strong);
+      grid-template-rows: 1fr;
     }
   }
 
-  &-code-content {
-    margin: 0;
-    padding: 16px;
-    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-    font-size: 13px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    word-break: break-all;
-    overflow-y: auto;
-    flex: 1;
-    // VS Code Light+ theme
-    background-color: #ffffff;
-    color: #333333;
+  &-code-inner {
+    min-height: 0;
+    overflow: hidden;
+    background: #23272f;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0s linear 0.35s;
+  }
 
-    .tok-tag {
-      color: #800000;
-    } // tags: <Input, </Input>
-    .tok-attr {
-      color: #ff0000;
-    } // attributes: placeholder, size
-    .tok-string {
-      color: #a31515;
-    } // strings: "请输入内容"
-    .tok-keyword {
-      color: #0000ff;
-    } // keywords: const, return
-    .tok-function {
-      color: #795e26;
-    } // functions: onClick(, map(
-    .tok-property {
-      color: #001080;
-    } // object keys: visible:
-    .tok-number {
-      color: #098658;
-    } // numbers: 12, 0.5
-    .tok-literal {
-      color: #0000ff;
-    } // literals: true, null
-    .tok-punct {
-      color: #333333;
-    } // punctuation: { } = =>
-    .tok-comment {
-      color: #008000;
-      font-style: italic;
-    } // comments
+  &-code.expanded &-code-inner {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s ease, visibility 0s;
+  }
+
+  &-code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-top: 1px solid var(--zdy-border-color-strong);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #9aa4b2;
+    font-size: 12px;
+  }
+
+  &-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #9aa4b2;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+
+    &:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  // 代码区贴合外层深色面板，去掉独立代码块的圆角、阴影与窗口圆点
+  &-code &-code-content {
+    max-height: 420px;
+    padding: 16px 20px;
+    border-radius: 0;
+    background-image: none;
+    box-shadow: none;
   }
 }

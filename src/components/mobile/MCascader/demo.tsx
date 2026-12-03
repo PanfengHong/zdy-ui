@@ -227,8 +227,6 @@ const mCascaderDemo: DemoConfig = {
     { prop: 'onChange', desc: '选中路径变化回调', type: '(value, selectedOptions) => void', default: '-' },
     { prop: 'onOpen', desc: '弹层打开回调', type: '() => void', default: '-' },
     { prop: 'onClose', desc: '弹层关闭回调', type: '() => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

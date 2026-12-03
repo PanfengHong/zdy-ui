@@ -153,8 +153,6 @@ const waterMarkDemo: DemoConfig = {
     { prop: 'font', desc: '字体配置', type: 'WatermarkFontConfig', default: '见下方' },
     { prop: 'inherit', desc: '是否继承父级水印', type: 'boolean', default: 'false' },
     { prop: 'children', desc: '被水印包裹的内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'color', desc: '字体颜色', type: 'string', default: 'rgba(0, 0, 0, 0.15)' },
     { prop: 'fontSize', desc: '字体大小', type: 'number', default: '14' },
     { prop: 'fontFamily', desc: '字体族', type: 'string', default: 'sans-serif' },

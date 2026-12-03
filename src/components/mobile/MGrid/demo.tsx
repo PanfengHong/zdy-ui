@@ -136,8 +136,6 @@ const mGridDemo: DemoConfig = {
     { prop: 'columnNum', desc: '每行列数，支持任意正整数', type: 'number', default: '4' },
     { prop: 'border', desc: '是否显示格子边框', type: 'boolean', default: 'true' },
     { prop: 'children', desc: 'MGrid.Item 列表', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'Item.icon', desc: '图标', type: 'ReactNode', default: '-' },
     { prop: 'Item.label', desc: '文案', type: 'ReactNode', default: '-' },
     { prop: 'Item.onClick', desc: '点击回调，传入后渲染为按钮', type: '() => void', default: '-' },

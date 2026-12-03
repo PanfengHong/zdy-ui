@@ -206,14 +206,14 @@ const tagDemo: DemoConfig = {
     { prop: 'onClick', desc: '点击回调', type: '(e) => void', default: '-' },
     { prop: 'onClose', desc: '关闭回调', type: '(e) => void', default: '-' },
     { prop: 'onChange', desc: '显示/隐藏变化回调', type: '(visible) => void', default: '-' },
-    { prop: 'checked', desc: '是否选中（受控）', type: 'boolean', default: '-' },
-    { prop: 'defaultChecked', desc: '默认是否选中', type: 'boolean', default: 'false' },
-    { prop: 'size（CheckableTag）', desc: '可勾选标签尺寸', type: "'small' | 'default' | 'large'", default: "'default'" },
-    { prop: 'shape（CheckableTag）', desc: '可勾选标签形状', type: "'default' | 'round'", default: "'default'" },
-    { prop: 'role（CheckableTag）', desc: '语义角色，可设为 tab', type: 'React.AriaRole', default: '-' },
-    { prop: 'aria-selected（CheckableTag）', desc: '选中语义', type: 'boolean', default: '-' },
-    { prop: 'onChange', desc: '选中状态变化回调', type: '(checked) => void', default: '-' },
-    { prop: 'onClick', desc: '点击回调', type: '(e) => void', default: '-' }
+    { group: "CheckableTag", prop: 'checked', desc: '是否选中（受控）', type: 'boolean', default: '-' },
+    { group: "CheckableTag", prop: 'defaultChecked', desc: '默认是否选中', type: 'boolean', default: 'false' },
+    { group: "CheckableTag", prop: 'size', desc: '可勾选标签尺寸', type: "'small' | 'default' | 'large'", default: "'default'" },
+    { group: "CheckableTag", prop: 'shape', desc: '可勾选标签形状', type: "'default' | 'round'", default: "'default'" },
+    { group: "CheckableTag", prop: 'role', desc: '语义角色，可设为 tab', type: 'React.AriaRole', default: '-' },
+    { group: "CheckableTag", prop: 'aria-selected', desc: '选中语义', type: 'boolean', default: '-' },
+    { group: "CheckableTag", prop: 'onChange', desc: '选中状态变化回调', type: '(checked) => void', default: '-' },
+    { group: "CheckableTag", prop: 'onClick', desc: '点击回调', type: '(e) => void', default: '-' }
   ],
 };
 

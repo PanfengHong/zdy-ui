@@ -42,8 +42,6 @@ const mInputDemo: DemoConfig = {
     { prop: 'size', desc: '输入框尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
     { prop: 'prefix', desc: '输入框前缀内容', type: 'ReactNode', default: '-' },
     { prop: 'suffix', desc: '输入框后缀内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

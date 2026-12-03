@@ -104,8 +104,8 @@ const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate
     { prop: 'title', desc: '面板标题', type: 'ReactNode', default: "'选择日期时间'" },
     { prop: 'inline', desc: '是否在容器内内联渲染', type: 'boolean', default: 'false' },
     { prop: 'closeOnMaskClick', desc: '点击遮罩是否关闭', type: 'boolean', default: 'true' },
-    { prop: 'className', desc: '触发器自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '触发器自定义样式', type: 'CSSProperties', default: '-' }
+    { group: "触发器", prop: 'className', desc: '触发器自定义类名', type: 'string', default: '-' },
+    { group: "触发器", prop: 'style', desc: '触发器自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

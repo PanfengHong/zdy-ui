@@ -181,8 +181,6 @@ const mSkeletonDemo: DemoConfig = {
     { prop: 'paragraph', desc: '是否显示段落占位，可配置 rows 与 width（数组按行指定）', type: 'boolean | MSkeletonParagraphConfig', default: 'true' },
     { prop: 'loading', desc: '是否处于加载中；为 false 时渲染 children', type: 'boolean', default: 'true' },
     { prop: 'children', desc: '加载完成后展示的真实内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'avatar.size', desc: '头像占位尺寸', type: 'number', default: '44' },
     { prop: 'avatar.shape', desc: '头像占位形状', type: "'circle' | 'square'", default: "'circle'" },
     { prop: 'title.width', desc: '标题占位宽度', type: 'number | string', default: "'40%'" },

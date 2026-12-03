@@ -198,10 +198,10 @@ const avatarDemo: DemoConfig = {
     { prop: 'gap', desc: '文字与背景的间距比例', type: 'number', default: '4' },
     { prop: 'onError', desc: '图片加载失败回调，返回 false 阻止默认回退', type: '() => boolean', default: '-' },
     { prop: 'onClick', desc: '点击回调', type: '(e) => void', default: '-' },
-    { prop: 'maxCount', desc: '最大显示数量', type: 'number', default: '-' },
-    { prop: 'maxStyle', desc: '超出计数头像样式', type: 'CSSProperties', default: '-' },
-    { prop: 'size', desc: '组内头像尺寸', type: "'small' | 'medium' | 'large' | number", default: "'medium'" },
-    { prop: 'shape', desc: '组内头像形状', type: "'circle' | 'square'", default: "'circle'" },
+    { group: "AvatarGroup", prop: 'maxCount', desc: '最大显示数量', type: 'number', default: '-' },
+    { group: "AvatarGroup", prop: 'maxStyle', desc: '超出计数头像样式', type: 'CSSProperties', default: '-' },
+    { group: "AvatarGroup", prop: 'size', desc: '组内头像尺寸', type: "'small' | 'medium' | 'large' | number", default: "'medium'" },
+    { group: "AvatarGroup", prop: 'shape', desc: '组内头像形状', type: "'circle' | 'square'", default: "'circle'" },
   ],
 };
 

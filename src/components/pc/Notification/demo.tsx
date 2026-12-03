@@ -119,6 +119,7 @@ const notificationDemo: DemoConfig = {
       ),
     },
   ],
+  baseProps: false,
   api: [
     { prop: 'message', desc: '通知标题', type: 'ReactNode', default: '-' },
     { prop: 'description', desc: '通知内容', type: 'ReactNode', default: '-' },
@@ -130,12 +131,14 @@ const notificationDemo: DemoConfig = {
     { prop: 'onClick', desc: '点击回调', type: 'function', default: '-' },
     { prop: 'btn', desc: '自定义按钮', type: 'ReactNode', default: '-' },
     { prop: 'notificationKey', desc: '通知唯一标识，用于关闭指定通知', type: 'string', default: '-' },
-    { prop: 'Notification.success(config)', desc: '显示成功通知', type: 'function', default: '-' },
-    { prop: 'Notification.info(config)', desc: '显示信息通知', type: 'function', default: '-' },
-    { prop: 'Notification.warning(config)', desc: '显示警告通知', type: 'function', default: '-' },
-    { prop: 'Notification.error(config)', desc: '显示错误通知', type: 'function', default: '-' },
-    { prop: 'Notification.close(key)', desc: '关闭指定通知', type: 'function', default: '-' },
-    { prop: 'Notification.closeAll()', desc: '关闭所有通知', type: 'function', default: '-' }
+  ],
+  staticMethods: [
+    { name: 'Notification.success(config)', desc: '显示成功通知' },
+    { name: 'Notification.info(config)', desc: '显示信息通知' },
+    { name: 'Notification.warning(config)', desc: '显示警告通知' },
+    { name: 'Notification.error(config)', desc: '显示错误通知' },
+    { name: 'Notification.close(key)', desc: '关闭指定通知' },
+    { name: 'Notification.closeAll()', desc: '关闭所有通知' },
   ],
 };
 

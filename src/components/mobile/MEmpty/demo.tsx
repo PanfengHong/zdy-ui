@@ -67,8 +67,6 @@ const mEmptyDemo: DemoConfig = {
       default: "'暂无数据'"
     },
     { prop: 'children', desc: '底部操作区，通常放 MButton', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

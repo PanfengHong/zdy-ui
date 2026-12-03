@@ -133,8 +133,6 @@ const mTableDemo: DemoConfig = {
     { prop: 'renderCard', desc: '卡片模式下自定义整张卡片渲染', type: '(record, index) => ReactNode', default: '-' },
     { prop: 'pagination', desc: '分页配置，false 表示不分页', type: 'boolean | TablePaginationConfig', default: 'false' },
     { prop: 'inline', desc: '分页弹层内联渲染，用于手机预览容器', type: 'boolean', default: 'false' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

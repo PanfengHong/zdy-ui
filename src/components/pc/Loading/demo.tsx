@@ -385,45 +385,20 @@ const loadingDemo: DemoConfig = {
       type: "function",
       default: "-",
     },
-    { prop: "className", desc: "自定义类名", type: "string", default: "-" },
-    { prop: "style", desc: "自定义样式", type: "CSSProperties", default: "-" },
+  ],
+  staticMethods: [
     {
-      prop: "Loading.show(config)",
-      desc: "显示全屏加载",
-      type: "function",
-      default: "-",
+      name: 'Loading.show(config)',
+      desc: '显示全屏加载',
+      params: [
+        { prop: 'tip', desc: '加载提示文字', type: 'ReactNode', default: '-' },
+        { prop: 'size', desc: '加载尺寸', type: "'small' | 'medium' | 'large'", default: 'medium' },
+        { prop: 'indicator', desc: '自定义加载指示器', type: 'ReactNode', default: '-' },
+        { prop: 'closable', desc: '是否在加载界面内显示关闭按钮，点击后自动隐藏', type: 'boolean', default: 'false' },
+        { prop: 'onClose', desc: '点击关闭按钮时的回调，在自动隐藏之前触发', type: 'function', default: '-' },
+      ],
     },
-    {
-      prop: "Loading.hide()",
-      desc: "隐藏全屏加载",
-      type: "function",
-      default: "-",
-    },
-    { prop: "tip", desc: "加载提示文字", type: "ReactNode", default: "-" },
-    {
-      prop: "size",
-      desc: "加载尺寸",
-      type: "'small' | 'medium' | 'large'",
-      default: "medium",
-    },
-    {
-      prop: "indicator",
-      desc: "自定义加载指示器",
-      type: "ReactNode",
-      default: "-",
-    },
-    {
-      prop: "closable",
-      desc: "是否在加载界面内显示关闭按钮，点击后自动隐藏",
-      type: "boolean",
-      default: "false",
-    },
-    {
-      prop: "onClose",
-      desc: "点击关闭按钮时的回调，在自动隐藏之前触发",
-      type: "function",
-      default: "-",
-    },
+    { name: 'Loading.hide()', desc: '隐藏全屏加载' },
   ],
 };
 

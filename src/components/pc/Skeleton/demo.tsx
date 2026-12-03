@@ -149,8 +149,6 @@ const [loadData, setLoadData] = useState(true);
     { prop: 'paragraph', desc: '是否显示段落占位', type: 'boolean | { rows?: number; width?: number | string | Array }', default: 'true' },
     { prop: 'loading', desc: '是否显示骨架屏（包裹模式）', type: 'boolean', default: 'true' },
     { prop: 'children', desc: '实际内容（loading为false时显示）', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'rows', desc: '段落行数', type: 'number', default: '3' },
     { prop: 'width', desc: '每行宽度', type: 'number | string | Array', default: '最后一行为61%' },
     { prop: 'size', desc: '头像尺寸', type: 'number', default: '40' },

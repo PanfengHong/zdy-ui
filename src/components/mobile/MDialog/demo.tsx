@@ -182,9 +182,7 @@ const mDialogDemo: DemoConfig = {
     { prop: 'keyboard', desc: '是否支持 ESC 关闭', type: 'boolean', default: 'true' },
     { prop: 'inline', desc: '内联渲染，铺满最近定位父级（预览场景）', type: 'boolean', default: 'false' },
     { prop: 'onClose', desc: '关闭回调', type: 'function', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
     { prop: 'bodyClassName', desc: '正文区域自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

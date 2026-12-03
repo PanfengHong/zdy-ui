@@ -176,8 +176,6 @@ const mPaginationDemo: DemoConfig = {
     { prop: 'closeOnMaskClick', desc: '点击遮罩是否关闭弹层', type: 'boolean', default: 'true' },
     { prop: 'onChange', desc: '页码改变回调', type: '(page, pageSize) => void', default: '-' },
     { prop: 'onShowSizeChange', desc: '每页条数改变回调', type: '(current, size) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

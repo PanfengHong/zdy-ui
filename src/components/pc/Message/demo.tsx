@@ -64,18 +64,21 @@ const messageDemo: DemoConfig = {
       ),
     },
   ],
+  baseProps: false,
   api: [
     { prop: 'content', desc: '消息内容', type: 'ReactNode', default: '-' },
     { prop: 'type', desc: '消息类型', type: "'success' | 'info' | 'warning' | 'error'", default: 'info' },
     { prop: 'duration', desc: '自动关闭时长（毫秒），0为不自动关闭', type: 'number', default: '3000' },
     { prop: 'closable', desc: '是否可关闭', type: 'boolean', default: 'true' },
     { prop: 'onClose', desc: '关闭回调', type: 'function', default: '-' },
-    { prop: 'Message.success(content|config)', desc: '显示成功消息', type: 'function', default: '-' },
-    { prop: 'Message.info(content|config)', desc: '显示信息消息', type: 'function', default: '-' },
-    { prop: 'Message.warning(content|config)', desc: '显示警告消息', type: 'function', default: '-' },
-    { prop: 'Message.error(content|config)', desc: '显示错误消息', type: 'function', default: '-' },
-    { prop: 'Message.loading(content|config)', desc: '显示加载消息', type: 'function', default: '-' },
-    { prop: 'Message.closeAll()', desc: '关闭所有消息', type: 'function', default: '-' }
+  ],
+  staticMethods: [
+    { name: 'Message.success(content | config)', desc: '显示成功消息' },
+    { name: 'Message.info(content | config)', desc: '显示信息消息' },
+    { name: 'Message.warning(content | config)', desc: '显示警告消息' },
+    { name: 'Message.error(content | config)', desc: '显示错误消息' },
+    { name: 'Message.loading(content | config)', desc: '显示加载消息' },
+    { name: 'Message.closeAll()', desc: '关闭所有消息' },
   ],
 };
 

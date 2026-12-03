@@ -264,8 +264,6 @@ const iconDemo: DemoConfig = {
     },
     { prop: 'color', desc: '图标颜色，未设置时继承父级 color', type: 'string', default: 'inherit' },
     { prop: 'spin', desc: '是否旋转，常用于加载状态', type: 'boolean', default: 'false' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
   ],
 };
 

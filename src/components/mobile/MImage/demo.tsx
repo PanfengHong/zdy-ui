@@ -156,14 +156,14 @@ MImage.close();`,
     { prop: 'inline', desc: '预览层内联，铺满最近定位父级（预览场景）', type: 'boolean', default: 'false' },
     { prop: 'placeholder', desc: '加载中占位内容', type: 'ReactNode', default: "'加载中'" },
     { prop: 'fallback', desc: '加载失败内容', type: 'ReactNode', default: "'加载失败'" },
-    { prop: 'MImage.show(source, index?)', desc: '静态方法：显示单图或图片数组，无需组件实例', type: 'string | string[]', default: '-' },
-    { prop: 'MImage.close()', desc: '静态方法：关闭当前预览', type: '() => void', default: '-' },
     { prop: 'onLoad', desc: '图片加载完成回调', type: 'function', default: '-' },
     { prop: 'onError', desc: '图片加载失败回调', type: 'function', default: '-' },
     { prop: 'onClick', desc: '点击回调', type: 'function', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
-  ]
+  ],
+  staticMethods: [
+    { name: 'MImage.show(source, index?)', desc: '显示单图或图片数组，无需组件实例' },
+    { name: 'MImage.close()', desc: '关闭当前预览' },
+  ],
 };
 
 export default mImageDemo;

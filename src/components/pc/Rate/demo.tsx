@@ -140,8 +140,6 @@ const rateDemo: DemoConfig = {
     { prop: 'tooltips', desc: '自定义提示信息', type: 'string[]', default: '-' },
     { prop: 'onChange', desc: '值变化回调', type: '(value: number) => void', default: '-' },
     { prop: 'onHoverChange', desc: 'hover 回调', type: '(value: number) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

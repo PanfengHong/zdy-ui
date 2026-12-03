@@ -214,8 +214,6 @@ const cascaderDemo: DemoConfig = {
     { prop: 'size', desc: '尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
     { prop: 'displayRender', desc: '自定义选中路径展示', type: '(labels, selectedOptions) => ReactNode', default: '-' },
     { prop: 'onChange', desc: '选中路径变化回调', type: '(value, selectedOptions) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

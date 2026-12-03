@@ -167,8 +167,6 @@ const progressDemo: DemoConfig = {
     { prop: 'trailColor', desc: '背景色', type: 'string', default: '#f5f5f5' },
     { prop: 'width', desc: '环形进度条宽度', type: 'number', default: '120' },
     { prop: 'gapDegree', desc: '环形进度条缺口角度', type: 'number', default: '0' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ],
 };
 

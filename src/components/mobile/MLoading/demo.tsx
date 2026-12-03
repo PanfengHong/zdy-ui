@@ -223,14 +223,19 @@ setTimeout(() => MLoading.hide(), 1500);`,
     { prop: 'fullscreen', desc: '是否全屏加载', type: 'boolean', default: 'false' },
     { prop: 'inline', desc: '全屏加载相对最近定位父级铺满（预览场景）', type: 'boolean', default: 'false' },
     { prop: 'children', desc: '被遮罩包裹的内容；不传时只渲染指示器', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
-    { prop: 'MLoading.show(config)', desc: '显示页面级全屏加载', type: '(config?: MLoadingConfig) => void', default: '-' },
-    { prop: 'MLoading.hide()', desc: '隐藏页面级全屏加载', type: '() => void', default: '-' },
-    { prop: 'config.tip', desc: '全屏加载提示文字', type: 'ReactNode', default: '-' },
-    { prop: 'config.size', desc: '全屏加载指示器尺寸', type: "'small' | 'medium' | 'large'", default: 'medium' },
-    { prop: 'config.indicator', desc: '全屏加载自定义指示器', type: 'ReactNode', default: '-' }
-  ]
+  ],
+  staticMethods: [
+    {
+      name: 'MLoading.show(config)',
+      desc: '显示页面级全屏加载',
+      params: [
+        { prop: 'tip', desc: '全屏加载提示文字', type: 'ReactNode', default: '-' },
+        { prop: 'size', desc: '全屏加载指示器尺寸', type: "'small' | 'medium' | 'large'", default: 'medium' },
+        { prop: 'indicator', desc: '全屏加载自定义指示器', type: 'ReactNode', default: '-' },
+      ],
+    },
+    { name: 'MLoading.hide()', desc: '隐藏页面级全屏加载' },
+  ],
 };
 
 export default mLoadingDemo;

@@ -221,8 +221,6 @@ const scoreMarks = [0, 25, 50, 75, 100].map(value => ({ value, label: String(val
     { prop: 'ariaLabel', desc: '滑块的无障碍名称', type: 'string', default: '-' },
     { prop: 'onChange', desc: '拖动过程中值变化时触发', type: '(value) => void', default: '-' },
     { prop: 'onAfterChange', desc: '拖动结束、点击轨道或键盘调整后触发', type: '(value) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

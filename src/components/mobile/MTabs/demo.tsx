@@ -131,8 +131,6 @@ const mTabsDemo: DemoConfig = {
     { prop: 'badge', desc: '数字角标', type: 'string | number', default: '-' },
     { prop: 'dot', desc: '是否显示小红点', type: 'boolean', default: 'false' },
     { prop: 'disabled', desc: '是否禁用该标签页', type: 'boolean', default: 'false' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

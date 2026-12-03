@@ -109,8 +109,6 @@ const mActionSheetDemo: DemoConfig = {
     { prop: 'inline', desc: '内联渲染，铺满最近定位父级（预览场景）', type: 'boolean', default: 'false' },
     { prop: 'onClose', desc: '关闭回调', type: 'function', default: '-' },
     { prop: 'onSelect', desc: '点击操作项回调', type: '(action, index) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

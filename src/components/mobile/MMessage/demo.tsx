@@ -201,13 +201,18 @@ MMessage.hide();`,
     { prop: 'closable', desc: '是否显示右上角关闭按钮', type: 'boolean', default: 'true' },
     { prop: 'inline', desc: '在最近定位父级内显示（预览场景）', type: 'boolean', default: 'false' },
     { prop: 'onClose', desc: '关闭回调，声明式用法需要它来同步 visible', type: '() => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
-    { prop: 'MMessage.show(config)', desc: '页面级显示横幅', type: '(config?: MMessageConfig) => void', default: '-' },
-    { prop: 'MMessage.hide()', desc: '关闭全部页面级横幅', type: '() => void', default: '-' },
-    { prop: 'MMessage.config(options)', desc: '配置静态方法的挂载容器，下一次 show 生效', type: '(options?: MMessageGlobalConfig) => void', default: 'document.body' },
-    { prop: 'config.getContainer', desc: '返回横幅挂载容器', type: '() => HTMLElement', default: 'document.body' },
-    { prop: 'MMessage.info / success / warning / error', desc: '快捷横幅', type: '(content?, duration?) => void', default: '-' }
+  ],
+  staticMethods: [
+    { name: 'MMessage.show(config)', desc: '页面级显示横幅' },
+    { name: 'MMessage.hide()', desc: '关闭全部页面级横幅' },
+    {
+      name: 'MMessage.config(options)',
+      desc: '配置静态方法的挂载容器，下一次 show 生效',
+      params: [
+        { prop: 'getContainer', desc: '返回横幅挂载容器', type: '() => HTMLElement', default: 'document.body' },
+      ],
+    },
+    { name: 'MMessage.info / success / warning / error', desc: '快捷横幅，参数为 (content?, duration?)' },
   ]
 };
 

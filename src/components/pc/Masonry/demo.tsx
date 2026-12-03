@@ -337,8 +337,6 @@ const masonryDemo: DemoConfig = {
     { prop: 'renderItem', desc: '渲染每项的回调函数', type: '(item, index) => ReactNode', default: '-' },
     { prop: 'keyField', desc: '数据主键字段名', type: 'string', default: "'id'" },
     { prop: 'children', desc: '子元素（与data互斥）', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
   ],
 };
 

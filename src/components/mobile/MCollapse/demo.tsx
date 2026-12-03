@@ -145,8 +145,6 @@ const mCollapseDemo: DemoConfig = {
     { prop: 'expandIconPosition', desc: '展开图标位置', type: "'start' | 'end'", default: "'end'" },
     { prop: 'destroyInactivePanel', desc: '收起时是否销毁内容', type: 'boolean', default: 'false' },
     { prop: 'onChange', desc: '激活项变化回调', type: '(keys: string[]) => void', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
     { prop: 'panelKey', desc: 'MCollapse.Panel 唯一 key', type: 'string', default: '-' },
     { prop: 'header', desc: '面板标题', type: 'ReactNode', default: '-' },
     { prop: 'disabled', desc: '面板是否禁用', type: 'boolean', default: 'false' },

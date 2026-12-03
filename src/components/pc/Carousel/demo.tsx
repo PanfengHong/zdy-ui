@@ -255,8 +255,6 @@ const carouselDemo: DemoConfig = {
     { prop: 'afterChange', desc: '切换完成回调', type: '(current: number) => void', default: '-' },
     { prop: 'beforeChange', desc: '切换前回调', type: '(from: number, to: number) => void', default: '-' },
     { prop: 'children', desc: '幻灯片内容', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' },
   ],
 };
 

@@ -144,8 +144,6 @@ const mFormDemo: DemoConfig = {
     { prop: 'MFormItem.required', desc: '是否显示必填标记', type: 'boolean', default: '按 rules 推导' },
     { prop: 'MFormItem.help', desc: '帮助文案', type: 'ReactNode', default: '-' },
     { prop: 'MFormItem.extra', desc: '额外说明', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 

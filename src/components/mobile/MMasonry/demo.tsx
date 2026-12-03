@@ -180,8 +180,6 @@ const mMMasonryDemo: DemoConfig = {
     { prop: 'renderItem', desc: '自定义渲染每一项', type: '(item, index) => ReactNode', default: '-' },
     { prop: 'keyField', desc: '数据项唯一标识字段', type: 'string', default: "'id'" },
     { prop: 'children', desc: '子元素方式，与 data 二选一', type: 'ReactNode', default: '-' },
-    { prop: 'className', desc: '自定义类名', type: 'string', default: '-' },
-    { prop: 'style', desc: '自定义样式', type: 'CSSProperties', default: '-' }
   ]
 };
 
