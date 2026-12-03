@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import { useClickOutside } from '../../../hooks/useClickOutside';
@@ -19,7 +19,8 @@ const Select = ({
 }: BaseSelectProps) => {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [isOpen, setIsOpen] = useState(false);
-  const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
+  // 首次打开时先完成测量再渲染，避免下拉层短暂进入文档流造成页面抖动
+  const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties | null>(null);
   const selectRef = useRef<HTMLDivElement>(null);
 
   const isControlled = valueProp !== undefined;
@@ -52,7 +53,8 @@ const Select = ({
     });
   }, [options]);
 
-  useEffect(() => {
+  // 在浏览器绘制前完成定位，首次打开不会出现跳动
+  useLayoutEffect(() => {
     if (isOpen) {
       updateDropdownPosition();
       window.addEventListener('resize', updateDropdownPosition);
@@ -62,7 +64,6 @@ const Select = ({
       window.removeEventListener('resize', updateDropdownPosition);
     };
   }, [isOpen, updateDropdownPosition]);
-
   const handleChange = useCallback((value: string) => {
     if (!isControlled) {
       setInternalValue(value);
@@ -127,7 +128,7 @@ const Select = ({
   const displayValue = selectedOption?.label || (!currentValue ? placeholder : null);
 
   const dropdownContent = (
-    <div className={classNames('zdy-select-dropdown', { 'zdy-select-dropdown--open': isOpen })} style={dropdownStyle}>
+    <div className={classNames('zdy-select-dropdown', { 'zdy-select-dropdown--open': isOpen })} style={dropdownStyle ?? undefined}>
       {options.map((option) => (
         <div
           key={option.value}
@@ -159,7 +160,7 @@ const Select = ({
         </div>
       </div>
       
-      {isOpen && typeof window !== 'undefined' && ReactDOM.createPortal(dropdownContent, document.body)}
+      {isOpen && dropdownStyle && typeof window !== 'undefined' && ReactDOM.createPortal(dropdownContent, document.body)}
     </>
   );
 };
