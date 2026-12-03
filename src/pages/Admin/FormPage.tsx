@@ -56,10 +56,8 @@ const AdminFormPage = () => {
           <p className="admin-page-desc">展示表单校验、栅格布局与多种表单控件的组合用法。</p>
         </div>
         <div className="admin-page-actions">
-          <Button onClick={handleReset}>
-            <Icon type="circle-x" size={14} />
-            重置表单
-          </Button>
+          <Button type="primary" onClick={() => void form.submit()}>提交</Button>
+          <Button onClick={handleReset}>重置</Button>
         </div>
       </div>
 
@@ -74,6 +72,7 @@ const AdminFormPage = () => {
               form={form}
               className="admin-form"
               layout="vertical"
+              labelAlign="left"
               initialValues={{ priority: 'medium', public: true, tags: [] }}
               onFinish={handleFinish}
             >
@@ -126,13 +125,6 @@ const AdminFormPage = () => {
 
               <FormItem name="public" label="公开任务" valuePropName="checked">
                 <Switch />
-              </FormItem>
-
-              <FormItem>
-                <Button type="primary" onClick={() => void form.submit()}>
-                  提交表单
-                </Button>
-                <Button onClick={handleReset}>重置</Button>
               </FormItem>
             </Form>
           </div>

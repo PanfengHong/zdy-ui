@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Button, Icon, Message, Progress, Steps, Table, Tag } from '../../components/pc';
+import { Button, Icon, Progress, Steps, Table, Tag } from '../../components/pc';
 import type { IconType } from '../../components/pc/Icon/types';
 import type { TableColumn } from '../../components/pc/Table/types';
 import { getAdminUser } from './auth';
@@ -65,7 +65,7 @@ const orders: OrderRecord[] = [
   { id: 'ZD-20261125-016', customer: '南风物流', amount: 8600, status: 'done', time: '11-25 14:41' },
 ];
 
-const columns: TableColumn[] = [
+const columns: TableColumn<OrderRecord>[] = [
   { title: '订单号', dataIndex: 'id', width: 170 },
   { title: '客户', dataIndex: 'customer' },
   {
@@ -112,16 +112,6 @@ const AdminDashboardPage = () => {
           <p className="admin-page-desc">查看核心经营数据、近期订单与项目进度。</p>
         </div>
         <div className="admin-page-actions">
-          <Button onClick={() => Message.info('数据已刷新')}>
-            <Icon type="loading" size={14} spin />
-            刷新数据
-          </Button>
-          <Link to="/admin/users">
-            <Button type="primary">
-              <Icon type="add" size={14} />
-              新增用户
-            </Button>
-          </Link>
         </div>
       </div>
 

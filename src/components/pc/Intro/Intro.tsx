@@ -131,7 +131,12 @@ const Intro: React.FC<IntroProps> = ({
   const current = isCurrentControlled ? currentProp! : internalCurrent;
 
   const [targetRect, setTargetRect] = useState<TargetRect | null>(null);
-  const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
+  // 初始即绝对定位在 (0,0)，避免首次渲染以静态位置参与文档布局、撑出滚动条
+  const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  });
   const [actualPlacement, setActualPlacement] = useState<IntroPlacement>('bottom');
 
   const tooltipRef = useRef<HTMLDivElement>(null);
@@ -233,10 +238,8 @@ const Intro: React.FC<IntroProps> = ({
         height: rect.height + padding * 2,
       });
     }
-    // 第二帧：tooltip 已挂载，计算位置
-    requestAnimationFrame(() => {
-      updatePosition();
-    });
+    // tooltip 已在本次提交中挂载，绘制前完成定位
+    updatePosition();
   }, [open, current, step, padding, updatePosition]);
 
   // 监听窗口变化

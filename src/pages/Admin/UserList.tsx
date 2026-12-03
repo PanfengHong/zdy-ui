@@ -129,23 +129,23 @@ const AdminUserListPage = () => {
     setPendingDelete([]);
   };
 
-  const rowActions: RowAction[] = [
+  const rowActions: RowAction<UserRecord>[] = [
     {
       key: 'edit',
       label: '编辑',
       icon: <Icon type="edit" size={14} />,
-      onClick: (record) => openEdit(record as UserRecord),
+      onClick: (record) => openEdit(record),
     },
     {
       key: 'delete',
       label: '删除',
       danger: true,
       icon: <Icon type="delete" size={14} />,
-      onClick: (record) => setPendingDelete([record as UserRecord]),
+      onClick: (record) => setPendingDelete([record]),
     },
   ];
 
-  const columns: TableColumn[] = [
+  const columns: TableColumn<UserRecord>[] = [
     {
       title: '用户',
       dataIndex: 'name',
@@ -197,8 +197,7 @@ const AdminUserListPage = () => {
           <p className="admin-page-desc">管理后台账号信息、角色权限与启用状态。</p>
         </div>
         <div className="admin-page-actions">
-          <Button type="primary" onClick={openCreate}>
-            <Icon type="add" size={14} />
+          <Button type="primary" onClick={openCreate} prefix={<Icon type="add" size={14} />}>
             新增用户
           </Button>
         </div>
@@ -210,6 +209,7 @@ const AdminUserListPage = () => {
             form={filterForm}
             layout="inline"
             className="admin-filter"
+            labelAlign="left"
             initialValues={{ keyword: '', status: 'all' }}
             onFinish={handleSearch}
           >
@@ -293,6 +293,7 @@ const AdminUserListPage = () => {
           className="admin-form"
           layout="vertical"
           labelWidth={72}
+          labelAlign="left"
           initialValues={
             editing
               ? { ...editing }

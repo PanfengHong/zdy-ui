@@ -35,9 +35,9 @@ const getCellStyle = (column: TableColumn): CSSProperties => ({
   textAlign: column.align
 });
 
-const MTable = ({
-  columns,
-  dataSource,
+const MTable = <T extends object = TableRecord>({
+  columns: columnList,
+  dataSource: rowList,
   mode = 'table',
   rowKey = 'key',
   divided = true,
@@ -49,7 +49,10 @@ const MTable = ({
   inline = false,
   className = '',
   style
-}: MTableProps) => {
+}: MTableProps<T>) => {
+  // 组件内部统一按 TableRecord 处理，对外保留行数据的泛型
+  const columns = columnList as TableColumn[];
+  const dataSource = rowList as TableRecord[];
   const {
     pageConfig,
     paginationEnabled,
@@ -65,7 +68,7 @@ const MTable = ({
   const hasRowActions = Boolean(rowActions && rowActions.length > 0);
 
   const renderCardContent = (record: TableRecord, globalIndex: number) => {
-    if (renderCard) return renderCard(record, globalIndex);
+    if (renderCard) return renderCard(record as unknown as T, globalIndex);
 
     const [primaryColumn, ...restColumns] = columns;
 
@@ -103,7 +106,7 @@ const MTable = ({
       text: action.label,
       danger: action.danger,
       disabled: action.disabled,
-      onClick: () => action.onClick?.(record, globalIndex)
+      onClick: () => action.onClick?.(record as unknown as T, globalIndex)
     }));
 
     return (
@@ -156,7 +159,7 @@ const MTable = ({
                             'zdy-mobile-table-action--divided': action.divider
                           })}
                           disabled={action.disabled}
-                          onClick={() => action.onClick?.(record, globalIndex)}
+                          onClick={() => action.onClick?.(record as unknown as T, globalIndex)}
                         >
                           {action.icon && (
                             <span className="zdy-mobile-table-action-icon">{action.icon}</span>

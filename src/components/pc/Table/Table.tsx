@@ -86,9 +86,9 @@ const DRAG_CELL_WIDTH = 40;
 const SELECT_CELL_WIDTH = 48;
 const ACTIONS_CELL_WIDTH = 56;
 
-const Table: React.FC<TableProps> = ({
-  columns,
-  dataSource,
+const Table = <T extends object = TableRecord>({
+  columns: columnList,
+  dataSource: rowList,
   className = "",
   style,
   bordered = true,
@@ -100,7 +100,10 @@ const Table: React.FC<TableProps> = ({
   rowKey = "key",
   maxHeight,
   pagination,
-}) => {
+}: TableProps<T>) => {
+  // 组件内部统一按 TableRecord 处理，对外保留行数据的泛型
+  const columns = columnList as TableColumn[];
+  const dataSource = rowList as TableRecord[];
   // -------- 行选中 --------
   const isSelectionControlled = rowSelection?.selectedRowKeys !== undefined;
   const [internalSelectedKeys, setInternalSelectedKeys] = useState<
@@ -235,7 +238,7 @@ const Table: React.FC<TableProps> = ({
     const newData = [...dataSource];
     const [moved] = newData.splice(globalFrom, 1);
     newData.splice(globalInsert, 0, moved);
-    onDragEnd?.(globalFrom, globalInsert, newData);
+    onDragEnd?.(globalFrom, globalInsert, newData as unknown as T[]);
   };
 
   const handleDragEnd = () => {
@@ -541,7 +544,7 @@ const Table: React.FC<TableProps> = ({
                       "zdy-table-row-action-item--disabled": action.disabled,
                     })}
                     onClick={() => {
-                      action.onClick?.(row, rowIndex);
+                      action.onClick?.(row as unknown as T, rowIndex);
                       setOpenMenuKey(null);
                     }}
                   >

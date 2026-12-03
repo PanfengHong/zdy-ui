@@ -35,11 +35,15 @@
   padding: 0 18px;
   border-bottom: 1px solid #f3f5f8;
   overflow: hidden;
+  transition:
+    padding 0.25s ease,
+    gap 0.25s ease;
 }
 
+/* 收起时通过过渡内边距让 logo 平滑居中，避免 justify-content 切换造成跳变 */
 .admin-sider--collapsed .admin-brand {
-  justify-content: center;
-  padding: 0;
+  gap: 0;
+  padding: 0 21px;
 }
 
 .admin-brand-logo {
@@ -57,8 +61,21 @@
 .admin-brand-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  /* 取略大于实际文字宽度，使收起动画全程都有变化，不会出现后段突然挤压 */
+  max-width: 90px;
+  overflow: hidden;
   line-height: 1.25;
   white-space: nowrap;
+  transition:
+    max-width 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* 收起时直接隐藏文字，避免文字被逐字挤压换行 */
+.admin-sider--collapsed .admin-brand-text {
+  max-width: 0;
+  opacity: 0;
 }
 
 .admin-brand-text strong {
@@ -103,6 +120,9 @@
 }
 
 .admin-sider-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   padding: 12px 10px;
   border-top: 1px solid #f3f5f8;
 }
@@ -128,6 +148,60 @@
 .admin-back-link:hover {
   color: #1677ff;
   background: #f4f8ff;
+}
+
+/* 侧边栏底部用户信息 */
+.admin-sider-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 10px;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.admin-sider-user:hover {
+  background: #f4f6fa;
+}
+
+.admin-sider-user-meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.admin-sider-user-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: #101828;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-sider-user-role {
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+.admin-sider--collapsed .admin-sider-user {
+  justify-content: center;
+  padding: 6px;
+}
+
+.admin-sider--collapsed .admin-sider-user-meta {
+  display: none;
+}
+
+/* 用户信息区占满侧边栏宽度，悬停背景铺满整行 */
+.admin-sider-footer .zdy-popover-trigger {
+  width: 100%;
 }
 
 /* ---------------- 主体 ---------------- */
@@ -221,37 +295,6 @@
   border-radius: 50%;
   background: #ff4d4f;
   box-shadow: 0 0 0 2px #fff;
-}
-
-.admin-user-trigger {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 10px 4px 4px;
-  border-radius: 999px;
-  transition: background 0.2s ease;
-}
-
-.admin-user-trigger:hover {
-  background: #f4f6fa;
-}
-
-.admin-user-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.25;
-}
-
-.admin-user-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: #101828;
-}
-
-.admin-user-role {
-  font-size: 11px;
-  color: #98a2b3;
 }
 
 .admin-content {
@@ -1148,8 +1191,12 @@
     padding: 0;
   }
 
+  .admin-sider--collapsed .admin-brand {
+    padding: 0;
+  }
+
   .admin-brand-text,
-  .admin-back-link span {
+  .admin-back-link-text {
     display: none;
   }
 

@@ -91,6 +91,7 @@ const AdminLoginPage = () => {
             form={form}
             layout="vertical"
             labelWidth={72}
+            labelAlign="left"
             initialValues={{
               username: DEMO_ACCOUNT.username,
               password: DEMO_ACCOUNT.password,

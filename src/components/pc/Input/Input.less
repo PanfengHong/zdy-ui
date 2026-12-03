@@ -45,6 +45,8 @@
     left: 11px;
     top: 50%;
     transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
     color: @text-color-secondary;
     pointer-events: none;
   }
@@ -55,6 +57,8 @@
     right: 11px;
     top: 50%;
     transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
     color: @text-color-secondary;
     pointer-events: none;
   }
@@ -78,14 +82,14 @@
     font-size: @pc-font-size-large;
   }
 
-  // 有前缀时的输入框内边距
+  // 有前缀时的输入框内边距：11px 起始内边距 + 前缀实际宽度 + 4px 间距
   &.zdy-input-wrapper--prefix .zdy-input {
-    padding-left: 30px;
+    padding-left: calc(11px + var(--zdy-input-prefix-width, 20px) + 4px);
   }
   
-  // 有后缀时的输入框内边距
+  // 有后缀时的输入框内边距：11px 结束内边距 + 后缀实际宽度 + 4px 间距
   &.zdy-input-wrapper--suffix .zdy-input {
-    padding-right: 30px;
+    padding-right: calc(11px + var(--zdy-input-suffix-width, 20px) + 4px);
   }
   
   // 禁用状态

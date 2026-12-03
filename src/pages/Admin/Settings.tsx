@@ -171,12 +171,18 @@ const AdminSettingsPage = () => {
         <div className="admin-card-body">
           <div className="admin-danger-actions">
             <div>
-              <Button type="warning" onClick={() => Message.warning('缓存已清理（演示）')}>
-                <Icon type="delete" size={14} />
+              <Button
+                type="warning"
+                onClick={() => Message.warning('缓存已清理（演示）')}
+                prefix={<Icon type="delete" size={14} />}
+              >
                 清理系统缓存
               </Button>
-              <Button type="danger" onClick={() => Message.error('重置系统需要二次确认（演示）')}>
-                <Icon type="circle-exclamation-point" size={14} />
+              <Button
+                type="danger"
+                onClick={() => Message.error('重置系统需要二次确认（演示）')}
+                prefix={<Icon type="circle-exclamation-point" size={14} />}
+              >
                 重置系统配置
               </Button>
             </div>

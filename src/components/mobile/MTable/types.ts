@@ -21,13 +21,13 @@ export type {
   TableRecord
 } from '../../shared/Table/types';
 
-export interface MTableProps extends BaseComponentProps {
+export interface MTableProps<T extends object = TableRecord> extends BaseComponentProps {
   /** 渲染形态：默认传统表格，card 为卡片列表 */
   mode?: MTableViewMode;
   /** 列配置；表格模式逐列渲染，卡片模式下首列作为标题 */
-  columns: TableColumn[];
+  columns: TableColumn<T>[];
   /** 表格数据 */
-  dataSource: TableRecord[];
+  dataSource: T[];
   /** 自定义 row key 字段 */
   rowKey?: string;
   /** 是否显示分隔线 */
@@ -39,9 +39,9 @@ export interface MTableProps extends BaseComponentProps {
     emptyText?: ReactNode;
   };
   /** 行操作：表格模式渲染为操作列，卡片模式左滑后展示 */
-  rowActions?: RowAction[];
+  rowActions?: RowAction<T>[];
   /** 卡片模式下自定义整张卡片渲染 */
-  renderCard?: (record: TableRecord, index: number) => ReactNode;
+  renderCard?: (record: T, index: number) => ReactNode;
   /** 分页配置，false/不传表示不分页 */
   pagination?: boolean | TablePaginationConfig;
   /** 分页弹层内联渲染，用于手机预览等受限容器 */

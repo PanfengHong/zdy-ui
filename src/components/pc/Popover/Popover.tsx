@@ -164,7 +164,13 @@ const Popover: React.FC<PopoverProps> = ({
   const [internalOpen, setInternalOpen] = useState<boolean>(defaultOpen);
   const open = isControlled ? openProp! : internalOpen;
 
-  const [popupStyle, setPopupStyle] = useState<React.CSSProperties>({});
+  // 初始即使用绝对定位并落在 (0,0)，避免首次渲染时以静态位置参与文档布局、撑出滚动条
+  const [popupStyle, setPopupStyle] = useState<React.CSSProperties>({
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    zIndex,
+  });
   const [arrowStyle, setArrowStyle] = useState<React.CSSProperties>({});
   const [actualPlacement, setActualPlacement] = useState<PopoverPlacement>(placement);
   const [mounted, setMounted] = useState<boolean>(open);
@@ -229,19 +235,23 @@ const Popover: React.FC<PopoverProps> = ({
   useLayoutEffect(() => {
     if (open) {
       setMounted(true);
-      // 下一帧再触发动画
-      requestAnimationFrame(() => {
-        updatePosition();
-        setVisible(true);
-      });
-    } else {
-      setVisible(false);
-      if (destroyOnHide) {
-        const t = setTimeout(() => setMounted(false), 200);
-        return () => clearTimeout(t);
-      }
+      // 下一帧再触发进场动画
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
     }
-  }, [open, updatePosition, destroyOnHide]);
+    setVisible(false);
+    if (destroyOnHide) {
+      const t = setTimeout(() => setMounted(false), 200);
+      return () => clearTimeout(t);
+    }
+  }, [open, destroyOnHide]);
+
+  // 气泡进入 DOM 后在绘制前同步定位，避免页面因滚动条闪现而抖动
+  useLayoutEffect(() => {
+    if (open && mounted) {
+      updatePosition();
+    }
+  }, [open, mounted, updatePosition]);
 
   // 监听窗口变化
   useEffect(() => {

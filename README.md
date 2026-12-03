@@ -2,8 +2,8 @@
 
 一套基于 React + TypeScript 的跨端组件库，同时提供 PC 端与移动端两套组件实现，覆盖通用、布局、表单、反馈、展示等常用场景，开箱即用。
 
-- 文档预览：https://panfenghong.github.io/zdy-ui
 - npm：https://www.npmjs.com/package/zdy-design
+- Preview：https://panfenghong.github.io/zdy-ui
 - GitHub：https://github.com/PanfengHong/zdy-ui
 
 ## 特性

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import type { ColorPickerProps, ColorInfo, ColorPickerFormat } from './types';
@@ -192,7 +192,12 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
   const isOpenControlled = openProp !== undefined;
   const [internalValue, setInternalValue] = useState<string>(defaultValue);
   const [open, setOpen] = useState<boolean>(defaultOpen);
-  const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
+  // 初始即绝对定位在 (0,0)，避免首次渲染以静态位置参与文档布局、撑出滚动条
+  const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  });
   const triggerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -234,7 +239,8 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
     });
   }, []);
 
-  useEffect(() => {
+  // 打开时在绘制前完成定位，避免下拉层先以静态位置渲染造成页面闪烁
+  useLayoutEffect(() => {
     if (open) {
       updateDropdownPosition();
       window.addEventListener('resize', updateDropdownPosition);

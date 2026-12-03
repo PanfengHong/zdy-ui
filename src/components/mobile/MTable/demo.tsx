@@ -1,8 +1,16 @@
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import MTable from './MTable';
-import type { TableColumn, TableRecord } from './types';
+import type { RowAction, TableColumn } from './types';
 
-const columns: TableColumn[] = [
+interface TaskRecord {
+  key: string;
+  name: string;
+  owner: string;
+  status: string;
+  updatedAt: string;
+}
+
+const columns: TableColumn<TaskRecord>[] = [
   { title: '任务名称', dataIndex: 'name', key: 'name' },
   { title: '负责人', dataIndex: 'owner', key: 'owner' },
   {
@@ -16,13 +24,13 @@ const columns: TableColumn[] = [
   { title: '更新时间', dataIndex: 'updatedAt', key: 'updatedAt' }
 ];
 
-const dataSource: TableRecord[] = [
+const dataSource: TaskRecord[] = [
   { key: '1', name: '组件文档整理', owner: '林一', status: '进行中', updatedAt: '10:24' },
   { key: '2', name: '移动端适配评审', owner: '陈晨', status: '已完成', updatedAt: '09:10' },
   { key: '3', name: '发布 v1.0.3', owner: '周舟', status: '已完成', updatedAt: '昨天' }
 ];
 
-const pagedDataSource: TableRecord[] = Array.from({ length: 9 }).map((_, index) => ({
+const pagedDataSource: TaskRecord[] = Array.from({ length: 9 }).map((_, index) => ({
   key: `p${index}`,
   name: `任务 ${index + 1}`,
   owner: `成员 ${(index % 3) + 1}`,
@@ -30,9 +38,9 @@ const pagedDataSource: TableRecord[] = Array.from({ length: 9 }).map((_, index) 
   updatedAt: `第 ${index + 1} 天`
 }));
 
-const rowActions = [
-  { key: 'detail', label: '查看详情', onClick: (record: TableRecord) => console.log('查看详情', record) },
-  { key: 'done', label: '标记完成', danger: true, onClick: (record: TableRecord) => console.log('标记完成', record) }
+const rowActions: RowAction<TaskRecord>[] = [
+  { key: 'detail', label: '查看详情', onClick: (record) => console.log('查看详情', record) },
+  { key: 'done', label: '标记完成', danger: true, onClick: (record) => console.log('标记完成', record) }
 ];
 
 const mTableDemo: DemoConfig = {

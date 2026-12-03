@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import type { TimePickerProps } from './types';
@@ -39,7 +39,12 @@ const TimePicker: React.FC<TimePickerProps> = ({
   const [internalValue, setInternalValue] = useState<Date | null>(defaultValue ?? null);
   const [open, setOpen] = useState(false);
   const [inputText, setInputText] = useState(() => formatDate(valueProp ?? defaultValue ?? null, format));
-  const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
+  // 初始即绝对定位在 (0,0)，避免首次渲染以静态位置参与文档布局、撑出滚动条
+  const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  });
   const wrapperRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -75,7 +80,8 @@ const TimePicker: React.FC<TimePickerProps> = ({
     });
   }, []);
 
-  useEffect(() => {
+  // 打开时在绘制前完成定位，避免下拉层先以静态位置渲染造成页面闪烁
+  useLayoutEffect(() => {
     if (open) {
       updatePosition();
       window.addEventListener('resize', updatePosition);

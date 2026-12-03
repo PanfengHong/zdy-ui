@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type {
   CSSProperties,
   KeyboardEvent as ReactKeyboardEvent,
@@ -65,7 +65,12 @@ const Cascader = ({
 
   const [open, setOpen] = useState(false);
   const [activePath, setActivePath] = useState<string[]>([]);
-  const [dropdownStyle, setDropdownStyle] = useState<CSSProperties>({});
+  // 初始即固定定位在 (0,0)，避免首次渲染以静态位置参与文档布局、撑出滚动条
+  const [dropdownStyle, setDropdownStyle] = useState<CSSProperties>({
+    position: 'fixed',
+    top: 0,
+    left: 0,
+  });
 
   const triggerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -169,17 +174,16 @@ const Cascader = ({
     }
   };
 
-  // 下拉层挂载到 body，需要在窗口变化时重新定位
-  useEffect(() => {
+  // 下拉层挂载到 body：打开时在绘制前完成定位，窗口变化时重新定位
+  useLayoutEffect(() => {
     if (!open) return;
 
     const handleReposition = () => updateDropdownPosition();
-    const frame = window.requestAnimationFrame(handleReposition);
+    updateDropdownPosition();
     window.addEventListener('resize', handleReposition);
     window.addEventListener('scroll', handleReposition, true);
 
     return () => {
-      window.cancelAnimationFrame(frame);
       window.removeEventListener('resize', handleReposition);
       window.removeEventListener('scroll', handleReposition, true);
     };

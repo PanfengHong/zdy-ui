@@ -15,9 +15,9 @@ export type {
   TableRecord
 } from '../../shared/Table/types';
 
-export interface TableProps {
-  columns: TableColumn[];
-  dataSource: TableRecord[];
+export interface TableProps<T extends object = TableRecord> {
+  columns: TableColumn<T>[];
+  dataSource: T[];
   className?: string;
   style?: React.CSSProperties;
   bordered?: boolean;
@@ -29,10 +29,10 @@ export interface TableProps {
   onDragEnd?: (
     fromIndex: number,
     toIndex: number,
-    newData: TableRecord[]
+    newData: T[]
   ) => void;
   /** 行操作菜单配置，开启后每行末尾显示 ... 按钮 */
-  rowActions?: RowAction[];
+  rowActions?: RowAction<T>[];
   /** 是否显示表头左侧的全选框 (rowSelection 开启时自动生效) */
   showHeaderSelectAll?: boolean;
   /** 自定义 row key 字段 */

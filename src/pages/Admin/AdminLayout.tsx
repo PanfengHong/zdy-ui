@@ -45,6 +45,42 @@ const AdminLayout = () => {
     navigate('/admin/login', { replace: true });
   };
 
+  const userMenu = (
+    <div className="admin-user-pop">
+      <div className="admin-user-pop-head">
+        <strong>{user?.displayName ?? '管理员'}</strong>
+        <Tag color="blue" size="small">
+          {user?.role ?? '管理员'}
+        </Tag>
+      </div>
+      <button
+        type="button"
+        className="admin-pop-item"
+        onClick={() => Message.info('个人资料页面演示中')}
+      >
+        <Icon type="user" size={14} />
+        个人资料
+      </button>
+      <button
+        type="button"
+        className="admin-pop-item"
+        onClick={() => Message.info('账号设置页面演示中')}
+      >
+        <Icon type="settings" size={14} />
+        账号设置
+      </button>
+      <div className="admin-pop-divider" />
+      <button
+        type="button"
+        className="admin-pop-item admin-pop-item--danger"
+        onClick={handleLogout}
+      >
+        <Icon type="arrow-left" size={14} />
+        退出登录
+      </button>
+    </div>
+  );
+
   return (
     <div className="admin-shell">
       <aside className={`admin-sider${collapsed ? ' admin-sider--collapsed' : ''}`}>
@@ -81,8 +117,27 @@ const AdminLayout = () => {
         <div className="admin-sider-footer">
           <Link className="admin-back-link" to="/" title="返回组件库官网">
             <Icon type="arrow-left" size={16} />
-            {!collapsed && <span>返回组件库</span>}
+            {!collapsed && <span className="admin-back-link-text">返回组件库</span>}
           </Link>
+
+          <Popover trigger="click" placement="rightBottom" content={userMenu}>
+            <button
+              type="button"
+              className="admin-sider-user"
+              title={collapsed ? user?.displayName ?? '管理员' : undefined}
+            >
+              <Avatar
+                size={32}
+                text={(user?.displayName ?? 'A').slice(0, 1)}
+                style={{ background: '#1890ff' }}
+              />
+              <span className="admin-sider-user-meta">
+                <span className="admin-sider-user-name">{user?.displayName ?? '管理员'}</span>
+                <span className="admin-sider-user-role">{user?.role ?? '管理员'}</span>
+              </span>
+              {!collapsed && <Icon type="chevron-down" size={12} color="#9ca3af" />}
+            </button>
+          </Popover>
         </div>
       </aside>
 
@@ -127,55 +182,6 @@ const AdminLayout = () => {
               <button type="button" className="admin-icon-btn" title="通知">
                 <Icon type="bell" size={18} />
                 <i className="admin-notice-dot" />
-              </button>
-            </Popover>
-
-            <Popover
-              trigger="click"
-              placement="bottomRight"
-              content={
-                <div className="admin-user-pop">
-                  <div className="admin-user-pop-head">
-                    <strong>{user?.displayName ?? '管理员'}</strong>
-                    <Tag color="blue" size="small">
-                      {user?.role ?? '管理员'}
-                    </Tag>
-                  </div>
-                  <button
-                    type="button"
-                    className="admin-pop-item"
-                    onClick={() => Message.info('个人资料页面演示中')}
-                  >
-                    <Icon type="user" size={14} />
-                    个人资料
-                  </button>
-                  <button
-                    type="button"
-                    className="admin-pop-item"
-                    onClick={() => Message.info('账号设置页面演示中')}
-                  >
-                    <Icon type="settings" size={14} />
-                    账号设置
-                  </button>
-                  <div className="admin-pop-divider" />
-                  <button
-                    type="button"
-                    className="admin-pop-item admin-pop-item--danger"
-                    onClick={handleLogout}
-                  >
-                    <Icon type="arrow-left" size={14} />
-                    退出登录
-                  </button>
-                </div>
-              }
-            >
-              <button type="button" className="admin-user-trigger">
-                <Avatar size={32} text={(user?.displayName ?? 'A').slice(0, 1)} style={{ background: '#1890ff' }} />
-                <span className="admin-user-meta">
-                  <span className="admin-user-name">{user?.displayName ?? '管理员'}</span>
-                  <span className="admin-user-role">{user?.role ?? '管理员'}</span>
-                </span>
-                <Icon type="chevron-down" size={12} color="#9ca3af" />
               </button>
             </Popover>
           </div>
