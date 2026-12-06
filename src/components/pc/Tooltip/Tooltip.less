@@ -1,0 +1,123 @@
+@import '../../../styles/variables.less';
+
+@tooltip-arrow-half: 6px;
+
+.zdy-tooltip {
+  position: absolute;
+  max-width: 250px;
+  padding: 6px 10px;
+  background: @text-color;
+  color: var(--zdy-bg-container);
+  border-radius: @border-radius;
+  box-shadow: @shadow-sm;
+  font-size: @pc-font-size-small;
+  line-height: 1.5;
+  word-break: break-word;
+  opacity: 1;
+  transform-origin: center bottom;
+  animation: zdy-tooltip-in 0.15s ease;
+  pointer-events: auto;
+
+  // ============ 方向对应的 transform-origin ============
+  &--top,
+  &--topLeft,
+  &--topRight {
+    transform-origin: center bottom;
+  }
+  &--bottom,
+  &--bottomLeft,
+  &--bottomRight {
+    transform-origin: center top;
+  }
+  &--left,
+  &--leftTop,
+  &--leftBottom {
+    transform-origin: right center;
+  }
+  &--right,
+  &--rightTop,
+  &--rightBottom {
+    transform-origin: left center;
+  }
+
+  // ============ 箭头 ============
+  &-arrow {
+    position: absolute;
+    box-sizing: border-box;
+    width: @tooltip-arrow-half * 2;
+    height: @tooltip-arrow-half * 2;
+    background: @text-color;
+    transform: rotate(45deg);
+    z-index: -1;
+  }
+
+  &--top &-arrow,
+  &--topLeft &-arrow,
+  &--topRight &-arrow,
+  &--bottom &-arrow,
+  &--bottomLeft &-arrow,
+  &--bottomRight &-arrow {
+    left: var(--zdy-tooltip-arrow-x, 50%);
+    margin-left: -@tooltip-arrow-half;
+  }
+
+  &--left &-arrow,
+  &--leftTop &-arrow,
+  &--leftBottom &-arrow,
+  &--right &-arrow,
+  &--rightTop &-arrow,
+  &--rightBottom &-arrow {
+    top: var(--zdy-tooltip-arrow-y, 50%);
+    margin-top: -@tooltip-arrow-half;
+  }
+
+  &--top &-arrow,
+  &--topLeft &-arrow,
+  &--topRight &-arrow {
+    bottom: -@tooltip-arrow-half;
+  }
+
+  &--bottom &-arrow,
+  &--bottomLeft &-arrow,
+  &--bottomRight &-arrow {
+    top: -@tooltip-arrow-half;
+  }
+
+  &--left &-arrow,
+  &--leftTop &-arrow,
+  &--leftBottom &-arrow {
+    right: -@tooltip-arrow-half;
+  }
+
+  &--right &-arrow,
+  &--rightTop &-arrow,
+  &--rightBottom &-arrow {
+    left: -@tooltip-arrow-half;
+  }
+
+  &--no-arrow &-arrow {
+    display: none;
+  }
+
+  &-content {
+    position: relative;
+  }
+}
+
+.zdy-tooltip-trigger {
+  display: inline-block;
+  // 触发区严格贴住子元素，避免在 flex / grid 容器中被拉伸，导致 hover 命中范围过大。
+  width: fit-content;
+  height: fit-content;
+}
+
+@keyframes zdy-tooltip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

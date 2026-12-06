@@ -52,6 +52,7 @@ export * from '../components/pc/Message/types';
 export * from '../components/pc/Notification/types';
 export * from '../components/pc/Pagination/types';
 export * from '../components/pc/Popover/types';
+export * from '../components/pc/Tooltip/types';
 export * from '../components/pc/Progress/types';
 export * from '../components/pc/Radio/types';
 export * from '../components/pc/Rate/types';
