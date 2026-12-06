@@ -1,9 +1,9 @@
 import { createRef, forwardRef, useImperativeHandle } from 'react';
-import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 
 import { closeStaticPreview, showStaticPreview, useImage } from '../../shared/Image';
 import type { ImageHandle } from '../../shared/Image';
+import ImageViewer from '../../internal/FileViewer/viewers/ImageViewer';
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
 import type { ImageProps } from './types';
 import './Image.less';
@@ -38,18 +38,28 @@ const ImageBase = forwardRef<ImageHandle, ImageProps>(({
     showPlaceholder,
     previewVisible,
     previewSrc,
+    previewSources,
     previewIndex,
-    previewCount,
-    canPreviewGroup,
     closePreview,
     show,
-    switchPreview,
+    goTo,
     handleClick,
     handleLoad,
     handleError
-  } = useImage({ src, preview, previewSrcList, onPreviewClose, onClick, onLoad, onError });
+  } = useImage({
+    src,
+    preview,
+    previewSrcList,
+    onPreviewClose,
+    onClick,
+    onLoad,
+    onError,
+    keyboardNavigation: false,
+  });
 
   useImperativeHandle(ref, () => ({ show, close: closePreview }), [show, closePreview]);
+
+  const viewerSources = previewSources.length > 0 ? previewSources : previewSrc ? [previewSrc] : [];
 
   return (
     <>
@@ -83,61 +93,15 @@ const ImageBase = forwardRef<ImageHandle, ImageProps>(({
         )}
       </div>
 
-      {previewVisible &&
-        createPortal(
-          <div className="zdy-image-preview" onClick={closePreview}>
-            <img
-              key={`${previewIndex}-${previewSrc}`}
-              className="zdy-image-preview-img"
-              src={previewSrc}
-              alt={alt}
-              onClick={event => event.stopPropagation()}
-            />
-            {canPreviewGroup && (
-              <>
-                <button
-                  type="button"
-                  className="zdy-image-preview-nav zdy-image-preview-nav--prev"
-                  aria-label="上一张"
-                  disabled={previewIndex === 0}
-                  onClick={event => {
-                    event.stopPropagation();
-                    switchPreview(-1);
-                  }}
-                >
-                  ‹
-                </button>
-                <span
-                  className="zdy-image-preview-counter"
-                  onClick={event => event.stopPropagation()}
-                >
-                  {previewIndex + 1} / {previewCount}
-                </span>
-                <button
-                  type="button"
-                  className="zdy-image-preview-nav zdy-image-preview-nav--next"
-                  aria-label="下一张"
-                  disabled={previewIndex === previewCount - 1}
-                  onClick={event => {
-                    event.stopPropagation();
-                    switchPreview(1);
-                  }}
-                >
-                  ›
-                </button>
-              </>
-            )}
-            <button
-              type="button"
-              className="zdy-image-preview-close"
-              aria-label="关闭预览"
-              onClick={closePreview}
-            >
-              ×
-            </button>
-          </div>,
-          document.body
-        )}
+      {previewVisible && viewerSources.length > 0 && (
+        <ImageViewer
+          sources={viewerSources}
+          index={previewIndex}
+          alt={alt}
+          onIndexChange={goTo}
+          onClose={closePreview}
+        />
+      )}
     </>
   );
 });

@@ -21,6 +21,8 @@ export interface UseImageOptions {
   preview?: boolean;
   previewSrcList?: string[];
   inline?: boolean;
+  // 是否由 useImage 处理左右方向键切换；预览层已统一接管键盘时可关闭。
+  keyboardNavigation?: boolean;
   // 预览关闭时通知外部，静态调用模式用它清理临时挂载点。
   onPreviewClose?: () => void;
   onClick?: MouseEventHandler<HTMLDivElement>;
@@ -38,6 +40,7 @@ export function useImage({
   preview = false,
   previewSrcList,
   inline = false,
+  keyboardNavigation = true,
   onPreviewClose,
   onClick,
   onLoad,
@@ -129,7 +132,7 @@ export function useImage({
 
   // 预览组支持键盘左右切换
   useEffect(() => {
-    if (!previewVisible || !canPreviewGroup || typeof document === 'undefined') return;
+    if (!previewVisible || !canPreviewGroup || !keyboardNavigation || typeof document === 'undefined') return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'ArrowLeft') switchPreview(-1);
@@ -138,7 +141,7 @@ export function useImage({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [previewVisible, canPreviewGroup, switchPreview]);
+  }, [previewVisible, canPreviewGroup, keyboardNavigation, switchPreview]);
 
   const handleClick: MouseEventHandler<HTMLDivElement> = event => {
     onClick?.(event);
