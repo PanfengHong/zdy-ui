@@ -70,16 +70,9 @@ const TimePanel: React.FC<TimePanelProps> = ({
       const idx = seconds.findIndex((s) => s === second);
       if (idx >= 0) scrollToSelected(secondRef.current, idx);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hour, minute, second, hours, minutes, seconds]);
 
-  const renderItem = (
-    list: number[],
-    selected: number,
-    listMax: number,
-    onClick: (val: number) => void
-  ) => {
-    console.log('listMax', listMax)
+  const renderItem = (list: number[], selected: number, onClick: (val: number) => void) => {
     // 当选中值不在可选列表中（被禁用且 hideDisabledOptions），展示选中态到最接近的值
     return list.map((val) => (
       <div
@@ -104,13 +97,13 @@ const TimePanel: React.FC<TimePanelProps> = ({
       </div>
       <div className="zdy-picker-time-body">
         <div className="zdy-picker-time-list" ref={hourRef}>
-          {renderItem(hours, hour, maxHour, (h) => onSelect(h, minute, second))}
+          {renderItem(hours, hour, (h) => onSelect(h, minute, second))}
         </div>
         <div className="zdy-picker-time-list" ref={minuteRef}>
-          {renderItem(minutes, minute, 60, (m) => onSelect(hour, m, second))}
+          {renderItem(minutes, minute, (m) => onSelect(hour, m, second))}
         </div>
         <div className="zdy-picker-time-list" ref={secondRef}>
-          {renderItem(seconds, second, 60, (s) => onSelect(hour, minute, s))}
+          {renderItem(seconds, second, (s) => onSelect(hour, minute, s))}
         </div>
       </div>
     </div>

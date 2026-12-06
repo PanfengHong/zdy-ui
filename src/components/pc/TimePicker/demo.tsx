@@ -46,6 +46,50 @@ const timePickerDemo: DemoConfig = {
       render: <ControlledDemo />,
     },
     {
+      title: '快捷选项',
+      desc: '通过 presets 配置快捷时间，value 支持日期或返回日期的函数，函数会在每次展开面板时重新计算。',
+      code: `const at = (hour: number, minute: number) => () => {\n  const d = new Date();\n  d.setHours(hour, minute, 0, 0);\n  return d;\n};\n\nconst presets = [\n  { label: '现在', value: () => new Date() },\n  { label: '09:00', value: at(9, 0) },\n  { label: '12:00', value: at(12, 0) },\n  { label: '18:00', value: at(18, 0) },\n  { label: '23:59', value: at(23, 59) }\n];\n\n<TimePicker presets={presets} />`,
+      render: (
+        <TimePicker
+          presets={[
+            { label: '现在', value: () => new Date() },
+            {
+              label: '09:00',
+              value: () => {
+                const d = new Date();
+                d.setHours(9, 0, 0, 0);
+                return d;
+              },
+            },
+            {
+              label: '12:00',
+              value: () => {
+                const d = new Date();
+                d.setHours(12, 0, 0, 0);
+                return d;
+              },
+            },
+            {
+              label: '18:00',
+              value: () => {
+                const d = new Date();
+                d.setHours(18, 0, 0, 0);
+                return d;
+              },
+            },
+            {
+              label: '23:59',
+              value: () => {
+                const d = new Date();
+                d.setHours(23, 59, 0, 0);
+                return d;
+              },
+            },
+          ]}
+        />
+      ),
+    },
+    {
       title: '步长',
       code: `<TimePicker hourStep={2} minuteStep={15} secondStep={10} />`,
       render: <TimePicker hourStep={2} minuteStep={15} secondStep={10} />,
@@ -89,6 +133,7 @@ const timePickerDemo: DemoConfig = {
     { prop: 'disabledMinutes', desc: '禁用的分钟', type: '(hour) => number[]', default: '-' },
     { prop: 'disabledSeconds', desc: '禁用的秒', type: '(hour, minute) => number[]', default: '-' },
     { prop: 'hideDisabledOptions', desc: '是否隐藏禁用项', type: 'boolean', default: 'false' },
+    { prop: 'presets', desc: '快捷时间选项，value 支持日期或返回日期的函数', type: '{ label: string; value: Date | (() => Date) }[]', default: '[]' },
     { prop: 'onChange', desc: '时间变化回调', type: '(date: Date | null) => void', default: '-' },
     { prop: 'onOpenChange', desc: '面板展开状态变化回调', type: '(open: boolean) => void', default: '-' },
   ],

@@ -63,6 +63,52 @@ const dateTimePickerDemo: DemoConfig = {
       ),
     },
     {
+      title: '快捷选项',
+      desc: '通过 presets 配置快捷日期时间，value 支持日期或返回日期的函数，函数会在每次展开面板时重新计算。',
+      code: `const at = (dayOffset: number, hour: number) => () => {\n  const d = new Date();\n  d.setDate(d.getDate() + dayOffset);\n  d.setHours(hour, 0, 0, 0);\n  return d;\n};\n\nconst presets = [\n  { label: '现在', value: () => new Date() },\n  { label: '今天 09:00', value: at(0, 9) },\n  { label: '今天 18:00', value: at(0, 18) },\n  { label: '明天 09:00', value: at(1, 9) },\n  { label: '明天 18:00', value: at(1, 18) }\n];\n\n<DateTimePicker presets={presets} />`,
+      render: (
+        <DateTimePicker
+          presets={[
+            { label: '现在', value: () => new Date() },
+            {
+              label: '今天 09:00',
+              value: () => {
+                const d = new Date();
+                d.setHours(9, 0, 0, 0);
+                return d;
+              },
+            },
+            {
+              label: '今天 18:00',
+              value: () => {
+                const d = new Date();
+                d.setHours(18, 0, 0, 0);
+                return d;
+              },
+            },
+            {
+              label: '明天 09:00',
+              value: () => {
+                const d = new Date();
+                d.setDate(d.getDate() + 1);
+                d.setHours(9, 0, 0, 0);
+                return d;
+              },
+            },
+            {
+              label: '明天 18:00',
+              value: () => {
+                const d = new Date();
+                d.setDate(d.getDate() + 1);
+                d.setHours(18, 0, 0, 0);
+                return d;
+              },
+            },
+          ]}
+        />
+      ),
+    },
+    {
       title: '禁用与尺寸',
       code: `<DateTimePicker disabled /><DateTimePicker size="small" /><DateTimePicker size="large" />`,
       render: (
@@ -84,6 +130,7 @@ const dateTimePickerDemo: DemoConfig = {
     { prop: 'allowClear', desc: '是否允许清除', type: 'boolean', default: 'true' },
     { prop: 'size', desc: '尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
     { prop: 'showTime', desc: '是否显示时间选择面板', type: 'boolean', default: 'true' },
+    { prop: 'presets', desc: '快捷日期时间选项，value 支持日期或返回日期的函数', type: '{ label: string; value: Date | (() => Date) }[]', default: '[]' },
     { prop: 'onChange', desc: '日期时间变化回调', type: '(date: Date | null) => void', default: '-' },
     { prop: 'onOpenChange', desc: '面板展开状态变化回调', type: '(open: boolean) => void', default: '-' },
   ],

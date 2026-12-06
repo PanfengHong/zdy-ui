@@ -1,31 +1,26 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
-import ReactDOM from 'react-dom';
-import classNames from 'classnames';
+import React, { useRef, useState } from 'react';
 import type { DateTimePickerProps } from './types';
 import { DatePanel } from '../DatePicker';
 import { TimePanel } from '../TimePicker';
-import { formatDate, parseDate, pad } from '../../../utils/picker-utils';
-import '../../../styles/picker.less';  
+import Icon from '../Icon';
+import PickerTrigger from '../../internal/Picker/PickerTrigger';
+import PickerDropdown from '../../internal/Picker/PickerDropdown';
+import PickerPresets from '../../internal/Picker/PickerPresets';
+import { usePickerValue } from '../../internal/Picker/usePickerValue';
+import { isSameDay, pad } from '../../../utils/picker-utils';
+import '../../../styles/picker.less';
 
 const DEFAULT_FORMAT = 'YYYY-MM-DD HH:mm:ss';
-
-const CalendarIcon: React.FC = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="4" width="18" height="18" rx="2" />
-    <line x1="16" y1="2" x2="16" y2="6" />
-    <line x1="8" y1="2" x2="8" y2="6" />
-    <line x1="3" y1="10" x2="21" y2="10" />
-  </svg>
-);
-
-const ClockIcon: React.FC = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="10" />
-    <polyline points="12 6 12 12 16 14" />
-  </svg>
-);
+const PANEL_MIN_WIDTH = 420;
+const PRESET_SIDEBAR_WIDTH = 112;
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+
+const isSameDateTime = (a: Date, b: Date) =>
+  isSameDay(a, b) &&
+  a.getHours() === b.getHours() &&
+  a.getMinutes() === b.getMinutes() &&
+  a.getSeconds() === b.getSeconds();
 
 const DateTimePicker: React.FC<DateTimePickerProps> = ({
   value: valueProp,
@@ -37,107 +32,52 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
   allowClear = true,
   size = 'medium',
   showTime = true,
+  presets = [],
   onChange,
   onOpenChange,
   className = '',
   style,
 }) => {
-  const [internalValue, setInternalValue] = useState<Date | null>(defaultValue ?? null);
   const [open, setOpen] = useState(false);
   const [viewDate, setViewDate] = useState<Date>(() => valueProp ?? defaultValue ?? new Date());
-  const [inputText, setInputText] = useState(() => formatDate(valueProp ?? defaultValue ?? null, format));
-  // 初始即绝对定位在 (0,0)，避免首次渲染以静态位置参与文档布局、撑出滚动条
-  const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({
-    position: 'absolute',
-    top: 0,
-    left: 0,
-  });
   const [timePanelOpen, setTimePanelOpen] = useState(false);
-  const [timeInputText, setTimeInputText] = useState('00:00:00');
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const timeBoxRef = useRef<HTMLDivElement>(null);
 
-  const isControlled = valueProp !== undefined;
-  const selected = isControlled ? valueProp : internalValue;
-
-  useEffect(() => {
-    setInputText(formatDate(selected, format));
-  }, [selected, format]);
+  const { selected, inputText, applyChange, handleInputChange } = usePickerValue({
+    value: valueProp,
+    defaultValue,
+    format,
+    onChange,
+    onInputParsed: setViewDate,
+  });
 
   const hour = selected?.getHours() ?? 0;
   const minute = selected?.getMinutes() ?? 0;
   const second = selected?.getSeconds() ?? 0;
+  const hasPresets = presets.length > 0;
 
-  useEffect(() => {
-    setTimeInputText(`${pad(hour)}:${pad(minute)}:${pad(second)}`);
-  }, [hour, minute, second]);
+  // 时间条草稿：选中时间变化后直接派生新值，避免 effect 同步。
+  const timeText = `${pad(hour)}:${pad(minute)}:${pad(second)}`;
+  const [timeDraft, setTimeDraft] = useState({ base: timeText, text: timeText });
+  const timeInputText = timeDraft.base === timeText ? timeDraft.text : timeText;
 
-  const updatePosition = useCallback(() => {
-    if (!wrapperRef.current) return;
-    const rect = wrapperRef.current.getBoundingClientRect();
-    const width = rect.width;
-    const panelHeight = showTime ? 340 : 320;
-    let top = rect.bottom + 4;
-    let left = rect.left;
-    if (top + panelHeight > window.innerHeight) {
-      top = rect.top - panelHeight - 4;
-    }
-    if (left + width > window.innerWidth) {
-      left = window.innerWidth - width;
-    }
-    setDropdownStyle({
-      position: 'absolute',
-      top: top + window.scrollY,
-      left: left + window.scrollX,
-      width,
-    });
-  }, [showTime]);
+  const handleClose = () => {
+    setOpen(false);
+    setTimePanelOpen(false);
+    onOpenChange?.(false);
+  };
 
-  // 打开时在绘制前完成定位，避免下拉层先以静态位置渲染造成页面闪烁
-  useLayoutEffect(() => {
+  const handleToggle = () => {
+    if (disabled) return;
     if (open) {
-      updatePosition();
-      setViewDate(selected ?? new Date());
-      setTimePanelOpen(false);
-      window.addEventListener('resize', updatePosition);
-      onOpenChange?.(true);
-    } else {
-      onOpenChange?.(false);
+      handleClose();
+      return;
     }
-    return () => window.removeEventListener('resize', updatePosition);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
-  // 主下拉面板的点击外部关闭
-  useEffect(() => {
-    if (!open) return;
-    const handler = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (wrapperRef.current?.contains(t)) return;
-      if (dropdownRef.current?.contains(t)) return;
-      setOpen(false);
-    };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
-  }, [open]);
-
-  // 时间浮层的点击外部关闭
-  useEffect(() => {
-    if (!timePanelOpen) return;
-    const handler = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (timeBoxRef.current?.contains(t)) return;
-      setTimePanelOpen(false);
-    };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
-  }, [timePanelOpen]);
-
-  const applyChange = (d: Date | null) => {
-    if (!isControlled) setInternalValue(d);
-    setInputText(formatDate(d, format));
-    onChange?.(d);
+    setViewDate(selected ?? new Date());
+    setTimePanelOpen(false);
+    setOpen(true);
+    onOpenChange?.(true);
   };
 
   const handleDateSelect = (date: Date) => {
@@ -153,79 +93,78 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
     applyChange(d);
   };
 
-  const handleTimeInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const text = e.target.value;
-    setTimeInputText(text);
-    const m = /^\s*(\d{1,2}):(\d{1,2}):(\d{1,2})\s*$/.exec(text);
-    if (m) {
-      const h = clamp(parseInt(m[1], 10), 0, 23);
-      const mi = clamp(parseInt(m[2], 10), 0, 59);
-      const s = clamp(parseInt(m[3], 10), 0, 59);
-      handleTimeSelect(h, mi, s);
-    }
+  const handleTimeInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const text = event.target.value;
+    setTimeDraft({ base: timeText, text });
+
+    const matched = /^\s*(\d{1,2}):(\d{1,2}):(\d{1,2})\s*$/.exec(text);
+    if (!matched) return;
+
+    handleTimeSelect(
+      clamp(parseInt(matched[1], 10), 0, 23),
+      clamp(parseInt(matched[2], 10), 0, 59),
+      clamp(parseInt(matched[3], 10), 0, 59)
+    );
+  };
+
+  const handlePresetSelect = (date: Date) => {
+    applyChange(date);
+    setViewDate(date);
+    handleClose();
   };
 
   const handleNow = () => {
     applyChange(new Date());
-    setOpen(false);
+    handleClose();
   };
 
-  const handleOk = () => setOpen(false);
-
-  const handleClear = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleClear = (event: React.MouseEvent) => {
+    event.stopPropagation();
     applyChange(null);
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const text = e.target.value;
-    setInputText(text);
-    const parsed = parseDate(text, format);
-    if (parsed) {
-      if (!isControlled) setInternalValue(parsed);
-      setViewDate(parsed);
-      onChange?.(parsed);
-    }
-  };
-
-  const handleToggle = () => {
-    if (disabled) return;
-    setOpen((o) => !o);
-  };
-
-  const toggleTimePanel = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const toggleTimePanel = (event: React.MouseEvent) => {
+    event.stopPropagation();
     setTimePanelOpen((o) => !o);
   };
 
   return (
     <>
-      <div
-        ref={wrapperRef}
-        className={classNames('zdy-picker', `zdy-picker--${size}`, {
-          'zdy-picker--disabled': disabled,
-          'zdy-picker--open': open,
-        }, className)}
+      <PickerTrigger
+        wrapperRef={wrapperRef}
+        inputText={inputText}
+        placeholder={placeholder}
+        disabled={disabled}
+        open={open}
+        size={size}
+        allowClear={allowClear}
+        clearable={!!selected}
+        icon={<Icon type="calendar" size={14} />}
+        onToggle={handleToggle}
+        onClear={handleClear}
+        onInputChange={handleInputChange}
+        className={className}
         style={style}
-        onClick={handleToggle}
+      />
+      <PickerDropdown
+        open={open}
+        anchorRef={wrapperRef}
+        onClose={handleClose}
+        panelHeight={showTime ? 340 : 320}
+        minWidth={PANEL_MIN_WIDTH}
+        extraWidth={hasPresets ? PRESET_SIDEBAR_WIDTH : 0}
+        className="zdy-picker-dropdown--datetime"
       >
-        <input
-          className="zdy-picker-input"
-          placeholder={placeholder}
-          disabled={disabled}
-          value={inputText}
-          onChange={handleInputChange}
-        />
-        <span className="zdy-picker-suffix">
-          {allowClear && selected ? (
-            <span className="zdy-picker-clear" onClick={handleClear}>×</span>
-          ) : (
-            <CalendarIcon />
+        <div className="zdy-picker-content">
+          {hasPresets && (
+            <PickerPresets
+              presets={presets}
+              selected={selected}
+              isDisabled={disabledDate}
+              isActive={isSameDateTime}
+              onSelect={handlePresetSelect}
+            />
           )}
-        </span>
-      </div>
-      {open && typeof window !== 'undefined' && ReactDOM.createPortal(
-        <div ref={dropdownRef} className="zdy-picker-dropdown zdy-picker-dropdown--datetime" style={dropdownStyle}>
           <div className="zdy-picker-datetime-wrapper">
             {showTime && (
               <div className="zdy-picker-datetime-timebar">
@@ -235,13 +174,16 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                     className="zdy-picker-datetime-time-input"
                     value={timeInputText}
                     onChange={handleTimeInputChange}
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(event) => event.stopPropagation()}
                   />
                   <span className="zdy-picker-datetime-time-icon" onClick={toggleTimePanel}>
-                    <ClockIcon />
+                    <Icon type="clock" size={12} />
                   </span>
                   {timePanelOpen && (
-                    <div className="zdy-picker-datetime-time-popover" onClick={(e) => e.stopPropagation()}>
+                    <div
+                      className="zdy-picker-datetime-time-popover"
+                      onClick={(event) => event.stopPropagation()}
+                    >
                       <TimePanel
                         hour={hour}
                         minute={minute}
@@ -262,13 +204,19 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
               onViewDateChange={setViewDate}
             />
             <div className="zdy-picker-panel-footer">
-              <button className="zdy-picker-footer-btn" onClick={handleNow}>此刻</button>
-              <button className="zdy-picker-footer-btn zdy-picker-footer-btn--primary" onClick={handleOk}>确定</button>
+              <button className="zdy-picker-footer-btn" onClick={handleNow}>
+                此刻
+              </button>
+              <button
+                className="zdy-picker-footer-btn zdy-picker-footer-btn--primary"
+                onClick={handleClose}
+              >
+                确定
+              </button>
             </div>
           </div>
-        </div>,
-        document.body
-      )}
+        </div>
+      </PickerDropdown>
     </>
   );
 };

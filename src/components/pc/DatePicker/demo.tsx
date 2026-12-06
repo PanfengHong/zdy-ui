@@ -69,6 +69,49 @@ const datePickerDemo: DemoConfig = {
       ),
     },
     {
+      title: '快捷选项',
+      desc: '通过 presets 配置快捷日期，value 支持日期或返回日期的函数，函数会在每次展开面板时重新计算。',
+      code: `const presets = [\n  { label: '今天', value: () => new Date() },\n  { label: '昨天', value: () => {\n    const d = new Date();\n    d.setDate(d.getDate() - 1);\n    return d;\n  } },\n  { label: '一周前', value: () => {\n    const d = new Date();\n    d.setDate(d.getDate() - 7);\n    return d;\n  } },\n  { label: '本月第一天', value: () => {\n    const d = new Date();\n    return new Date(d.getFullYear(), d.getMonth(), 1);\n  } }\n];\n\n<DatePicker presets={presets} />`,
+      render: (
+        <DatePicker
+          presets={[
+            { label: '今天', value: () => new Date() },
+            {
+              label: '昨天',
+              value: () => {
+                const d = new Date();
+                d.setDate(d.getDate() - 1);
+                return d;
+              },
+            },
+            {
+              label: '一周前',
+              value: () => {
+                const d = new Date();
+                d.setDate(d.getDate() - 7);
+                return d;
+              },
+            },
+            {
+              label: '一个月前',
+              value: () => {
+                const d = new Date();
+                d.setMonth(d.getMonth() - 1);
+                return d;
+              },
+            },
+            {
+              label: '本月第一天',
+              value: () => {
+                const d = new Date();
+                return new Date(d.getFullYear(), d.getMonth(), 1);
+              },
+            },
+          ]}
+        />
+      ),
+    },
+    {
       title: '自定义格式',
       code: `<DatePicker format="YYYY/MM/DD" />`,
       render: <DatePicker format="YYYY/MM/DD" />,
@@ -83,6 +126,7 @@ const datePickerDemo: DemoConfig = {
     { prop: 'disabledDate', desc: '不可选择的日期', type: '(date: Date) => boolean', default: '-' },
     { prop: 'allowClear', desc: '是否允许清除', type: 'boolean', default: 'true' },
     { prop: 'size', desc: '尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
+    { prop: 'presets', desc: '快捷日期选项，value 支持日期或返回日期的函数', type: '{ label: string; value: Date | (() => Date) }[]', default: '[]' },
     { prop: 'onChange', desc: '日期变化回调', type: '(date: Date | null) => void', default: '-' },
     { prop: 'onOpenChange', desc: '面板展开状态变化回调', type: '(open: boolean) => void', default: '-' },
   ],
