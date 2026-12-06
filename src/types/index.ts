@@ -42,6 +42,7 @@ export * from '../components/pc/Form/types';
 export * from '../components/shared/Icon/types';
 export * from '../components/pc/Image/types';
 export * from '../components/pc/Input/types';
+export * from '../components/pc/InputNumber/types';
 export * from '../components/pc/Intro/types';
 export * from '../components/pc/Layout/types';
 export * from '../components/pc/List/types';

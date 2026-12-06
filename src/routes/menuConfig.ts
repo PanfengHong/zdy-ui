@@ -116,6 +116,7 @@ export const menuGroups: MenuGroup[] = [
     label: '表单',
     items: [
       { id: 'input', label: 'Input 输入框', icon: '📝', type: 'component', component: 'Input', path: '/components/Input', thumbnail: 'input' },
+      { id: 'inputnumber', label: 'InputNumber 数字输入框', icon: '🔢', type: 'component', component: 'InputNumber', path: '/components/InputNumber' },
       { id: 'textarea', label: 'Textarea 文本域', icon: '📄', type: 'component', component: 'Textarea', path: '/components/Textarea', thumbnail: 'textarea' },
       { id: 'select', label: 'Select 下拉选择', icon: '📋', type: 'component', component: 'Select', path: '/components/Select', thumbnail: 'select' },
       { id: 'cascader', label: 'Cascader 级联选择', icon: '🗂️', type: 'component', component: 'Cascader', path: '/components/Cascader' },
@@ -199,6 +200,7 @@ export const mobileMenuGroups: MenuGroup[] = [
     label: '表单',
     items: [
       { id: 'm-input', label: 'MInput 输入框', icon: '📝', type: 'component', component: 'MInput', path: '/components/MInput?platform=mobile' },
+      { id: 'm-inputnumber', label: 'MInputNumber 数字输入框', icon: '🔢', type: 'component', component: 'MInputNumber', path: '/components/MInputNumber?platform=mobile' },
       { id: 'm-search-bar', label: 'MSearchBar 搜索框', icon: '🔍', type: 'component', component: 'MSearchBar', path: '/components/MSearchBar?platform=mobile' },
       { id: 'm-textarea', label: 'MTextarea 文本域', icon: '📄', type: 'component', component: 'MTextarea', path: '/components/MTextarea?platform=mobile' },
       { id: 'm-select', label: 'MSelect 选择器', icon: '📋', type: 'component', component: 'MSelect', path: '/components/MSelect?platform=mobile' },

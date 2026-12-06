@@ -3,6 +3,7 @@ import type { DemoConfig } from '../../pages/Components/Demo/types';
 import ButtonDemo from './Button/demo';
 import AvatarDemo from './Avatar/demo';
 import InputDemo from './Input/demo';
+import InputNumberDemo from './InputNumber/demo';
 import TabsDemo from './Tabs/demo';
 import SwitchDemo from './Switch/demo';
 import DialogDemo from './Dialog/demo';
@@ -57,6 +58,7 @@ export const pcDemoConfigs: Record<string, DemoConfig> = {
   Button: ButtonDemo,
   Avatar: AvatarDemo,
   Input: InputDemo,
+  InputNumber: InputNumberDemo,
   Tabs: TabsDemo,
   Switch: SwitchDemo,
   DatePicker: DatePickerDemo,
