@@ -45,6 +45,7 @@ import SliderDemo from './Slider/demo';
 import BoardDemo from './Board/demo';
 import PopoverDemo from './Popover/demo';
 import TooltipDemo from './Tooltip/demo';
+import DropdownDemo from './Dropdown/demo';
 import IntroDemo from './Intro/demo';
 import DatePickerDemo from './DatePicker/demo';
 import TimePickerDemo from './TimePicker/demo';
@@ -102,5 +103,6 @@ export const pcDemoConfigs: Record<string, DemoConfig> = {
   Board: BoardDemo,
   Popover: PopoverDemo,
   Tooltip: TooltipDemo,
+  Dropdown: DropdownDemo,
   Intro: IntroDemo,
 };

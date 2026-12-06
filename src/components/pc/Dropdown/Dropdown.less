@@ -1,0 +1,54 @@
+@import '../../../styles/variables.less';
+
+.zdy-dropdown {
+  position: absolute;
+  min-width: 140px;
+  padding: 4px;
+  background: var(--zdy-bg-container);
+  border: 1px solid @border-color-split;
+  border-radius: @border-radius;
+  box-shadow: @shadow-md;
+  font-size: @pc-font-size-base;
+  color: @text-color;
+  animation: zdy-dropdown-in 0.15s ease;
+
+  // ============ 方向对应的 transform-origin ============
+  &--top,
+  &--topLeft,
+  &--topRight {
+    transform-origin: center bottom;
+  }
+  &--bottom,
+  &--bottomLeft,
+  &--bottomRight {
+    transform-origin: center top;
+  }
+  &--left,
+  &--leftTop,
+  &--leftBottom {
+    transform-origin: right center;
+  }
+  &--right,
+  &--rightTop,
+  &--rightBottom {
+    transform-origin: left center;
+  }
+}
+
+.zdy-dropdown-trigger {
+  display: inline-block;
+  // 触发区严格贴住子元素，避免在 flex / grid 容器中被拉伸，导致 hover 命中范围过大。
+  width: fit-content;
+  height: fit-content;
+}
+
+@keyframes zdy-dropdown-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

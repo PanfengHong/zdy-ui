@@ -37,6 +37,7 @@ export { default as Calendar } from './Calendar';
 export { default as Empty } from './Empty';
 export { default as Popover } from './Popover';
 export { default as Tooltip } from './Tooltip';
+export { default as Dropdown } from './Dropdown';
 export { default as Collapse } from './Collapse';
 export { default as Intro } from './Intro';
 export { default as Tag } from './Tag';
