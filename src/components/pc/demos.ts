@@ -44,6 +44,7 @@ import CollapseDemo from './Collapse/demo';
 import ColorPickerDemo from './ColorPicker/demo';
 import SliderDemo from './Slider/demo';
 import BoardDemo from './Board/demo';
+import CardDemo from './Card/demo';
 import PopoverDemo from './Popover/demo';
 import TooltipDemo from './Tooltip/demo';
 import DropdownDemo from './Dropdown/demo';
@@ -103,6 +104,7 @@ export const pcDemoConfigs: Record<string, DemoConfig> = {
   ColorPicker: ColorPickerDemo,
   Slider: SliderDemo,
   Board: BoardDemo,
+  Card: CardDemo,
   Popover: PopoverDemo,
   Tooltip: TooltipDemo,
   Dropdown: DropdownDemo,

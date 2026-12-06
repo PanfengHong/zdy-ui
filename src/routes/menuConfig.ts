@@ -109,6 +109,7 @@ export const menuGroups: MenuGroup[] = [
       { id: 'intro', label: 'Intro 引导', icon: '🎯', type: 'component', component: 'Intro', path: '/components/Intro', thumbnail: 'intro' },
       { id: 'tag', label: 'Tag 标签', icon: '🏷️', type: 'component', component: 'Tag', path: '/components/Tag', thumbnail: 'tag' },
       { id: 'board', label: 'Board 看板', icon: '📊', type: 'component', component: 'Board', path: '/components/Board', thumbnail: 'board' },
+      { id: 'card', label: 'Card 卡片', icon: '🃏', type: 'component', component: 'Card', path: '/components/Card' },
     ],
   },
   {

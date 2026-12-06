@@ -1,0 +1,123 @@
+@import '../../../styles/variables.less';
+
+.zdy-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--zdy-bg-container);
+  border: 1px solid @border-color;
+  border-radius: @border-radius-lg;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+  &--borderless {
+    border-color: transparent;
+  }
+
+  &--hoverable {
+    cursor: pointer;
+
+    &:hover {
+      border-color: transparent;
+      box-shadow: @shadow-md;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__cover {
+    overflow: hidden;
+
+    > img {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 24px;
+    border-bottom: 1px solid @border-color-split;
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    color: @text-color;
+    font-size: @pc-font-size-large;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  &__extra {
+    flex: none;
+    margin-left: auto;
+    color: @text-color-secondary;
+  }
+
+  &__body {
+    flex: 1;
+    padding: 24px;
+    color: @text-color;
+    font-size: @pc-font-size-base;
+    line-height: 1.6;
+  }
+
+  &__actions {
+    display: flex;
+    border-top: 1px solid @border-color-split;
+  }
+
+  &__action {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 8px;
+    color: @text-color-secondary;
+    font-size: @pc-font-size-base;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    // 操作内容常由图标与文字组合而成，统一按行内 flex 垂直居中
+    > span,
+    > a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    & + & {
+      border-left: 1px solid @border-color-split;
+    }
+
+    &:hover {
+      color: @primary-color;
+      background-color: var(--zdy-bg-hover);
+    }
+  }
+
+  &--small {
+    .zdy-card__head {
+      min-height: 44px;
+      padding: 0 16px;
+    }
+
+    .zdy-card__title {
+      font-size: @pc-font-size-base;
+    }
+
+    .zdy-card__body {
+      padding: 16px;
+    }
+
+    .zdy-card__action {
+      padding: 8px;
+      font-size: @pc-font-size-small;
+    }
+  }
+}

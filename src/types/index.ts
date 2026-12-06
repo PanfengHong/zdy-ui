@@ -24,6 +24,7 @@ export * from '../components/pc/Alert/types';
 export * from '../components/pc/Avatar/types';
 export * from '../components/pc/Anchor/types';
 export * from '../components/pc/Board/types';
+export * from '../components/pc/Card/types';
 export * from '../components/pc/Breadcrumb/types';
 export * from '../components/pc/Button/types';
 export * from '../components/pc/Calendar/types';

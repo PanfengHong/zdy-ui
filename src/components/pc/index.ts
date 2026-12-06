@@ -42,6 +42,7 @@ export { default as Collapse } from './Collapse';
 export { default as Intro } from './Intro';
 export { default as Tag } from './Tag';
 export { default as Board } from './Board';
+export { default as Card } from './Card';
 
 // 表单组件
 export { default as Input } from './Input';
