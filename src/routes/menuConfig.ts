@@ -110,6 +110,7 @@ export const menuGroups: MenuGroup[] = [
       { id: 'tag', label: 'Tag 标签', icon: '🏷️', type: 'component', component: 'Tag', path: '/components/Tag', thumbnail: 'tag' },
       { id: 'board', label: 'Board 看板', icon: '📊', type: 'component', component: 'Board', path: '/components/Board', thumbnail: 'board' },
       { id: 'card', label: 'Card 卡片', icon: '🃏', type: 'component', component: 'Card', path: '/components/Card' },
+      { id: 'qrcode', label: 'QRCode 二维码', icon: '🔳', type: 'component', component: 'QRCode', path: '/components/QRCode' },
     ],
   },
   {
