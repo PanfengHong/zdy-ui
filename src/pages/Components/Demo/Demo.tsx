@@ -1,48 +1,48 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { pcDemoConfigs } from '../../../components/pc/demos';
-import { mobileDemoConfigs } from '../../../components/mobile/demos';
+import { pcDemoLoaders } from '../../../components/pc/demos';
+import { mobileDemoLoaders } from '../../../components/mobile/demos';
 import { findMenuItemByComponent, mobileMenuItems } from '../../../routes/menuConfig';
+import type { MenuItem } from '../../../routes/menuConfig';
 import ApiTable from '../ApiTable/ApiTable';
 import DemoBlock from '../DemoBlock/DemoBlock';
 import DocsContent from '../DocsContent/DocsContent';
 import { highlightCode } from '../highlightCode';
 import IPhoneFrame from '../IPhoneFrame/IPhoneFrame';
+import type { DemoConfig } from './types';
 import '../codeBlock.css';
 import './Demo.css';
 
-// 组件详情页：PC 与移动端的 demo 渲染统一在此实现，配置由各组件目录提供
-const ComponentDemoPage = () => {
-  const { componentName } = useParams<{ componentName: string }>();
-  const [searchParams] = useSearchParams();
-  const isMobile = searchParams.get('platform') === 'mobile';
+interface DemoPageContentProps {
+  item: MenuItem;
+  isMobile: boolean;
+}
 
-  const item = isMobile
-    ? mobileMenuItems.find(entry => entry.component === componentName)
-    : componentName
-      ? findMenuItemByComponent(componentName)
-      : undefined;
-
-  if (!item) {
-    return (
-      <DocsContent>
-        <div className="docs-breadcrumb">
-          <Link to={isMobile ? '/components/overview?platform=mobile' : '/components/overview'}>
-            {isMobile ? '移动端组件库' : '组件库'}
-          </Link>
-          <span>/</span>
-          <span>{isMobile ? '未找到组件' : '组件开发中'}</span>
-        </div>
-        <h1 className="docs-title">{isMobile ? '未找到该组件' : '组件开发中'}</h1>
-        <section className="component-section">
-          <p>该组件正在开发中，敬请期待...</p>
-        </section>
-      </DocsContent>
-    );
-  }
-
+// 组件详情内容：按需加载当前组件的 demo 配置
+const DemoPageContent = ({ item, isMobile }: DemoPageContentProps) => {
   const name = item.component || '';
+  const loader = isMobile ? mobileDemoLoaders[name] : pcDemoLoaders[name];
+  const [config, setConfig] = useState<DemoConfig | null | undefined>(undefined);
+
+  useEffect(() => {
+    if (!loader) return;
+    let cancelled = false;
+
+    loader()
+      .then(loaded => {
+        if (!cancelled) setConfig(loaded);
+      })
+      .catch(() => {
+        if (!cancelled) setConfig(null);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loader]);
+
+  const isLoading = Boolean(loader) && config === undefined;
   const [englishName, chineseName = ''] = item.label.split(' ');
-  const config = isMobile ? mobileDemoConfigs[name] : pcDemoConfigs[name];
   const api = config?.api || [];
   const staticMethods = config?.staticMethods || [];
   const staticMethodCode = staticMethods
@@ -74,7 +74,7 @@ const ComponentDemoPage = () => {
               ) : (
                 <div className="mdemo-placeholder">
                   <strong>{name}</strong>
-                  <span>示例整理中</span>
+                  <span>{isLoading ? '示例加载中…' : '示例整理中'}</span>
                 </div>
               )}
             </IPhoneFrame>
@@ -117,6 +117,10 @@ const ComponentDemoPage = () => {
             ))}
           </section>
         )
+      ) : isLoading ? (
+        <div className="mobile-doc-empty">
+          <h3>示例加载中…</h3>
+        </div>
       ) : (
         <div className="mobile-doc-empty">
           <h3>示例整理中</h3>
@@ -153,6 +157,45 @@ const ComponentDemoPage = () => {
         </div>
       )}
     </DocsContent>
+  );
+};
+
+// 组件详情页：PC 与移动端的 demo 渲染统一在此实现，配置由各组件目录提供
+const ComponentDemoPage = () => {
+  const { componentName } = useParams<{ componentName: string }>();
+  const [searchParams] = useSearchParams();
+  const isMobile = searchParams.get('platform') === 'mobile';
+
+  const item = isMobile
+    ? mobileMenuItems.find(entry => entry.component === componentName)
+    : componentName
+      ? findMenuItemByComponent(componentName)
+      : undefined;
+
+  if (!item) {
+    return (
+      <DocsContent>
+        <div className="docs-breadcrumb">
+          <Link to={isMobile ? '/components/overview?platform=mobile' : '/components/overview'}>
+            {isMobile ? '移动端组件库' : '组件库'}
+          </Link>
+          <span>/</span>
+          <span>{isMobile ? '未找到组件' : '组件开发中'}</span>
+        </div>
+        <h1 className="docs-title">{isMobile ? '未找到该组件' : '组件开发中'}</h1>
+        <section className="component-section">
+          <p>该组件正在开发中，敬请期待...</p>
+        </section>
+      </DocsContent>
+    );
+  }
+
+  return (
+    <DemoPageContent
+      key={`${isMobile ? 'mobile' : 'pc'}-${item.component || item.id}`}
+      item={item}
+      isMobile={isMobile}
+    />
   );
 };
 

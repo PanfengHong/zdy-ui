@@ -11,7 +11,9 @@
 //   - 其余变量指向 var(--zdy-*)，跟随主题切换
 //   - 品牌色具体值与 tokens.less 中同名令牌需保持同步
 // ============================================================
-@import './tokens.less';
+// tokens.less 仅包含 :root 上的 CSS 令牌输出，此处使用 reference 引入避免每个组件样式重复输出；
+// 令牌由 global.less 统一输出一次，组件样式只保留 LESS 编译期变量。
+@import (reference) './tokens.less';
 
 // 品牌色（编译期具体值，供 darken/lighten 等函数使用）
 @primary-color: #1890ff;

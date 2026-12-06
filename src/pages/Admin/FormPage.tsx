@@ -1,18 +1,16 @@
 import { useState } from 'react';
-import {
-  Alert,
-  Button,
-  Checkbox,
-  DatePicker,
-  Icon,
-  Input,
-  Message,
-  Radio,
-  Select,
-  Steps,
-  Switch,
-  Textarea,
-} from '../../components/pc';
+import Alert from '../../components/pc/Alert/Alert';
+import Button from '../../components/pc/Button/Button';
+import Checkbox from '../../components/pc/Checkbox/Checkbox';
+import DatePicker from '../../components/pc/DatePicker/DatePicker';
+import Icon from '../../components/shared/Icon/Icon';
+import Input from '../../components/pc/Input/Input';
+import Message from '../../components/pc/Message/Message';
+import Radio from '../../components/pc/Radio/Radio';
+import Select from '../../components/pc/Select/Select';
+import Steps from '../../components/pc/Steps/Steps';
+import Switch from '../../components/pc/Switch/Switch';
+import Textarea from '../../components/pc/Textarea/Textarea';
 import Form, { FormItem, useForm } from '../../components/pc/Form/Form';
 import './Admin.css';
 

@@ -1,5 +1,7 @@
 import Icon from '../../../components/shared/Icon/Icon';
-import { MAlert, MButton, MInput } from '../../../components/mobile';
+import MAlert from '../../../components/mobile/MAlert/MAlert';
+import MButton from '../../../components/mobile/MButton/MButton';
+import MInput from '../../../components/mobile/MInput/MInput';
 import IPhoneFrame from '../../Components/IPhoneFrame/IPhoneFrame';
 import './MobilePreview.css';
 

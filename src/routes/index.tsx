@@ -1,40 +1,46 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Routes, Route, NavLink, Link, useLocation, useParams, useSearchParams, Outlet, Navigate } from 'react-router-dom';
 
 import Icon from '../components/shared/Icon/Icon';
 import { menuGroups, designMenuGroups, mobileMenuGroups } from './menuConfig';
 import type { MenuGroup } from './menuConfig';
-import DesignIntroductionPage from '../pages/Design/Introduction';
-import DesignColorPage from '../pages/Design/Color';
-import DesignTypographyPage from '../pages/Design/Typography';
-import DesignSpacingPage from '../pages/Design/Spacing';
-import DesignBorderPage from '../pages/Design/Border';
-import DesignShadowPage from '../pages/Design/Shadow';
-import DesignMotionPage from '../pages/Design/Motion';
-import DesignTokensPage from '../pages/Design/Tokens';
-import DesignIconsPage from '../pages/Design/Icons';
-import DesignInteractionPage from '../pages/Design/Interaction';
-import DesignGridPage from '../pages/Design/Grid';
-import DesignSizePage from '../pages/Design/Size';
-import DesignElevationPage from '../pages/Design/Elevation';
-import DesignThemingPage from '../pages/Design/Theming';
-import DesignAccessibilityPage from '../pages/Design/Accessibility';
-import DesignFeedbackPage from '../pages/Design/Feedback';
-import DesignMicrocopyPage from '../pages/Design/Microcopy';
-import DesignPlatformPage from '../pages/Design/Platform';
-import OverviewPage from '../pages/Components/Overview/Overview';
 import PlatformSwitch from '../pages/Components/PlatformSwitch/PlatformSwitch';
-import ChangelogPage from '../pages/Changelog';
 import ComponentDemoPage from '../pages/Components/Demo/Demo';
-import AppsPage from '../pages/Apps';
-import HomePage from '../pages/Home';
-import AdminLayout from '../pages/Admin/AdminLayout';
-import AdminLoginPage from '../pages/Admin/Login';
-import AdminDashboardPage from '../pages/Admin/Dashboard';
-import AdminUserListPage from '../pages/Admin/UserList';
-import AdminFormPage from '../pages/Admin/FormPage';
-import AdminSettingsPage from '../pages/Admin/Settings';
 import { getAdminUser } from '../pages/Admin/auth';
+
+// 页面按路由懒加载，避免任意页面一次性加载整站组件与示例
+const DesignIntroductionPage = lazy(() => import('../pages/Design/Introduction'));
+const DesignColorPage = lazy(() => import('../pages/Design/Color'));
+const DesignTypographyPage = lazy(() => import('../pages/Design/Typography'));
+const DesignSpacingPage = lazy(() => import('../pages/Design/Spacing'));
+const DesignBorderPage = lazy(() => import('../pages/Design/Border'));
+const DesignShadowPage = lazy(() => import('../pages/Design/Shadow'));
+const DesignMotionPage = lazy(() => import('../pages/Design/Motion'));
+const DesignTokensPage = lazy(() => import('../pages/Design/Tokens'));
+const DesignIconsPage = lazy(() => import('../pages/Design/Icons'));
+const DesignInteractionPage = lazy(() => import('../pages/Design/Interaction'));
+const DesignGridPage = lazy(() => import('../pages/Design/Grid'));
+const DesignSizePage = lazy(() => import('../pages/Design/Size'));
+const DesignElevationPage = lazy(() => import('../pages/Design/Elevation'));
+const DesignThemingPage = lazy(() => import('../pages/Design/Theming'));
+const DesignAccessibilityPage = lazy(() => import('../pages/Design/Accessibility'));
+const DesignFeedbackPage = lazy(() => import('../pages/Design/Feedback'));
+const DesignMicrocopyPage = lazy(() => import('../pages/Design/Microcopy'));
+const DesignPlatformPage = lazy(() => import('../pages/Design/Platform'));
+const OverviewPage = lazy(() => import('../pages/Components/Overview/Overview'));
+const ChangelogPage = lazy(() => import('../pages/Changelog'));
+const AppsPage = lazy(() => import('../pages/Apps'));
+const HomePage = lazy(() => import('../pages/Home'));
+const AdminLayout = lazy(() => import('../pages/Admin/AdminLayout'));
+const AdminLoginPage = lazy(() => import('../pages/Admin/Login'));
+const AdminDashboardPage = lazy(() => import('../pages/Admin/Dashboard'));
+const AdminUserListPage = lazy(() => import('../pages/Admin/UserList'));
+const AdminFormPage = lazy(() => import('../pages/Admin/FormPage'));
+const AdminSettingsPage = lazy(() => import('../pages/Admin/Settings'));
+
+const RouteFallback = () => (
+  <div style={{ padding: '80px 0', textAlign: 'center', color: '#999' }}>加载中…</div>
+);
 
 // ============== 顶部导航（两个布局共用） ==============
 const TopHeader = () => {
@@ -185,7 +191,9 @@ const DesignLayout = () => {
       <Sidebar groups={designMenuGroups} />
       <div className="app-content">
         <main className="app-main">
-          <Outlet />
+          <Suspense fallback={<RouteFallback />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
@@ -198,7 +206,9 @@ const HomeLayout = () => {
     <div className="app-container">
       <TopHeader />
       <div className="app-content home-content">
-        <Outlet />
+        <Suspense fallback={<RouteFallback />}>
+          <Outlet />
+        </Suspense>
       </div>
     </div>
   );
@@ -213,7 +223,9 @@ const ChangelogLayout = () => {
       <div className="docs-page">
         <div className="docs-container">
           <main className="app-main app-main--docs">
-            <Outlet />
+            <Suspense fallback={<RouteFallback />}>
+              <Outlet />
+            </Suspense>
           </main>
         </div>
       </div>
@@ -229,7 +241,9 @@ const AppsLayout = () => {
       <div className="docs-page">
         <div className="docs-container">
           <main className="app-main app-main--docs">
-            <Outlet />
+            <Suspense fallback={<RouteFallback />}>
+              <Outlet />
+            </Suspense>
           </main>
         </div>
       </div>
@@ -256,7 +270,9 @@ const MainLayout = () => {
               platform={isMobile ? 'mobile' : 'pc'}
             />
             <main className="app-main app-main--docs">
-              <Outlet />
+              <Suspense fallback={<RouteFallback />}>
+                <Outlet />
+              </Suspense>
             </main>
           </div>
         </div>
@@ -285,7 +301,11 @@ const RequireAdmin = () => {
   if (!getAdminUser()) {
     return <Navigate to="/admin/login" replace />;
   }
-  return <AdminLayout />;
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <AdminLayout />
+    </Suspense>
+  );
 };
 
 // ============== 路由配置 ==============
@@ -293,7 +313,14 @@ const AppRoutes = () => {
   return (
     <Routes>
       {/* 管理后台 - 独立全屏布局 */}
-      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route
+        path="/admin/login"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <AdminLoginPage />
+          </Suspense>
+        }
+      />
       <Route element={<RequireAdmin />}>
         <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="/admin/dashboard" element={<AdminDashboardPage />} />

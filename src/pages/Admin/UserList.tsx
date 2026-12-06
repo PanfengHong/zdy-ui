@@ -1,5 +1,14 @@
 import { useMemo, useState } from 'react';
-import { Avatar, Button, Dialog, Icon, Input, Message, Radio, Select, Table, Tag } from '../../components/pc';
+import Avatar from '../../components/pc/Avatar/Avatar';
+import Button from '../../components/pc/Button/Button';
+import Dialog from '../../components/pc/Dialog/Dialog';
+import Icon from '../../components/shared/Icon/Icon';
+import Input from '../../components/pc/Input/Input';
+import Message from '../../components/pc/Message/Message';
+import Radio from '../../components/pc/Radio/Radio';
+import Select from '../../components/pc/Select/Select';
+import Table from '../../components/pc/Table/Table';
+import Tag from '../../components/pc/Tag/Tag';
 import type { RowAction, TableColumn } from '../../components/pc/Table/types';
 import Form, { FormItem, useForm } from '../../components/pc/Form/Form';
 import './Admin.css';

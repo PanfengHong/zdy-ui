@@ -1,5 +1,10 @@
 import { Link } from 'react-router-dom';
-import { Button, Icon, Progress, Steps, Table, Tag } from '../../components/pc';
+import Button from '../../components/pc/Button/Button';
+import Icon from '../../components/shared/Icon/Icon';
+import Progress from '../../components/pc/Progress/Progress';
+import Steps from '../../components/pc/Steps/Steps';
+import Table from '../../components/pc/Table/Table';
+import Tag from '../../components/pc/Tag/Tag';
 import type { IconType } from '../../components/pc/Icon/types';
 import type { TableColumn } from '../../components/pc/Table/types';
 import { getAdminUser } from './auth';

@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { Button, Checkbox, Icon, Input, Message } from '../../components/pc';
+import Button from '../../components/pc/Button/Button';
+import Checkbox from '../../components/pc/Checkbox/Checkbox';
+import Icon from '../../components/shared/Icon/Icon';
+import Input from '../../components/pc/Input/Input';
+import Message from '../../components/pc/Message/Message';
 import Form, { FormItem, useForm } from '../../components/pc/Form/Form';
 import { adminLogin, DEMO_ACCOUNT, getAdminUser } from './auth';
 import './Admin.css';

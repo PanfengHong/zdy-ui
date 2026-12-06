@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Icon, Tabs, Tag } from '../../components/pc';
+import Button from '../../components/pc/Button/Button';
+import Tabs from '../../components/pc/Tabs/Tabs';
+import Tag from '../../components/pc/Tag/Tag';
+import Icon from '../../components/shared/Icon/Icon';
 import { highlightCode } from '../Components/highlightCode';
 import {
   designMenuGroups,

@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { Button, Carousel, Collapse, Loading, Table, Tabs } from '../../components/pc';
+import Button from '../../components/pc/Button/Button';
+import Carousel from '../../components/pc/Carousel/Carousel';
+import Collapse from '../../components/pc/Collapse/Collapse';
+import Loading from '../../components/pc/Loading/Loading';
+import Table from '../../components/pc/Table/Table';
+import Tabs from '../../components/pc/Tabs/Tabs';
 import type { TableColumn, TableRecord } from '../../components/pc/Table/types';
 import MDateTimePicker from '../../components/mobile/MDateTimePicker/MDateTimePicker';
 import MSwipeAction from '../../components/mobile/MSwipeAction/MSwipeAction';

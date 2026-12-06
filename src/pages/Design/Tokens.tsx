@@ -1,4 +1,4 @@
-import { Table } from '../../components/pc';
+import Table from '../../components/pc/Table/Table';
 import type { TableColumn, TableRecord } from '../../components/pc/Table/types';
 import { highlightCode } from '../Components/highlightCode';
 

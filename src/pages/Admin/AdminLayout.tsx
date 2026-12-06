@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Avatar, Breadcrumb, Icon, Menu, Message, Popover, Tag } from '../../components/pc';
+import Avatar from '../../components/pc/Avatar/Avatar';
+import Breadcrumb from '../../components/pc/Breadcrumb/Breadcrumb';
+import Icon from '../../components/shared/Icon/Icon';
+import Menu from '../../components/pc/Menu/Menu';
+import Message from '../../components/pc/Message/Message';
+import Popover from '../../components/pc/Popover/Popover';
+import Tag from '../../components/pc/Tag/Tag';
 import type { IconType } from '../../components/pc/Icon/types';
 import { adminLogout, getAdminUser } from './auth';
 import './Admin.css';

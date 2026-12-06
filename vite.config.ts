@@ -1,7 +1,7 @@
 import { defineConfig, type UserConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { readdirSync, statSync, existsSync } from 'fs';
+import { readdirSync, readFileSync, statSync, existsSync } from 'fs';
 import { execFileSync } from 'child_process';
 import dts from 'vite-plugin-dts';
 
@@ -74,11 +74,28 @@ function injectCssIntoJs(): Plugin {
     enforce: 'post',
     apply: 'build',
     generateBundle(_options, bundle) {
+      // 组件样式不再各自内联令牌，构建时统一补一份令牌：
+      // UMD 写入 CSS 资源，ES 在注入 JS 时前置（运行时去重，全局只出现一次）
+      const tokensCss = readFileSync(
+        path.resolve(dirname, 'src/styles/tokens.less'),
+        'utf-8'
+      )
+        .replace(/^\s*\/\/.*$/gm, '')
+        .trim();
+
       // 收集所有 CSS asset（用于 UMD fallback）
       const allCssAssets: Record<string, string> = {};
       for (const [fileName, asset] of Object.entries(bundle)) {
         if (fileName.endsWith('.css') && asset.type === 'asset') {
-          allCssAssets[fileName] = asset.source as string;
+          let source = asset.source as string;
+          // UMD 产物需要独立的 styles.css 也包含令牌；ES 产物统一在注入 JS 时补一次。
+          // 注意：组件样式中的 var(--zdy-*) 引用不算令牌声明，需匹配 `--zdy-xxx:` 定义。
+          const hasTokenDeclarations = /--zdy-[\w-]+\s*:/.test(source);
+          if (isUMDBuild && !hasTokenDeclarations) {
+            source = `${tokensCss}\n${source}`;
+            asset.source = source;
+          }
+          allCssAssets[fileName] = source;
         }
       }
 
@@ -113,7 +130,13 @@ function injectCssIntoJs(): Plugin {
 
         if (cssText) {
           // SSR 安全：typeof document === 'undefined' 时跳过
-          const injection = `(function(){if(typeof document==='undefined')return;var s=document.createElement('style');s.setAttribute('data-zdy-css','');s.textContent=${JSON.stringify(cssText)};document.head.appendChild(s);})();\n`;
+          let injection = '';
+          if (!isUMDBuild) {
+            // 令牌全局只注入一次：多个组件 chunk 同时加载时共享同一份 :root 声明，
+            // 避免 DevTools Elements 面板为每个元素序列化大量重复的继承规则
+            injection += `(function(){if(typeof document==='undefined')return;if(document.querySelector('style[data-zdy-tokens]'))return;var s=document.createElement('style');s.setAttribute('data-zdy-tokens','');s.textContent=${JSON.stringify(tokensCss)};document.head.appendChild(s);})();\n`;
+          }
+          injection += `(function(){if(typeof document==='undefined')return;var s=document.createElement('style');s.setAttribute('data-zdy-css','');s.textContent=${JSON.stringify(cssText)};document.head.appendChild(s);})();\n`;
           chunk.code = injection + chunk.code;
           injectedCount++;
         }

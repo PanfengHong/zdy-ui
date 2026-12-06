@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Alert, Button, Icon, Input, Message, Radio, Select, Switch, Tabs, Textarea } from '../../components/pc';
+import Alert from '../../components/pc/Alert/Alert';
+import Button from '../../components/pc/Button/Button';
+import Icon from '../../components/shared/Icon/Icon';
+import Input from '../../components/pc/Input/Input';
+import Message from '../../components/pc/Message/Message';
+import Radio from '../../components/pc/Radio/Radio';
+import Select from '../../components/pc/Select/Select';
+import Switch from '../../components/pc/Switch/Switch';
+import Tabs from '../../components/pc/Tabs/Tabs';
+import Textarea from '../../components/pc/Textarea/Textarea';
 import './Admin.css';
 
 const SettingRow = ({
