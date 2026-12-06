@@ -4,6 +4,7 @@ import ButtonDemo from './Button/demo';
 import AvatarDemo from './Avatar/demo';
 import InputDemo from './Input/demo';
 import InputNumberDemo from './InputNumber/demo';
+import SignatureDemo from './Signature/demo';
 import TabsDemo from './Tabs/demo';
 import SwitchDemo from './Switch/demo';
 import DialogDemo from './Dialog/demo';
@@ -61,6 +62,7 @@ export const pcDemoConfigs: Record<string, DemoConfig> = {
   Avatar: AvatarDemo,
   Input: InputDemo,
   InputNumber: InputNumberDemo,
+  Signature: SignatureDemo,
   Tabs: TabsDemo,
   Switch: SwitchDemo,
   DatePicker: DatePickerDemo,

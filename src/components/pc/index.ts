@@ -48,6 +48,7 @@ export { default as QRCode } from './QRCode';
 // 表单组件
 export { default as Input } from './Input';
 export { default as InputNumber } from './InputNumber';
+export { default as Signature } from './Signature';
 export { default as Textarea } from './Textarea';
 export { default as Select } from './Select';
 export { default as Cascader } from './Cascader';
