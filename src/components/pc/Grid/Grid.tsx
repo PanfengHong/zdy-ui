@@ -22,12 +22,13 @@ const Row: React.FC<BaseRowProps> = ({
   justify = 'start',
   align = 'top'
 }) => {
-  const getGutterStyle = () => {
+  const getGutterStyle = (): React.CSSProperties => {
     if (typeof gutter === 'number') {
       return {
         marginLeft: `${-gutter / 2}px`,
-        marginRight: `${-gutter / 2}px`
-      };
+        marginRight: `${-gutter / 2}px`,
+        '--zdy-gutter-x': `${gutter / 2}px`
+      } as React.CSSProperties;
     }
     return {};
   };
@@ -36,7 +37,6 @@ const Row: React.FC<BaseRowProps> = ({
     <div 
       className={classNames('zdy-row', `zdy-row-justify-${justify}`, `zdy-row-align-${align}`, className)} 
       style={{ ...getGutterStyle(), ...style }}
-      data-gutter={typeof gutter === 'number' ? gutter : JSON.stringify(gutter)}
     >
       {children}
     </div>

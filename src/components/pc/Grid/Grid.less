@@ -48,8 +48,12 @@
 
 .@{prefix-cls}-col {
   box-sizing: border-box;
-  padding-left: 0;
-  padding-right: 0;
+  padding-left: var(--zdy-gutter-x, 0);
+  padding-right: var(--zdy-gutter-x, 0);
+
+  & + & {
+    border-left: 2px solid #fff;
+  }
 
   &::before,
   &::after {
@@ -59,21 +63,6 @@
 
   &::after {
     clear: both;
-  }
-}
-
-.@{prefix-cls}-row > .@{prefix-cls}-col {
-  padding-left: 8px;
-  padding-right: 8px;
-}
-
-.@{prefix-cls}-row[data-gutter] > .@{prefix-cls}-col {
-  padding-left: 0;
-  padding-right: 0;
-
-  > * {
-    margin-left: calc(~'var(--gutter, 0px)' / 2);
-    margin-right: calc(~'var(--gutter, 0px)' / 2);
   }
 }
 
