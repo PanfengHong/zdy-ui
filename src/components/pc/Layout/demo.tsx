@@ -5,44 +5,50 @@ const layoutDemo: DemoConfig = {
   demos: [
     {
       title: '基础布局',
-      code: `<Layout style={{ minHeight: '200px' }}>\n  <Layout.Header>Header</Layout.Header>\n  <Layout.Content>Content</Layout.Content>\n  <Layout.Footer>Footer</Layout.Footer>\n</Layout>`,
+      code: `<Layout style={{ minHeight: '200px' }}>\n  <Layout.Header style={{ background: '#e8eef5' }}>Header</Layout.Header>\n  <Layout.Content style={{ background: '#f5f8fb' }}>Content</Layout.Content>\n  <Layout.Footer style={{ background: '#ffffff' }}>Footer</Layout.Footer>\n</Layout>`,
       render: (
         <Layout style={{ minHeight: '200px' }}>
-          <Layout.Header>Header</Layout.Header>
-          <Layout.Content>Content</Layout.Content>
-          <Layout.Footer>Footer</Layout.Footer>
+          <Layout.Header style={{ background: '#e8eef5' }}>Header</Layout.Header>
+          <Layout.Content style={{ background: '#f5f8fb' }}>Content</Layout.Content>
+          <Layout.Footer style={{ background: '#ffffff' }}>Footer</Layout.Footer>
         </Layout>
       ),
     },
     {
       title: '侧边栏布局',
-      code: `<Layout style={{ minHeight: '240px' }}>\n  <Layout.Sider width={160}>Sider</Layout.Sider>\n  <Layout>\n    <Layout.Header>Header</Layout.Header>\n    <Layout.Content>Content</Layout.Content>\n    <Layout.Footer>Footer</Layout.Footer>\n  </Layout>\n</Layout>`,
+      code: `<Layout style={{ minHeight: '240px' }}>\n  <Layout.Sider\n    width={160}\n    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}\n  >\n    Sider\n  </Layout.Sider>\n  <Layout>\n    <Layout.Header style={{ background: '#e8eef5' }}>Header</Layout.Header>\n    <Layout.Content style={{ background: '#f5f8fb' }}>Content</Layout.Content>\n    <Layout.Footer style={{ background: '#ffffff' }}>Footer</Layout.Footer>\n  </Layout>\n</Layout>`,
       render: (
         <Layout style={{ minHeight: '240px' }}>
-          <Layout.Sider width={160}>Sider</Layout.Sider>
+          <Layout.Sider
+            width={160}
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          >
+            Sider
+          </Layout.Sider>
           <Layout>
-            <Layout.Header>Header</Layout.Header>
-            <Layout.Content>Content</Layout.Content>
-            <Layout.Footer>Footer</Layout.Footer>
+            <Layout.Header style={{ background: '#e8eef5' }}>Header</Layout.Header>
+            <Layout.Content style={{ background: '#f5f8fb' }}>Content</Layout.Content>
+            <Layout.Footer style={{ background: '#ffffff' }}>Footer</Layout.Footer>
           </Layout>
         </Layout>
       ),
     },
     {
       title: '可折叠侧边栏',
-      code: `<Layout style={{ minHeight: '240px' }}>\n  <Layout.Sider\n    collapsible\n    defaultCollapsed={false}\n    width={160}\n  >\n    Sider\n  </Layout.Sider>\n  <Layout>\n    <Layout.Header>Header</Layout.Header>\n    <Layout.Content>Content</Layout.Content>\n  </Layout>\n</Layout>`,
+      code: `<Layout style={{ minHeight: '240px' }}>\n  <Layout.Sider\n    collapsible\n    defaultCollapsed={false}\n    width={160}\n    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}\n  >\n    Sider\n  </Layout.Sider>\n  <Layout>\n    <Layout.Header style={{ background: '#e8eef5' }}>Header</Layout.Header>\n    <Layout.Content style={{ background: '#f5f8fb' }}>Content</Layout.Content>\n  </Layout>\n</Layout>`,
       render: (
         <Layout style={{ minHeight: '240px' }}>
           <Layout.Sider
             collapsible
             defaultCollapsed={false}
             width={160}
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             Sider
           </Layout.Sider>
           <Layout>
-            <Layout.Header>Header</Layout.Header>
-            <Layout.Content>Content</Layout.Content>
+            <Layout.Header style={{ background: '#e8eef5' }}>Header</Layout.Header>
+            <Layout.Content style={{ background: '#f5f8fb' }}>Content</Layout.Content>
           </Layout>
         </Layout>
       ),

@@ -103,7 +103,14 @@ const Sider: React.FC<LayoutSiderProps> = ({
 
   return (
     <aside 
-      className={classNames('zdy-layout-sider', { 'zdy-layout-sider-collapsed': isCollapsed }, className)} 
+      className={classNames(
+        'zdy-layout-sider',
+        {
+          'zdy-layout-sider-collapsed': isCollapsed,
+          'zdy-layout-sider-has-trigger': collapsible
+        },
+        className
+      )} 
       style={{ ...style, width: typeof siderWidth === 'number' ? `${siderWidth}px` : siderWidth }}
     >
       {children}
