@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import type { MenuProps, MenuItemProps, SubMenuProps, MenuMode, MenuTheme } from './types';
 import { useMenuState } from '../../shared/Menu/useMenuState';
@@ -279,6 +279,74 @@ const Menu: React.FC<MenuProps> & {
     toggleOpenKey
   } = menuState;
 
+  const rootRef = useRef<HTMLUListElement>(null);
+  const [inkStyle, setInkStyle] = useState<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  } | null>(null);
+
+  // 参考 Tabs 的滑动指示块：测量顶层选中项，切换选中项时平滑过渡
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const update = () => {
+      let target: HTMLElement | null = null;
+      for (const child of Array.from(root.children)) {
+        if (!(child instanceof HTMLElement)) continue;
+        if (child.classList.contains('zdy-menu-item--selected')) {
+          target = child;
+          break;
+        }
+        if (child.classList.contains('zdy-menu-submenu')) {
+          const title = child.querySelector<HTMLElement>('.zdy-menu-submenu-title--selected');
+          if (title) {
+            target = title;
+            break;
+          }
+        }
+      }
+
+      if (!target) {
+        setInkStyle(null);
+        return;
+      }
+
+      const rootRect = root.getBoundingClientRect();
+      const rect = target.getBoundingClientRect();
+      const next = {
+        left: rect.left - rootRect.left,
+        top: rect.top - rootRect.top,
+        width: rect.width,
+        height: rect.height
+      };
+      setInkStyle(prev =>
+        prev &&
+        prev.left === next.left &&
+        prev.top === next.top &&
+        prev.width === next.width &&
+        prev.height === next.height
+          ? prev
+          : next
+      );
+    };
+
+    update();
+
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    observer?.observe(root);
+    window.addEventListener('resize', update);
+    // 子菜单展开/收起过程中位置会变化，过渡结束后重新对齐指示块
+    root.addEventListener('transitionend', update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', update);
+      root.removeEventListener('transitionend', update);
+    };
+  }, [selectedKeys, openKeys, mode, inlineCollapsed, children]);
+
   const contextValue: MenuContextType = {
     mode,
     theme,
@@ -308,7 +376,24 @@ const Menu: React.FC<MenuProps> & {
 
   return (
     <MenuContext.Provider value={contextValue}>
-      <ul className={rootClass} style={style} role="menu">
+      <ul className={rootClass} style={style} role="menu" ref={rootRef}>
+        <li
+          aria-hidden="true"
+          className={classNames('zdy-menu-ink', `zdy-menu-ink--${mode}`, {
+            'zdy-menu-ink--ready': inkStyle !== null
+          })}
+          style={
+            inkStyle
+              ? mode === 'horizontal'
+                ? { width: inkStyle.width, transform: `translateX(${inkStyle.left}px)` }
+                : {
+                    width: inkStyle.width,
+                    height: inkStyle.height,
+                    transform: `translate3d(${inkStyle.left}px, ${inkStyle.top}px, 0)`
+                  }
+              : undefined
+          }
+        />
         {processedChildren}
       </ul>
     </MenuContext.Provider>

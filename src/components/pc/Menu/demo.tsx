@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import Menu from './Menu';
+import Icon from '../Icon/Icon';
 
 const CollapsedMenuDemo = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -27,13 +28,13 @@ const CollapsedMenuDemo = () => {
         inlineCollapsed={collapsed}
         defaultSelectedKeys={['1']}
       >
-        <Menu.Item itemKey="1" icon={<span>🏠</span>}>首页</Menu.Item>
-        <Menu.SubMenu itemKey="sub1" icon={<span>📦</span>} title="商品管理">
+        <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>首页</Menu.Item>
+        <Menu.SubMenu itemKey="sub1" icon={<Icon type="package" size="sm" />} title="商品管理">
           <Menu.Item itemKey="1-1">商品列表</Menu.Item>
           <Menu.Item itemKey="1-2">商品分类</Menu.Item>
         </Menu.SubMenu>
-        <Menu.Item itemKey="2" icon={<span>📊</span>}>数据统计</Menu.Item>
-        <Menu.Item itemKey="3" icon={<span>⚙️</span>}>系统设置</Menu.Item>
+        <Menu.Item itemKey="2" icon={<Icon type="layout-dashboard" size="sm" />}>数据统计</Menu.Item>
+        <Menu.Item itemKey="3" icon={<Icon type="settings" size="sm" />}>系统设置</Menu.Item>
       </Menu>
     </>
   );
@@ -59,9 +60,9 @@ const ControlledMenuDemo = () => {
         onOpenChange={(keys) => setOpenKeys(keys)}
         style={{ width: 220 }}
       >
-        <Menu.Item itemKey="1" icon={<span>🏠</span>}>菜单项 1</Menu.Item>
-        <Menu.Item itemKey="2" icon={<span>📊</span>}>菜单项 2</Menu.Item>
-        <Menu.SubMenu itemKey="sub1" icon={<span>📁</span>} title="子菜单">
+        <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>菜单项 1</Menu.Item>
+        <Menu.Item itemKey="2" icon={<Icon type="layout-dashboard" size="sm" />}>菜单项 2</Menu.Item>
+        <Menu.SubMenu itemKey="sub1" icon={<Icon type="folder" size="sm" />} title="子菜单">
           <Menu.Item itemKey="1-1">子项 1</Menu.Item>
           <Menu.Item itemKey="1-2">子项 2</Menu.Item>
         </Menu.SubMenu>
@@ -74,12 +75,12 @@ const menuDemo: DemoConfig = {
   demos: [
     {
       title: '纵向菜单（vertical）',
-      code: `<Menu mode="vertical" defaultSelectedKeys={['1']}>\n  <Menu.Item itemKey="1" icon={<HomeIcon />}>首页</Menu.Item>\n  <Menu.Item itemKey="2" icon={<UserIcon />}>个人中心</Menu.Item>\n  <Menu.Item itemKey="3" icon={<SettingIcon />}>设置</Menu.Item>\n</Menu>`,
+      code: `<Menu mode="vertical" defaultSelectedKeys={['1']}>\n  <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>首页</Menu.Item>\n  <Menu.Item itemKey="2" icon={<Icon type="user" size="sm" />}>个人中心</Menu.Item>\n  <Menu.Item itemKey="3" icon={<Icon type="settings" size="sm" />}>设置</Menu.Item>\n</Menu>`,
       render: (
         <Menu mode="vertical" defaultSelectedKeys={['1']} style={{ width: 200 }}>
-          <Menu.Item itemKey="1" icon={<span>🏠</span>}>首页</Menu.Item>
-          <Menu.Item itemKey="2" icon={<span>👤</span>}>个人中心</Menu.Item>
-          <Menu.Item itemKey="3" icon={<span>⚙️</span>}>设置</Menu.Item>
+          <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>首页</Menu.Item>
+          <Menu.Item itemKey="2" icon={<Icon type="user" size="sm" />}>个人中心</Menu.Item>
+          <Menu.Item itemKey="3" icon={<Icon type="settings" size="sm" />}>设置</Menu.Item>
         </Menu>
       ),
     },
@@ -99,7 +100,7 @@ const menuDemo: DemoConfig = {
     },
     {
       title: '内联折叠菜单（inline）',
-      code: `<Menu\n  mode="inline"\n  defaultSelectedKeys={['1']}\n  defaultOpenKeys={['sub1']}\n>\n  <Menu.Item itemKey="1" icon={<HomeIcon />}>首页</Menu.Item>\n  <Menu.SubMenu itemKey="sub1" icon={<BoxIcon />} title="商品管理">\n    <Menu.Item itemKey="1-1">商品列表</Menu.Item>\n    <Menu.Item itemKey="1-2">商品分类</Menu.Item>\n    <Menu.Item itemKey="1-3">商品规格</Menu.Item>\n  </Menu.SubMenu>\n  <Menu.SubMenu itemKey="sub2" icon={<OrderIcon />} title="订单管理">\n    <Menu.Item itemKey="2-1">订单列表</Menu.Item>\n    <Menu.Item itemKey="2-2">退款管理</Menu.Item>\n  </Menu.SubMenu>\n</Menu>`,
+      code: `<Menu\n  mode="inline"\n  defaultSelectedKeys={['1']}\n  defaultOpenKeys={['sub1']}\n>\n  <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>首页</Menu.Item>\n  <Menu.SubMenu itemKey="sub1" icon={<Icon type="package" size="sm" />} title="商品管理">\n    <Menu.Item itemKey="1-1">商品列表</Menu.Item>\n    <Menu.Item itemKey="1-2">商品分类</Menu.Item>\n    <Menu.Item itemKey="1-3">商品规格</Menu.Item>\n  </Menu.SubMenu>\n  <Menu.SubMenu itemKey="sub2" icon={<Icon type="file" size="sm" />} title="订单管理">\n    <Menu.Item itemKey="2-1">订单列表</Menu.Item>\n    <Menu.Item itemKey="2-2">退款管理</Menu.Item>\n  </Menu.SubMenu>\n</Menu>`,
       render: (
         <Menu
           mode="inline"
@@ -107,17 +108,17 @@ const menuDemo: DemoConfig = {
           defaultOpenKeys={['sub1']}
           style={{ width: 220 }}
         >
-          <Menu.Item itemKey="1" icon={<span>🏠</span>}>首页</Menu.Item>
-          <Menu.SubMenu itemKey="sub1" icon={<span>📦</span>} title="商品管理">
+          <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>首页</Menu.Item>
+          <Menu.SubMenu itemKey="sub1" icon={<Icon type="package" size="sm" />} title="商品管理">
             <Menu.Item itemKey="1-1">商品列表</Menu.Item>
             <Menu.Item itemKey="1-2">商品分类</Menu.Item>
             <Menu.Item itemKey="1-3">商品规格</Menu.Item>
           </Menu.SubMenu>
-          <Menu.SubMenu itemKey="sub2" icon={<span>📋</span>} title="订单管理">
+          <Menu.SubMenu itemKey="sub2" icon={<Icon type="file" size="sm" />} title="订单管理">
             <Menu.Item itemKey="2-1">订单列表</Menu.Item>
             <Menu.Item itemKey="2-2">退款管理</Menu.Item>
           </Menu.SubMenu>
-          <Menu.SubMenu itemKey="sub3" icon={<span>👥</span>} title="用户管理">
+          <Menu.SubMenu itemKey="sub3" icon={<Icon type="users" size="sm" />} title="用户管理">
             <Menu.Item itemKey="3-1">用户列表</Menu.Item>
             <Menu.Item itemKey="3-2">角色管理</Menu.Item>
             <Menu.SubMenu itemKey="sub3-1" title="权限设置">
@@ -130,12 +131,12 @@ const menuDemo: DemoConfig = {
     },
     {
       title: '折叠内联菜单（inlineCollapsed）',
-      code: `<Menu\n  mode="inline"\n  inlineCollapsed={collapsed}\n  defaultSelectedKeys={['1']}\n>\n  <Menu.Item itemKey="1" icon={<HomeIcon />}>首页</Menu.Item>\n  <Menu.SubMenu itemKey="sub1" icon={<BoxIcon />} title="商品管理">\n    <Menu.Item itemKey="1-1">商品列表</Menu.Item>\n    <Menu.Item itemKey="1-2">商品分类</Menu.Item>\n  </Menu.SubMenu>\n  <Menu.Item itemKey="2" icon={<span>📊</span>}>数据统计</Menu.Item>\n  <Menu.Item itemKey="3" icon={<span>⚙️</span>}>系统设置</Menu.Item>\n</Menu>`,
+      code: `<Menu\n  mode="inline"\n  inlineCollapsed={collapsed}\n  defaultSelectedKeys={['1']}\n>\n  <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>首页</Menu.Item>\n  <Menu.SubMenu itemKey="sub1" icon={<Icon type="package" size="sm" />} title="商品管理">\n    <Menu.Item itemKey="1-1">商品列表</Menu.Item>\n    <Menu.Item itemKey="1-2">商品分类</Menu.Item>\n  </Menu.SubMenu>\n  <Menu.Item itemKey="2" icon={<Icon type="layout-dashboard" size="sm" />}>数据统计</Menu.Item>\n  <Menu.Item itemKey="3" icon={<Icon type="settings" size="sm" />}>系统设置</Menu.Item>\n</Menu>`,
       render: <CollapsedMenuDemo />,
     },
     {
       title: '深色主题（dark）',
-      code: `<Menu\n  mode="inline"\n  theme="dark"\n  defaultSelectedKeys={['1']}\n  defaultOpenKeys={['darkSub1']}\n>\n  <Menu.Item itemKey="1" icon={<HomeIcon />}>首页</Menu.Item>\n  <Menu.SubMenu itemKey="darkSub1" icon={<BoxIcon />} title="商品管理">\n    <Menu.Item itemKey="1-1">商品列表</Menu.Item>\n    <Menu.Item itemKey="1-2">商品分类</Menu.Item>\n  </Menu.SubMenu>\n  <Menu.SubMenu itemKey="darkSub2" icon={<OrderIcon />} title="订单管理">\n    <Menu.Item itemKey="2-1">订单列表</Menu.Item>\n    <Menu.Item itemKey="2-2">退款管理</Menu.Item>\n  </Menu.SubMenu>\n  <Menu.Item itemKey="3" icon={<SettingIcon />}>系统设置</Menu.Item>\n</Menu>`,
+      code: `<Menu\n  mode="inline"\n  theme="dark"\n  defaultSelectedKeys={['1']}\n  defaultOpenKeys={['darkSub1']}\n>\n  <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>首页</Menu.Item>\n  <Menu.SubMenu itemKey="darkSub1" icon={<Icon type="package" size="sm" />} title="商品管理">\n    <Menu.Item itemKey="1-1">商品列表</Menu.Item>\n    <Menu.Item itemKey="1-2">商品分类</Menu.Item>\n  </Menu.SubMenu>\n  <Menu.SubMenu itemKey="darkSub2" icon={<Icon type="file" size="sm" />} title="订单管理">\n    <Menu.Item itemKey="2-1">订单列表</Menu.Item>\n    <Menu.Item itemKey="2-2">退款管理</Menu.Item>\n  </Menu.SubMenu>\n  <Menu.Item itemKey="3" icon={<Icon type="settings" size="sm" />}>系统设置</Menu.Item>\n</Menu>`,
       render: (
         <Menu
           mode="inline"
@@ -144,16 +145,16 @@ const menuDemo: DemoConfig = {
           defaultOpenKeys={['darkSub1']}
           style={{ width: 220 }}
         >
-          <Menu.Item itemKey="1" icon={<span>🏠</span>}>首页</Menu.Item>
-          <Menu.SubMenu itemKey="darkSub1" icon={<span>📦</span>} title="商品管理">
+          <Menu.Item itemKey="1" icon={<Icon type="home" size="sm" />}>首页</Menu.Item>
+          <Menu.SubMenu itemKey="darkSub1" icon={<Icon type="package" size="sm" />} title="商品管理">
             <Menu.Item itemKey="1-1">商品列表</Menu.Item>
             <Menu.Item itemKey="1-2">商品分类</Menu.Item>
           </Menu.SubMenu>
-          <Menu.SubMenu itemKey="darkSub2" icon={<span>📋</span>} title="订单管理">
+          <Menu.SubMenu itemKey="darkSub2" icon={<Icon type="file" size="sm" />} title="订单管理">
             <Menu.Item itemKey="2-1">订单列表</Menu.Item>
             <Menu.Item itemKey="2-2">退款管理</Menu.Item>
           </Menu.SubMenu>
-          <Menu.Item itemKey="3" icon={<span>⚙️</span>}>系统设置</Menu.Item>
+          <Menu.Item itemKey="3" icon={<Icon type="settings" size="sm" />}>系统设置</Menu.Item>
         </Menu>
       ),
     },

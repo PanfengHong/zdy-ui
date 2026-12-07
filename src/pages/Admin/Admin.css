@@ -98,7 +98,10 @@
 }
 
 .admin-nav .zdy-menu {
+  width: 100%;
   padding: 0;
+  background: transparent;
+  border-right: none;
 }
 
 .admin-nav .zdy-menu-item {
