@@ -290,6 +290,7 @@ zdy-ui/
 ├── scripts/
 │   ├── generate-barrels.mjs # barrel JS + 类型桥接 + package.json exports 生成
 │   └── generate-thumbnails.mjs
+├── docs/                    # 开发与性能排障文档
 ├── vite.config.ts           # Vite 配置（含 injectCssIntoJs CSS 注入插件）
 ├── tsconfig.json
 ├── tsconfig.types.json      # .d.ts 专用编译配置
@@ -321,6 +322,10 @@ dist/
 │   └── index.d.ts           # 公共类型
 └── components/              # tsc 生成的原始 .d.ts 结构（被 pc/*/mobile/* 下 d.ts 桥接引用）
 ```
+
+## 性能排障
+
+- [DevTools Elements 面板选中卡顿排查记录](docs/devtools-elements-performance.md)：设计令牌重复输出导致 Styles 面板序列化大量重复 `:root` 规则的问题分析与修复。
 
 ## 浏览器兼容性
 
