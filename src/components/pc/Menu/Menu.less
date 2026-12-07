@@ -404,9 +404,9 @@
       position: relative;
     }
 
-    // 顶层选中项背景交给滑动指示块，避免遮挡过渡
-    > .zdy-menu-item--selected:not(.zdy-menu-item--danger),
-    > .zdy-menu-submenu > .zdy-menu-submenu-title--selected {
+    // 选中项背景交给滑动指示块，避免遮挡过渡（含二级菜单中的选中项）
+    .zdy-menu-item--selected:not(.zdy-menu-item--danger),
+    .zdy-menu-submenu-title--selected {
       background-color: transparent;
 
       &:hover {
@@ -523,10 +523,20 @@
       background-color: @primary-color;
     }
 
-    &.zdy-menu--vertical,
-    &.zdy-menu--inline {
+    &.zdy-menu--vertical {
       > .zdy-menu-item--selected:not(.zdy-menu-item--danger),
       > .zdy-menu-submenu > .zdy-menu-submenu-title--selected {
+        background-color: transparent;
+
+        &:hover {
+          background-color: transparent;
+        }
+      }
+    }
+
+    &.zdy-menu--inline {
+      .zdy-menu-item--selected:not(.zdy-menu-item--danger),
+      .zdy-menu-submenu-title--selected {
         background-color: transparent;
 
         &:hover {

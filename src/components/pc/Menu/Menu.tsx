@@ -93,6 +93,12 @@ const SubMenu: React.FC<SubMenuProps> = ({
     inlineCollapsed
   } = useMenuContext();
 
+  // inline 展开时选中样式只落在实际选中项上，避免上级标题同时高亮；
+  // 子菜单收起或折叠形态下，用上级标题提示当前有选中项。
+  const isTitleSelected =
+    hasSelectedChild(children) &&
+    (mode !== 'inline' || inlineCollapsed || !isOpen(itemKey));
+
   const handleTitleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (disabled) return;
@@ -196,7 +202,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
           className={classNames(
             'zdy-menu-submenu-title',
             'zdy-menu-submenu-title--inline-collapsed',
-            { 'zdy-menu-submenu-title--selected': hasSelectedChild(children) }
+            { 'zdy-menu-submenu-title--selected': isTitleSelected }
           )}
           onClick={handleTitleClick}
         >
@@ -225,7 +231,7 @@ const SubMenu: React.FC<SubMenuProps> = ({
         className={classNames(
           'zdy-menu-submenu-title',
           `zdy-menu-submenu-title--${mode}`,
-          { 'zdy-menu-submenu-title--selected': hasSelectedChild(children) }
+          { 'zdy-menu-submenu-title--selected': isTitleSelected }
         )}
         onClick={handleTitleClick}
       >
@@ -294,17 +300,41 @@ const Menu: React.FC<MenuProps> & {
 
     const update = () => {
       let target: HTMLElement | null = null;
-      for (const child of Array.from(root.children)) {
-        if (!(child instanceof HTMLElement)) continue;
-        if (child.classList.contains('zdy-menu-item--selected')) {
-          target = child;
-          break;
-        }
-        if (child.classList.contains('zdy-menu-submenu')) {
-          const title = child.querySelector<HTMLElement>('.zdy-menu-submenu-title--selected');
-          if (title) {
-            target = title;
+
+      // inline 展开时指示块跟随实际选中项（可能位于二级菜单中），而不是上级标题
+      if (mode === 'inline' && !inlineCollapsed) {
+        const isVisible = (el: HTMLElement) => {
+          let node: HTMLElement | null = el;
+          while (node && node !== root) {
+            if (
+              node.classList.contains('zdy-menu-sub') &&
+              !node.classList.contains('zdy-menu-sub--open')
+            ) {
+              return false;
+            }
+            node = node.parentElement;
+          }
+          return true;
+        };
+        target =
+          Array.from(root.querySelectorAll<HTMLElement>('.zdy-menu-item--selected')).find(
+            isVisible
+          ) ?? null;
+      }
+
+      if (!target) {
+        for (const child of Array.from(root.children)) {
+          if (!(child instanceof HTMLElement)) continue;
+          if (child.classList.contains('zdy-menu-item--selected')) {
+            target = child;
             break;
+          }
+          if (child.classList.contains('zdy-menu-submenu')) {
+            const title = child.querySelector<HTMLElement>('.zdy-menu-submenu-title--selected');
+            if (title) {
+              target = title;
+              break;
+            }
           }
         }
       }
