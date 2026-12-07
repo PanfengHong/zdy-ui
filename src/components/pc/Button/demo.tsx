@@ -50,11 +50,19 @@ const buttonDemo: DemoConfig = {
     },
     {
       title: '按钮形状',
-      code: `<Button type="primary" shape="round">Round</Button>\n<Button type="primary" shape="circle">Circle</Button>\n`,
+      code: `<Button type="primary" shape="round">Button</Button>\n<Button type="primary" shape="circle" aria-label="搜索">\n  <Icon type="search" />\n</Button>`,
       render: (
         <div className="button-group">
-          <Button type="primary" shape="round">Round</Button>
-          <Button type="primary" shape="circle">Circle</Button>
+          <div className="button-shape-item">
+            <Button type="primary" shape="round">Button</Button>
+            <span className="button-shape-label">round</span>
+          </div>
+          <div className="button-shape-item">
+            <Button type="primary" shape="circle" aria-label="搜索">
+              <Icon type="search" />
+            </Button>
+            <span className="button-shape-label">circle</span>
+          </div>
         </div>
       ),
     },
