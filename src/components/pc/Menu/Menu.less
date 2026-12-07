@@ -50,6 +50,12 @@
         width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
         opacity 0.2s ease;
     }
+
+    // 折叠/展开过程中取消过渡，逐帧跟随 Menu 宽度变化
+    &--no-transition,
+    &--no-transition.zdy-menu-ink--horizontal {
+      transition: none;
+    }
   }
 
   // ======== Item ========
@@ -284,7 +290,20 @@
       border-radius: @border-radius-sm;
       box-shadow: @box-shadow;
       z-index: @z-index-dropdown;
-      padding-left: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-8px);
+      transition: all 0.2s ease;
+
+      .zdy-menu-submenu:hover > & {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+      }
+
+      .zdy-menu-item {
+        height: 36px;
+      }
     }
   }
 
@@ -425,6 +444,12 @@
       padding: 0;
       width: 48px;
       margin: 2px auto;
+    }
+
+    // 子菜单标题图标与普通菜单项图标保持一致，避免折叠时错位
+    .zdy-menu-submenu-title .zdy-menu-item-icon {
+      margin-right: 0;
+      font-size: 18px;
     }
 
     .zdy-menu-item-label,

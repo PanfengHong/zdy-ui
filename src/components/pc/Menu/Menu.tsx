@@ -83,15 +83,15 @@ const SubMenu: React.FC<SubMenuProps> = ({
   style,
   children
 }) => {
+  const menuContext = useMenuContext();
   const {
     mode,
     theme,
     isOpen,
     hasSelectedChild,
-    onSelect,
     toggleOpenKey,
     inlineCollapsed
-  } = useMenuContext();
+  } = menuContext;
 
   // inline 展开时选中样式只落在实际选中项上，避免上级标题同时高亮；
   // 子菜单收起或折叠形态下，用上级标题提示当前有选中项。
@@ -102,33 +102,13 @@ const SubMenu: React.FC<SubMenuProps> = ({
   const handleTitleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (disabled) return;
-    if (mode === 'inline') {
+    // 折叠态下子菜单以悬浮层展示，点击标题不再切换展开状态
+    if (mode === 'inline' && !inlineCollapsed) {
       toggleOpenKey(itemKey);
     }
   };
 
-  const handleItemSelect = (key: string) => {
-    onSelect(key);
-  };
-
   const renderChildren = () => {
-    if (inlineCollapsed && mode === 'inline') {
-      if (!isOpen(itemKey)) return null;
-      return (
-        <ul className="zdy-menu-sub zdy-menu-sub--inline zdy-menu-sub--collapsed">
-          {React.Children.map(children, child => {
-            if (!React.isValidElement(child)) return null;
-            if (child.type === MenuItem) {
-              return React.cloneElement(child as React.ReactElement<MenuItemProps>, {
-                onClick: () => handleItemSelect((child.props as MenuItemProps).itemKey)
-              });
-            }
-            return null;
-          })}
-        </ul>
-      );
-    }
-
     if (mode === 'inline') {
       return (
         <ul
@@ -208,7 +188,15 @@ const SubMenu: React.FC<SubMenuProps> = ({
         >
           {icon && <span className="zdy-menu-item-icon">{icon}</span>}
         </div>
-        {renderChildren()}
+        {/* 折叠态悬浮层：覆盖 inlineCollapsed，使子项正常显示图标与文字 */}
+        <ul className="zdy-menu-sub zdy-menu-sub--collapsed">
+          <MenuContext.Provider value={{ ...menuContext, inlineCollapsed: false }}>
+            {React.Children.map(children, child => {
+              if (!React.isValidElement(child)) return null;
+              return React.cloneElement(child as React.ReactElement<MenuItemProps | SubMenuProps>);
+            })}
+          </MenuContext.Provider>
+        </ul>
       </li>
     );
   }
@@ -292,6 +280,18 @@ const Menu: React.FC<MenuProps> & {
     width: number;
     height: number;
   } | null>(null);
+
+  // 折叠/展开过程中禁用指示块过渡，让它逐帧跟随 Menu 宽度变化，避免与整体动效不同步
+  const [inkTransitionEnabled, setInkTransitionEnabled] = useState(true);
+  const prevCollapsedRef = useRef(inlineCollapsed);
+
+  useLayoutEffect(() => {
+    if (prevCollapsedRef.current === inlineCollapsed) return;
+    prevCollapsedRef.current = inlineCollapsed;
+    setInkTransitionEnabled(false);
+    const timer = window.setTimeout(() => setInkTransitionEnabled(true), 300);
+    return () => window.clearTimeout(timer);
+  }, [inlineCollapsed]);
 
   // 参考 Tabs 的滑动指示块：测量顶层选中项，切换选中项时平滑过渡
   useLayoutEffect(() => {
@@ -410,7 +410,8 @@ const Menu: React.FC<MenuProps> & {
         <li
           aria-hidden="true"
           className={classNames('zdy-menu-ink', `zdy-menu-ink--${mode}`, {
-            'zdy-menu-ink--ready': inkStyle !== null
+            'zdy-menu-ink--ready': inkStyle !== null,
+            'zdy-menu-ink--no-transition': !inkTransitionEnabled
           })}
           style={
             inkStyle
