@@ -58,7 +58,6 @@
 
     .zdy-steps-item-content {
       display: inline-block;
-      margin-left: 8px;
       vertical-align: top;
     }
 
@@ -71,6 +70,11 @@
       height: 1px;
       transition: background-color 0.3s ease;
       pointer-events: none;
+    }
+
+    // 小尺寸时连接线与小图标垂直居中
+    &.zdy-steps--small .zdy-steps-item-tail {
+      top: calc((@steps-icon-size-sm - 1px) / 2);
     }
   }
 
@@ -206,11 +210,8 @@
       }
     }
 
-    &--finish + .zdy-steps-item--finish,
-    &--finish + .zdy-steps-item--process,
-    &--finish + .zdy-steps-item--wait,
-    &--process + .zdy-steps-item--finish,
-    &--process + .zdy-steps-item--process {
+    // ======== 连接线高亮：仅已完成的步骤之后（即当前激活节点之前）的连线高亮 ========
+    &--finish {
       .zdy-steps-item-tail {
         background-color: @steps-color-finish;
       }
@@ -290,6 +291,7 @@
   &--navigation {
     .zdy-steps-item {
       flex: 1;
+      position: relative;
       text-align: center;
       cursor: pointer;
       padding: 8px 0;
@@ -302,27 +304,22 @@
         margin-left: 8px;
       }
 
+      // 导航模式不使用贯穿内容的连线，改为右侧分隔箭头
       &-tail {
+        display: none;
+      }
+
+      &:not(:last-child)::after {
+        content: '';
         position: absolute;
         top: 50%;
-        left: 0;
-        right: -50%;
-        transform: translateY(-50%);
-        height: 1px;
+        right: 8px;
+        width: 8px;
+        height: 8px;
+        border-top: 1px solid @border-color-split;
+        border-right: 1px solid @border-color-split;
+        transform: translateY(-50%) rotate(45deg);
         pointer-events: none;
-
-        &::after {
-          content: '';
-          position: absolute;
-          top: 0;
-          right: 0;
-          width: 0;
-          height: 0;
-          border-left: 6px solid @border-color-split;
-          border-top: 4px solid transparent;
-          border-bottom: 4px solid transparent;
-          transform: translateY(-50%);
-        }
       }
 
       &:last-child .zdy-steps-item-tail {
