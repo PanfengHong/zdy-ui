@@ -41,7 +41,7 @@ const getMonthDates = (viewDate: Date): Date[] => {
 const Calendar: React.FC<CalendarProps> = ({
   value: controlledValue,
   defaultValue,
-  mode: controlledMode = 'month',
+  mode: controlledMode,
   fullscreen = true,
   disabledDate,
   dateCellRender,
@@ -55,17 +55,18 @@ const Calendar: React.FC<CalendarProps> = ({
 }) => {
   const today = new Date();
   const [internalValue, setInternalValue] = useState(defaultValue ?? today);
-  const [internalMode, setInternalMode] = useState<CalendarMode>(controlledMode);
+  const [internalMode, setInternalMode] = useState<CalendarMode>(controlledMode ?? 'month');
   const [viewDate, setViewDate] = useState(defaultValue ?? today);
 
   const selectedDate = controlledValue ?? internalValue;
+  const isModeControlled = controlledMode !== undefined;
   const mode = controlledMode ?? internalMode;
 
   // 日期导航
   const goPrev = useCallback(() => {
     const newDate = mode === 'month'
       ? new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1)
-      : new Date(viewDate.getFullYear() - 1, 0, 1);
+      : new Date(viewDate.getFullYear() - 1, viewDate.getMonth(), 1);
     setViewDate(newDate);
     onPanelChange?.(newDate, mode);
   }, [viewDate, mode, onPanelChange]);
@@ -73,7 +74,7 @@ const Calendar: React.FC<CalendarProps> = ({
   const goNext = useCallback(() => {
     const newDate = mode === 'month'
       ? new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1)
-      : new Date(viewDate.getFullYear() + 1, 0, 1);
+      : new Date(viewDate.getFullYear() + 1, viewDate.getMonth(), 1);
     setViewDate(newDate);
     onPanelChange?.(newDate, mode);
   }, [viewDate, mode, onPanelChange]);
@@ -89,13 +90,14 @@ const Calendar: React.FC<CalendarProps> = ({
     onPanelChange?.(now, mode);
   }, [controlledValue, mode, onChange, onSelect, onPanelChange]);
 
-  // 模式切换
+  // 模式切换（受控时由 onPanelChange 驱动）
   const handleModeChange = useCallback((newMode: CalendarMode) => {
-    if (controlledMode === undefined) {
+    if (newMode === mode) return;
+    if (!isModeControlled) {
       setInternalMode(newMode);
     }
     onPanelChange?.(viewDate, newMode);
-  }, [controlledMode, viewDate, onPanelChange]);
+  }, [isModeControlled, mode, viewDate, onPanelChange]);
 
   // 日期选择
   const handleDateSelect = useCallback((date: Date) => {
@@ -116,11 +118,11 @@ const Calendar: React.FC<CalendarProps> = ({
   const handleMonthSelect = useCallback((month: number) => {
     const newDate = new Date(viewDate.getFullYear(), month, 1);
     setViewDate(newDate);
-    if (controlledMode === undefined) {
+    if (!isModeControlled) {
       setInternalMode('month');
     }
     onPanelChange?.(newDate, 'month');
-  }, [viewDate, controlledMode, onPanelChange]);
+  }, [viewDate, isModeControlled, onPanelChange]);
 
   const monthDates = useMemo(() => getMonthDates(viewDate), [viewDate]);
 
@@ -146,7 +148,14 @@ const Calendar: React.FC<CalendarProps> = ({
             <button className="zdy-calendar-btn" onClick={goPrev} title="上一个">
               <Icon type="chevron-left" size={16} />
             </button>
-            <span className="zdy-calendar-header-title">{headerTitle}</span>
+            <button
+              type="button"
+              className="zdy-calendar-header-title"
+              onClick={() => handleModeChange(mode === 'month' ? 'year' : 'month')}
+              title={mode === 'month' ? '切换到年视图' : '切换到月视图'}
+            >
+              {headerTitle}
+            </button>
             <button className="zdy-calendar-btn" onClick={goNext} title="下一个">
               <Icon type="chevron-right" size={16} />
             </button>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import Calendar from './Calendar';
+import type { CalendarMode } from './types';
 
 const formatDate = (date: Date | null): string => {
   if (!date) return '未选择';
@@ -34,6 +35,20 @@ const ControlledCalendarDemo = () => {
         value={controlledDate}
         onChange={(d) => setControlledDate(d)}
       />
+    </>
+  );
+};
+
+const YearModeDemo = () => {
+  const [mode, setMode] = useState<CalendarMode>('year');
+
+  return (
+    <>
+      <div style={{ marginBottom: 12 }}>
+        <span>当前面板：</span>
+        <strong style={{ color: '#1890ff' }}>{mode === 'year' ? '年视图' : '月视图'}</strong>
+      </div>
+      <Calendar mode={mode} onPanelChange={(_, nextMode) => setMode(nextMode)} />
     </>
   );
 };
@@ -83,9 +98,9 @@ const calendarDemo: DemoConfig = {
       ),
     },
     {
-      title: '年视图',
-      code: `<Calendar mode="year" />`,
-      render: <Calendar mode="year" />,
+      title: '年月视图切换',
+      code: `const [mode, setMode] = useState<CalendarMode>('year');\n\n<Calendar\n  mode={mode}\n  onPanelChange={(_, nextMode) => setMode(nextMode)}\n/>`,
+      render: <YearModeDemo />,
     },
   ],
   api: [

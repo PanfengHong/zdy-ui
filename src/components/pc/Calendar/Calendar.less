@@ -32,6 +32,16 @@
       color: @text-color;
       min-width: 120px;
       text-align: center;
+      padding: 0;
+      border: none;
+      background-color: transparent;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: @primary-color;
+      }
     }
   }
 
@@ -178,6 +188,7 @@
 
       &.zdy-calendar-date-cell--today {
         .zdy-calendar-date-value {
+          color: #fff;
           background-color: darken(@primary-color, 5%);
         }
       }
@@ -239,7 +250,7 @@
       }
     }
 
-    &--current {
+    &--current:not(.zdy-calendar-month-cell--selected) {
       border-color: @primary-color;
 
       .zdy-calendar-month-value {
@@ -275,6 +286,32 @@
     max-width: 350px;
     border: 1px solid @border-color;
     overflow: hidden;
+
+    // 空间较小：头部允许换行，按钮与标题不再被裁剪
+    .zdy-calendar-header {
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 8px 12px;
+    }
+
+    .zdy-calendar-header-left,
+    .zdy-calendar-header-right {
+      flex: 0 0 auto;
+    }
+
+    .zdy-calendar-header-right {
+      margin-left: auto;
+    }
+
+    .zdy-calendar-header-title {
+      min-width: 88px;
+      font-size: 14px;
+    }
+
+    .zdy-calendar-today-btn,
+    .zdy-calendar-mode-btn {
+      padding: 0 8px;
+    }
 
     .zdy-calendar-date-cell {
       min-height: 44px;
