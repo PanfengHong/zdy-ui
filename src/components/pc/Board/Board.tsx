@@ -7,6 +7,7 @@ import type {
   BoardPriority,
 } from './types';
 import Icon from '../Icon/Icon';
+import Button from '../Button';
 
 import './Board.less';
 
@@ -450,31 +451,33 @@ const Board: React.FC<BoardProps> = ({
                   }}
                 />
                 <div className="zdy-board-add-card-actions">
-                  <button
-                    className="zdy-board-btn zdy-board-btn--primary"
+                  <Button
+                    type="primary"
+                    size="small"
                     onClick={() => handleAddCard(column.id)}
                   >
                     添加
-                  </button>
-                  <button
-                    className="zdy-board-btn"
+                  </Button>
+                  <Button
+                    size="small"
                     onClick={() => {
                       setAddingCardColumnId(null);
                       setNewCardTitle('');
                     }}
                   >
                     取消
-                  </button>
+                  </Button>
                 </div>
               </div>
             ) : showAddCard ? (
-              <button
+              <Button
                 className="zdy-board-add-card-trigger"
+                size="small"
+                prefix={<Icon type="add" size={12} color="#999" />}
                 onClick={() => setAddingCardColumnId(column.id)}
               >
-                <Icon type="add" size={12} color="#999" />
-                <span>添加卡片</span>
-              </button>
+                添加卡片
+              </Button>
             ) : null}
           </div>
         </div>
@@ -527,31 +530,32 @@ const Board: React.FC<BoardProps> = ({
                 }}
               />
               <div className="zdy-board-add-column-actions">
-                <button
-                  className="zdy-board-btn zdy-board-btn--primary"
+                <Button
+                  type="primary"
+                  size="small"
                   onClick={handleAddColumn}
                 >
                   添加列
-                </button>
-                <button
-                  className="zdy-board-btn"
+                </Button>
+                <Button
+                  size="small"
                   onClick={() => {
                     setAddingColumn(false);
                     setNewColumnTitle('');
                   }}
                 >
                   取消
-                </button>
+                </Button>
               </div>
             </div>
           ) : (
-            <button
+            <Button
               className="zdy-board-add-column-trigger"
+              prefix={<Icon type="add" size={14} color="#999" />}
               onClick={() => setAddingColumn(true)}
             >
-              <Icon type="add" size={14} color="#999" />
-              <span>添加列</span>
-            </button>
+              添加列
+            </Button>
           )}
         </div>
       )}
