@@ -204,6 +204,7 @@ export const mobileMenuGroups: MenuGroup[] = [
     items: [
       { id: 'm-input', label: 'MInput 输入框', icon: '📝', type: 'component', component: 'MInput', path: '/components/MInput?platform=mobile' },
       { id: 'm-inputnumber', label: 'MInputNumber 数字输入框', icon: '🔢', type: 'component', component: 'MInputNumber', path: '/components/MInputNumber?platform=mobile' },
+      { id: 'm-number-keyboard', label: 'MNumberKeyboard 数字键盘', icon: '⌨️', type: 'component', component: 'MNumberKeyboard', path: '/components/MNumberKeyboard?platform=mobile' },
       { id: 'm-signature', label: 'MSignature 签名', icon: '✍️', type: 'component', component: 'MSignature', path: '/components/MSignature?platform=mobile' },
       { id: 'm-search-bar', label: 'MSearchBar 搜索框', icon: '🔍', type: 'component', component: 'MSearchBar', path: '/components/MSearchBar?platform=mobile' },
       { id: 'm-textarea', label: 'MTextarea 文本域', icon: '📄', type: 'component', component: 'MTextarea', path: '/components/MTextarea?platform=mobile' },

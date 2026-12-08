@@ -1,0 +1,229 @@
+@import '../../../styles/variables.less';
+
+.zdy-mobile-number-keyboard-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  // 内联模式：铺满最近的定位父级，用于手机预览等受限容器
+  &--inline {
+    position: absolute;
+  }
+}
+
+.zdy-mobile-number-keyboard-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(15, 23, 42, 0.45);
+  animation: zdy-mobile-number-keyboard-fade-in 0.22s ease;
+}
+
+.zdy-mobile-number-keyboard {
+  position: relative;
+  padding: 4px 8px calc(8px + env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  background: #eef1f6;
+  box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.12);
+  animation: zdy-mobile-number-keyboard-slide-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zdy-mobile-number-keyboard-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 36px;
+}
+
+.zdy-mobile-number-keyboard-title {
+  overflow: hidden;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.zdy-mobile-number-keyboard-close {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: @text-color-secondary;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: rgba(15, 23, 42, 0.08);
+  }
+}
+
+.zdy-mobile-number-keyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, 52px);
+  gap: 8px;
+
+  &--with-confirm {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 1.15fr;
+  }
+}
+
+.zdy-mobile-number-keyboard-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: var(--zdy-bg-container);
+  color: @text-color;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+  transition: background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+
+  &:hover {
+    background: #f7f9fc;
+  }
+
+  &:active {
+    background: #e2e8f0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid @primary-color;
+    outline-offset: -2px;
+  }
+
+  &--function {
+    background: #e3e8ef;
+    box-shadow: none;
+
+    &:hover {
+      background: #d9e0e9;
+    }
+
+    &:active {
+      background: #cdd6e1;
+    }
+  }
+
+  &--placeholder {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.zdy-mobile-number-keyboard-backspace {
+  display: block;
+}
+
+.zdy-mobile-number-keyboard-confirm {
+  grid-column: 4;
+  grid-row: 1 / span 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: @primary-color;
+  color: var(--zdy-color-white);
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: lighten(@primary-color, 8%);
+  }
+
+  &:active {
+    background: darken(@primary-color, 8%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid @primary-color;
+    outline-offset: 2px;
+  }
+}
+
+// 退出动画
+.zdy-mobile-number-keyboard-root--closing {
+  .zdy-mobile-number-keyboard-mask {
+    animation: zdy-mobile-number-keyboard-fade-out 0.22s ease forwards;
+  }
+
+  .zdy-mobile-number-keyboard {
+    animation: zdy-mobile-number-keyboard-slide-down 0.22s ease forwards;
+  }
+}
+
+@keyframes zdy-mobile-number-keyboard-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zdy-mobile-number-keyboard-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zdy-mobile-number-keyboard-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes zdy-mobile-number-keyboard-slide-down {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
