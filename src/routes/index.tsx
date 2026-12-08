@@ -6,6 +6,7 @@ import { menuGroups, designMenuGroups, mobileMenuGroups } from './menuConfig';
 import type { MenuGroup } from './menuConfig';
 import PlatformSwitch from '../pages/Components/PlatformSwitch/PlatformSwitch';
 import ComponentDemoPage from '../pages/Components/Demo/Demo';
+import { prefetchDemoConfig } from '../pages/Components/Demo/demoCache';
 import { getAdminUser } from '../pages/Admin/auth';
 
 // 页面按路由懒加载，避免任意页面一次性加载整站组件与示例
@@ -171,6 +172,16 @@ const Sidebar = ({
                   className={({ isActive }) =>
                     `nav-item ${isActive ? 'active' : ''}`
                   }
+                  onMouseEnter={() => {
+                    if (item.type === 'component' && item.component) {
+                      prefetchDemoConfig(item.component, platform === 'mobile');
+                    }
+                  }}
+                  onFocus={() => {
+                    if (item.type === 'component' && item.component) {
+                      prefetchDemoConfig(item.component, platform === 'mobile');
+                    }
+                  }}
                 >
                   <span className="nav-label">{item.label}</span>
                 </NavLink>

@@ -10,6 +10,11 @@ import DocsContent from '../DocsContent/DocsContent';
 import { highlightCode } from '../highlightCode';
 import IPhoneFrame from '../IPhoneFrame/IPhoneFrame';
 import type { DemoConfig } from './types';
+import {
+  getCachedDemoConfig,
+  getDemoCacheKey,
+  setCachedDemoConfig
+} from './demoCache';
 import '../codeBlock.css';
 import './Demo.css';
 
@@ -22,14 +27,29 @@ interface DemoPageContentProps {
 const DemoPageContent = ({ item, isMobile }: DemoPageContentProps) => {
   const name = item.component || '';
   const loader = isMobile ? mobileDemoLoaders[name] : pcDemoLoaders[name];
-  const [config, setConfig] = useState<DemoConfig | null | undefined>(undefined);
+  const cacheKey = getDemoCacheKey(name, isMobile);
+  const [config, setConfig] = useState<DemoConfig | null | undefined>(() =>
+    getCachedDemoConfig(name, isMobile)
+  );
 
   useEffect(() => {
-    if (!loader) return;
+    if (!loader) {
+      setConfig(null);
+      return;
+    }
+
+    const cached = getCachedDemoConfig(name, isMobile);
+    if (cached) {
+      setConfig(cached);
+      return;
+    }
+
     let cancelled = false;
+    setConfig(undefined);
 
     loader()
       .then(loaded => {
+        setCachedDemoConfig(name, isMobile, loaded);
         if (!cancelled) setConfig(loaded);
       })
       .catch(() => {
@@ -39,7 +59,7 @@ const DemoPageContent = ({ item, isMobile }: DemoPageContentProps) => {
     return () => {
       cancelled = true;
     };
-  }, [loader]);
+  }, [cacheKey, loader, name, isMobile]);
 
   const isLoading = Boolean(loader) && config === undefined;
   const [englishName, chineseName = ''] = item.label.split(' ');

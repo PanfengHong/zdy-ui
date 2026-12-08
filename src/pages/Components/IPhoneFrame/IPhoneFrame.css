@@ -1,9 +1,12 @@
 .iphone-frame {
   position: relative;
   display: flex;
+  flex: none;
   flex-direction: column;
   height: clamp(584px, calc(100vh - 196px), 784px);
   width: auto;
+  /* 避免演示内容的最小宽度撑宽机身，保证各组件预览尺寸一致 */
+  min-width: 0;
   max-width: 100%;
   aspect-ratio: 400 / 784;
   padding: 12px;
@@ -72,6 +75,7 @@
 
 .iphone-content {
   flex: 1;
+  min-width: 0;
   padding: 10px 20px 36px;
   background: #f6f8fc;
   overflow-y: auto;
