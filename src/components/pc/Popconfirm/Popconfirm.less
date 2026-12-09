@@ -1,0 +1,49 @@
+@import '../../../styles/variables.less';
+
+.zdy-popconfirm {
+  min-width: 180px;
+
+  &-body {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  &-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    color: @warning-color;
+  }
+
+  &-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &-title {
+    color: @text-color;
+    font-size: @pc-font-size-base;
+    font-weight: 500;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  &-description {
+    margin-top: 4px;
+    color: @text-color-secondary;
+    font-size: @pc-font-size-small;
+    font-weight: 400;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  &-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+  }
+}

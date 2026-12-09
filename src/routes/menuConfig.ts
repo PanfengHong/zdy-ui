@@ -103,6 +103,7 @@ export const menuGroups: MenuGroup[] = [
       { id: 'empty', label: 'Empty 空状态', icon: '📭', type: 'component', component: 'Empty', path: '/components/Empty', thumbnail: 'empty' },
       { id: 'image', label: 'Image 图片', icon: '🖼️', type: 'component', component: 'Image', path: '/components/Image', thumbnail: 'image' },
       { id: 'popover', label: 'Popover 气泡', icon: '💭', type: 'component', component: 'Popover', path: '/components/Popover', thumbnail: 'popover' },
+      { id: 'popconfirm', label: 'Popconfirm 气泡确认框', icon: '❓', type: 'component', component: 'Popconfirm', path: '/components/Popconfirm' },
       { id: 'tooltip', label: 'Tooltip 文字提示', icon: '💡', type: 'component', component: 'Tooltip', path: '/components/Tooltip' },
       { id: 'dropdown', label: 'Dropdown 下拉菜单', icon: '🔽', type: 'component', component: 'Dropdown', path: '/components/Dropdown' },
       { id: 'collapse', label: 'Collapse 折叠面板', icon: '📁', type: 'component', component: 'Collapse', path: '/components/Collapse', thumbnail: 'collapse' },
