@@ -12,7 +12,7 @@ const themeCode = `/* 1. 覆盖基础语义层，组件会自动跟随 */
 
 /* 2. 深色下按需覆盖固定的语义色 */
 :root {
-  --zdy-color-primary-light: rgba(24, 144, 255, 0.18);
+  --zdy-color-primary-light: rgba(51, 112, 255, 0.18);
   --zdy-bg-hover: #1e293b;
 }`;
 

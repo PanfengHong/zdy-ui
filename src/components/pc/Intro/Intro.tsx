@@ -109,7 +109,7 @@ const Intro: React.FC<IntroProps> = ({
   padding = 4,
   borderRadius = 4,
   scrollIntoView = true,
-  highlightColor = '#1890ff',
+  highlightColor = '#3370ff',
   zIndex = 1100,
   onOpenChange,
   onCurrentChange,

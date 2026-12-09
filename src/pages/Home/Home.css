@@ -30,7 +30,7 @@
   transform: translateX(-50%);
   width: 760px;
   height: 560px;
-  background: radial-gradient(circle, rgba(24, 144, 255, 0.16) 0%, rgba(24, 144, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(51, 112, 255, 0.16) 0%, rgba(51, 112, 255, 0) 70%);
 }
 
 .home-hero-deco-2 {
@@ -46,8 +46,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(24, 144, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(24, 144, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(51, 112, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 112, 255, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 100%);
@@ -62,7 +62,7 @@
 
 .home-hero-badge {
   margin: 0 0 28px;
-  box-shadow: 0 2px 12px rgba(24, 144, 255, 0.10);
+  box-shadow: 0 2px 12px rgba(51, 112, 255, 0.10);
 }
 
 .home-hero-title {
@@ -75,11 +75,11 @@
 }
 
 .home-hero-title .highlight {
-  background: linear-gradient(100deg, #1890ff 10%, #36cfc9 90%);
+  background: linear-gradient(100deg, #3370ff 10%, #36cfc9 90%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: #1890ff;
+  color: #3370ff;
 }
 
 .home-hero-desc {
@@ -159,7 +159,7 @@
   height: 4px;
   margin: 14px auto 0;
   border-radius: 2px;
-  background: linear-gradient(90deg, #1890ff, #36cfc9);
+  background: linear-gradient(90deg, #3370ff, #36cfc9);
 }
 
 .home-section-subtitle {
@@ -310,7 +310,7 @@
 }
 
 .home-guide-card:hover {
-  border-color: rgba(24, 144, 255, 0.35);
+  border-color: rgba(51, 112, 255, 0.35);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
@@ -326,7 +326,7 @@
 
 .home-guide-card-header .zdy-icon {
   display: inline-flex;
-  color: #1890ff;
+  color: #3370ff;
 }
 
 .home-guide-card--usage {

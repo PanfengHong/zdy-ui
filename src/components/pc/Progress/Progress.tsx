@@ -8,10 +8,10 @@ import Icon from '../Icon/Icon';
 import './Progress.less';
 
 const statusColorMap: Record<string, string> = {
-  normal: '#1890ff',
+  normal: '#3370ff',
   success: '#52c41a',
   exception: '#f5222d',
-  active: '#1890ff'
+  active: '#3370ff'
 };
 
 const statusIconMap: Record<string, React.ReactNode> = {

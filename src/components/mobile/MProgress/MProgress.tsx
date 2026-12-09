@@ -5,8 +5,8 @@ import type { MProgressProps, MProgressStatus } from './types';
 import './MProgress.less';
 
 const statusColorMap: Record<MProgressStatus, string> = {
-  normal: '#1890ff',
-  active: '#1890ff',
+  normal: '#3370ff',
+  active: '#3370ff',
   success: '#52c41a',
   exception: '#f5222d'
 };

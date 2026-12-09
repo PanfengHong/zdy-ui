@@ -113,7 +113,7 @@ const MIntro = ({
   padding = 4,
   borderRadius = 8,
   scrollIntoView = true,
-  highlightColor = '#1890ff',
+  highlightColor = '#3370ff',
   zIndex = 1100,
   onOpenChange,
   onCurrentChange,

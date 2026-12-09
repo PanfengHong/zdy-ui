@@ -56,13 +56,13 @@ const TokenTable = ({ rows }: { rows: TokenRow[] }) => (
 );
 
 const brandTokens: TokenRow[] = [
-  { name: '--zdy-color-primary', value: '#1890ff', alias: '@primary-color', swatch: '#1890ff', note: '组件中高频使用，约 39 处' },
-  { name: '--zdy-color-primary-hover', value: '#40a9ff', alias: '@primary-color-hover', swatch: '#40a9ff' },
-  { name: '--zdy-color-primary-active', value: '#096dd9', alias: '@primary-color-active', swatch: '#096dd9' },
-  { name: '--zdy-color-primary-light', value: '#e6f7ff', alias: '@primary-color-light', swatch: '#e6f7ff', note: 'variables.less 有两处定义，后者 var() 生效' },
-  { name: '--zdy-color-primary-bg-hover', value: '#f0f5ff', swatch: '#f0f5ff' },
-  { name: '--zdy-color-primary-bg-active', value: '#e0ebff', swatch: '#e0ebff' },
-  { name: '--zdy-color-link-active', value: '#0f5bc4', swatch: '#0f5bc4' },
+  { name: '--zdy-color-primary', value: '#3370ff', alias: '@primary-color', swatch: '#3370ff', note: '组件中高频使用，约 39 处' },
+  { name: '--zdy-color-primary-hover', value: '#4d82ff', alias: '@primary-color-hover', swatch: '#4d82ff' },
+  { name: '--zdy-color-primary-active', value: '#245bdb', alias: '@primary-color-active', swatch: '#245bdb' },
+  { name: '--zdy-color-primary-light', value: '#eef3ff', alias: '@primary-color-light', swatch: '#eef3ff', note: 'variables.less 有两处定义，后者 var() 生效' },
+  { name: '--zdy-color-primary-bg-hover', value: '#f3f6ff', swatch: '#f3f6ff' },
+  { name: '--zdy-color-primary-bg-active', value: '#e6edff', swatch: '#e6edff' },
+  { name: '--zdy-color-link-active', value: '#1f4fd8', swatch: '#1f4fd8' },
   { name: '--zdy-color-white', value: '#fff', swatch: '#fff', note: '用于反色文字与图标' },
 ];
 
@@ -73,7 +73,7 @@ const functionalTokens: TokenRow[] = [
   { name: '--zdy-color-warning-active', value: '#d48806', swatch: '#d48806' },
   { name: '--zdy-color-error', value: '#f5222d', alias: '@error-color', swatch: '#f5222d', note: '与 danger 是两个不同令牌' },
   { name: '--zdy-color-danger', value: '#ff4d4f', swatch: '#ff4d4f', note: 'Color 设计页展示的是此值' },
-  { name: '--zdy-color-info', value: '#1890ff', swatch: '#1890ff', note: '已定义，组件中暂未使用' },
+  { name: '--zdy-color-info', value: '#3370ff', swatch: '#3370ff', note: '已定义，组件中暂未使用' },
 ];
 
 const textTokens: TokenRow[] = [
@@ -106,8 +106,8 @@ const shadowTokens: TokenRow[] = [
   { name: '--zdy-shadow-sm', value: '0 1px 4px rgba(0, 0, 0, 0.06)', alias: '@shadow-sm' },
   { name: '--zdy-shadow-base', value: '0 2px 8px rgba(0, 0, 0, 0.15)', alias: '@box-shadow' },
   { name: '--zdy-shadow-md', value: '0 4px 12px rgba(0, 0, 0, 0.15)', alias: '@shadow-md', note: '与 Shadow 设计页多层阴影不同' },
-  { name: '--zdy-shadow-primary', value: '0 4px 12px rgba(24, 144, 255, 0.4)' },
-  { name: '--zdy-shadow-primary-sm', value: '0 2px 6px rgba(24, 144, 255, 0.3)' },
+  { name: '--zdy-shadow-primary', value: '0 4px 12px rgba(51, 112, 255, 0.4)' },
+  { name: '--zdy-shadow-primary-sm', value: '0 2px 6px rgba(51, 112, 255, 0.3)' },
   { name: '--zdy-shadow-success', value: '0 4px 12px rgba(82, 196, 26, 0.4)' },
   { name: '--zdy-shadow-warning', value: '0 4px 12px rgba(255, 152, 0, 0.4)' },
   { name: '--zdy-shadow-danger', value: '0 4px 12px rgba(245, 108, 108, 0.4)' },
@@ -148,8 +148,8 @@ const semanticRows: SemanticRow[] = [
   { name: '--font-weight-semibold', light: '600', dark: '600', mapsTo: '全局字重' },
   { name: '--font-weight-bold', light: '700', dark: '700', mapsTo: '全局字重' },
   { name: '--font-weight-extrabold', light: '800', dark: '800', mapsTo: '全局字重' },
-  { name: '--selected-bg', light: 'rgba(24, 144, 255, 0.06)', dark: 'rgba(24, 144, 255, 0.06)', mapsTo: '选中态背景' },
-  { name: '--selected-bg-hover', light: 'rgba(24, 144, 255, 0.1)', dark: 'rgba(24, 144, 255, 0.1)', mapsTo: '选中态 hover' },
+  { name: '--selected-bg', light: 'rgba(51, 112, 255, 0.06)', dark: 'rgba(51, 112, 255, 0.06)', mapsTo: '选中态背景' },
+  { name: '--selected-bg-hover', light: 'rgba(51, 112, 255, 0.1)', dark: 'rgba(51, 112, 255, 0.1)', mapsTo: '选中态 hover' },
 ];
 
 const semanticColumns: TableColumn[] = [

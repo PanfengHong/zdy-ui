@@ -163,7 +163,7 @@ const AdminUserListPage = () => {
           <Avatar
             size={34}
             text={record.name.slice(0, 1)}
-            style={{ background: record.status === 'active' ? '#1890ff' : '#bfbfbf' }}
+            style={{ background: record.status === 'active' ? '#3370ff' : '#bfbfbf' }}
           />
           <div className="admin-user-cell-main">
             <span className="admin-user-cell-name">{record.name}</span>

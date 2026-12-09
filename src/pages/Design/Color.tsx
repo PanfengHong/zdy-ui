@@ -1,10 +1,10 @@
 const DesignColorPage = () => {
   const primaryColors = [
-    { name: 'Primary', color: '#1890ff' },
+    { name: 'Primary', color: '#3370ff' },
     { name: 'Success', color: '#52c41a' },
     { name: 'Warning', color: '#faad14' },
     { name: 'Error', color: '#ff4d4f' },
-    { name: 'Info', color: '#1890ff' },
+    { name: 'Info', color: '#3370ff' },
   ];
 
   const neutralColors = [
@@ -17,23 +17,23 @@ const DesignColorPage = () => {
   ];
 
   const paletteColors = [
-    '#1890ff', '#40a9ff', '#69c0ff', '#91caff', '#bae0ff', '#e6f4ff', '#f0f5ff',
+    '#3370ff', '#6e96ff', '#9dbaff', '#c2d5ff', '#e0eaff', '#f0f4ff', '#f3f6ff',
     '#52c41a', '#73d13d', '#95de64', '#b7eb8f', '#d9f7be', '#f6ffed',
     '#faad14', '#ffc53d', '#ffd666', '#ffe58f', '#fff1b8', '#fffbe6',
     '#ff4d4f', '#ff7875', '#ffa39e', '#ffccc7', '#ffe2e0', '#fff1f0',
   ];
 
   const brandScale = [
-    { step: '1', color: '#e6f4ff' },
-    { step: '2', color: '#bae0ff' },
-    { step: '3', color: '#91caff' },
-    { step: '4', color: '#69c0ff' },
-    { step: '5', color: '#40a9ff' },
-    { step: '6', color: '#1890ff', base: true },
-    { step: '7', color: '#096dd9' },
-    { step: '8', color: '#0050b3' },
-    { step: '9', color: '#003a8c' },
-    { step: '10', color: '#002766' },
+    { step: '1', color: '#f0f4ff' },
+    { step: '2', color: '#e0eaff' },
+    { step: '3', color: '#c2d5ff' },
+    { step: '4', color: '#9dbaff' },
+    { step: '5', color: '#6e96ff' },
+    { step: '6', color: '#3370ff', base: true },
+    { step: '7', color: '#245bdb' },
+    { step: '8', color: '#1a47b8' },
+    { step: '9', color: '#123694' },
+    { step: '10', color: '#0b2870' },
   ];
 
   const semanticUsage = [
@@ -60,7 +60,7 @@ const DesignColorPage = () => {
     },
     {
       name: '信息 Info',
-      color: '#1890ff',
+      color: '#3370ff',
       scene: '中性说明、帮助提示、进行中的状态',
       avoid: '不与主操作按钮同时抢占视觉焦点',
       token: '--zdy-color-info',
@@ -73,7 +73,7 @@ const DesignColorPage = () => {
     { token: '--muted-foreground', light: '#666666', dark: '#94a3b8', note: '次级文本' },
     { token: '--border', light: '#e8e8e8', dark: '#334155', note: '边框与分割线' },
     { token: '--hover', light: '#f5f5f5', dark: '#1e293b', note: '悬停背景' },
-    { token: '--zdy-color-primary-light', light: '#e6f7ff', dark: 'rgba(24, 144, 255, 0.18)', note: '浅主色背景' },
+    { token: '--zdy-color-primary-light', light: '#eef3ff', dark: 'rgba(51, 112, 255, 0.18)', note: '浅主色背景' },
   ];
 
   return (

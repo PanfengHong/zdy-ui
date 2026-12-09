@@ -40,7 +40,7 @@ const DesignSpacingPage = () => {
               <div className="spacing-bar-container">
                 <div
                   className="spacing-bar"
-                  style={{ width: `${s.value * 4}px`, height: '12px', backgroundColor: '#1890ff', borderRadius: '2px' }}
+                  style={{ width: `${s.value * 4}px`, height: '12px', backgroundColor: '#3370ff', borderRadius: '2px' }}
                 ></div>
               </div>
               <code>{s.token}</code>

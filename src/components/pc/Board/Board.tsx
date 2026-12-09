@@ -368,7 +368,7 @@ const Board: React.FC<BoardProps> = ({
         <div className="zdy-board-column-header">
           <span
             className="zdy-board-column-color"
-            style={{ background: column.color || '#1890ff' }}
+            style={{ background: column.color || '#3370ff' }}
           />
           {isEditing ? (
             <input

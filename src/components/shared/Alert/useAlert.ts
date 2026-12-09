@@ -9,7 +9,7 @@ import type { AlertType } from '../../../types';
 // 四种语义状态对应的图标颜色，避免两端重复维护色值。
 export const ALERT_ICON_COLOR: Record<AlertType, string> = {
   success: '#52c41a',
-  info: '#1890ff',
+  info: '#3370ff',
   warning: '#faad14',
   error: '#f5222d'
 };

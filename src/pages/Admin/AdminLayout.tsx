@@ -135,7 +135,7 @@ const AdminLayout = () => {
               <Avatar
                 size={32}
                 text={(user?.displayName ?? 'A').slice(0, 1)}
-                style={{ background: '#1890ff' }}
+                style={{ background: '#3370ff' }}
               />
               <span className="admin-sider-user-meta">
                 <span className="admin-sider-user-name">{user?.displayName ?? '管理员'}</span>
