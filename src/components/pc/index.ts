@@ -12,6 +12,7 @@ export { default as Grid } from './Grid';
 export { default as Masonry } from './Masonry';
 export { default as Divider } from './Divider';
 export { default as Space } from './Space';
+export { default as Splitter } from './Splitter';
 
 // 反馈组件
 export { default as Dialog } from './Dialog';

@@ -70,6 +70,7 @@ export const menuGroups: MenuGroup[] = [
       { id: 'masonry', label: 'Masonry 瀑布流', icon: '🧱', type: 'component', component: 'Masonry', path: '/components/Masonry', thumbnail: 'masonry' },
       { id: 'divider', label: 'Divider 分割线', icon: '➖', type: 'component', component: 'Divider', path: '/components/Divider' },
       { id: 'space', label: 'Space 间距', icon: '↔️', type: 'component', component: 'Space', path: '/components/Space' },
+      { id: 'splitter', label: 'Splitter 面板分割', icon: '⬛', type: 'component', component: 'Splitter', path: '/components/Splitter' },
     ],
   },
   {
