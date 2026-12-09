@@ -145,6 +145,55 @@
   }
 }
 
+// ============ 范围选择端点切换 ============
+
+.zdy-mobile-datetimepicker-range-tabs {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 10px 16px 0;
+}
+
+.zdy-mobile-datetimepicker-range-tab {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid @border-color-split;
+  border-radius: @border-radius-base;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &--active {
+    border-color: @primary-color;
+    background: @primary-color-light;
+  }
+}
+
+.zdy-mobile-datetimepicker-range-tab-label {
+  color: @text-color-secondary;
+  font-size: @mobile-font-size-small;
+
+  .zdy-mobile-datetimepicker-range-tab--active & {
+    color: @primary-color;
+  }
+}
+
+.zdy-mobile-datetimepicker-range-tab-value {
+  overflow: hidden;
+  // 固定行高，避免中文「请选择」与数字日期因回退字体行高不同导致面板高度变化
+  line-height: 20px;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 // ============ 滚动选择模式 ============
 
 @picker-padding: 8px;

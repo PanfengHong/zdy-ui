@@ -1,5 +1,7 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
+import type { DateRange } from '../../../types';
 import DateTimePicker from './DateTimePicker';
 
 const fmt = (d: Date | null) => {
@@ -15,7 +17,7 @@ const BasicDemo = () => {
         <span>选中值：</span>
         <strong style={{ color: '#1890ff' }}>{fmt(value)}</strong>
       </div>
-      <DateTimePicker onChange={(v) => setValue(v)} />
+      <DateTimePicker onChange={(v) => setValue(Array.isArray(v) ? null : v)} />
     </>
   );
 };
@@ -28,7 +30,22 @@ const ControlledDemo = () => {
         <span>当前值：</span>
         <strong style={{ color: '#1890ff' }}>{fmt(controlled)}</strong>
       </div>
-      <DateTimePicker value={controlled} onChange={(v) => setControlled(v)} />
+      <DateTimePicker value={controlled} onChange={(v) => setControlled(Array.isArray(v) ? null : v)} />
+    </>
+  );
+};
+
+const RangeDemo = () => {
+  const [value, setValue] = useState<DateRange | null>(null);
+  return (
+    <>
+      <div style={{ marginBottom: 12 }}>
+        <span>选中范围：</span>
+        <strong style={{ color: '#1890ff' }}>
+          {value ? `${fmt(value[0])} ~ ${fmt(value[1])}` : '未选择'}
+        </strong>
+      </div>
+      <DateTimePicker range value={value} onChange={(v) => setValue(Array.isArray(v) ? v : null)} />
     </>
   );
 };
@@ -39,6 +56,12 @@ const dateTimePickerDemo: DemoConfig = {
       title: '基础用法',
       code: `<DateTimePicker onChange={(v) => setValue(v)} />`,
       render: <BasicDemo />,
+    },
+    {
+      title: '范围选择',
+      desc: '设置 range 后使用双月面板选择起止日期时间，可在底部分别调整开始与结束时间，点击确定提交。',
+      code: `const [range, setRange] = useState<[Date, Date] | null>(null);\n\n<DateTimePicker range value={range} onChange={(v) => setRange(Array.isArray(v) ? v : null)} />`,
+      render: <RangeDemo />,
     },
     {
       title: '受控用法',
@@ -121,17 +144,18 @@ const dateTimePickerDemo: DemoConfig = {
     },
   ],
   api: [
-    { prop: 'value', desc: '当前日期时间（受控）', type: 'Date | null', default: '-' },
-    { prop: 'defaultValue', desc: '默认日期时间', type: 'Date | null', default: 'null' },
+    { prop: 'range', desc: '是否为范围选择', type: 'boolean', default: 'false' },
+    { prop: 'value', desc: '当前日期时间或范围（受控）', type: 'Date | [Date, Date] | null', default: '-' },
+    { prop: 'defaultValue', desc: '默认日期时间或范围', type: 'Date | [Date, Date] | null', default: 'null' },
     { prop: 'format', desc: '展示格式（支持 YYYY MM DD HH mm ss）', type: 'string', default: "'YYYY-MM-DD HH:mm:ss'" },
-    { prop: 'placeholder', desc: '占位文本', type: 'string', default: "'请选择日期时间'" },
+    { prop: 'placeholder', desc: '占位文本，范围模式支持 [开始占位, 结束占位]', type: 'string | [string, string]', default: "'请选择日期时间'" },
     { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
     { prop: 'disabledDate', desc: '不可选择的日期', type: '(date: Date) => boolean', default: '-' },
     { prop: 'allowClear', desc: '是否允许清除', type: 'boolean', default: 'true' },
     { prop: 'size', desc: '尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
     { prop: 'showTime', desc: '是否显示时间选择面板', type: 'boolean', default: 'true' },
     { prop: 'presets', desc: '快捷日期时间选项，value 支持日期或返回日期的函数', type: '{ label: string; value: Date | (() => Date) }[]', default: '[]' },
-    { prop: 'onChange', desc: '日期时间变化回调', type: '(date: Date | null) => void', default: '-' },
+    { prop: 'onChange', desc: '日期时间或范围变化回调', type: '(value: Date | [Date, Date] | null) => void', default: '-' },
     { prop: 'onOpenChange', desc: '面板展开状态变化回调', type: '(open: boolean) => void', default: '-' },
   ],
 };

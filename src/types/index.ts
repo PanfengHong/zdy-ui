@@ -7,6 +7,9 @@ import type React from 'react';
 // 通用尺寸类型
 export type SizeType = 'small' | 'medium' | 'large';
 
+// 日期 / 时间选择器范围值
+export type { DateRange, DateRangeDraft, PickerPreset } from '../components/internal/Picker/types';
+
 // 通用 Props
 export interface BaseComponentProps {
   className?: string;

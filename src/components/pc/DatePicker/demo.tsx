@@ -1,5 +1,7 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
+import type { DateRange } from '../../../types';
 import DatePicker from './DatePicker';
 
 const fmt = (d: Date | null) => {
@@ -15,7 +17,7 @@ const BasicDemo = () => {
         <span>选中日期：</span>
         <strong style={{ color: '#1890ff' }}>{fmt(value)}</strong>
       </div>
-      <DatePicker onChange={(d) => setValue(d)} />
+      <DatePicker onChange={(v) => setValue(Array.isArray(v) ? null : v)} />
     </>
   );
 };
@@ -28,7 +30,22 @@ const ControlledDemo = () => {
         <span>当前日期：</span>
         <strong style={{ color: '#1890ff' }}>{fmt(controlled)}</strong>
       </div>
-      <DatePicker value={controlled} onChange={(d) => setControlled(d)} />
+      <DatePicker value={controlled} onChange={(v) => setControlled(Array.isArray(v) ? null : v)} />
+    </>
+  );
+};
+
+const RangeDemo = () => {
+  const [value, setValue] = useState<DateRange | null>(null);
+  return (
+    <>
+      <div style={{ marginBottom: 12 }}>
+        <span>选中范围：</span>
+        <strong style={{ color: '#1890ff' }}>
+          {value ? `${fmt(value[0])} ~ ${fmt(value[1])}` : '未选择'}
+        </strong>
+      </div>
+      <DatePicker range value={value} onChange={(v) => setValue(Array.isArray(v) ? v : null)} />
     </>
   );
 };
@@ -37,8 +54,14 @@ const datePickerDemo: DemoConfig = {
   demos: [
     {
       title: '基础用法',
-      code: `<DatePicker onChange={(d) => setValue(d)} />`,
+      code: `<DatePicker onChange={(v) => setValue(v)} />`,
       render: <BasicDemo />,
+    },
+    {
+      title: '范围选择',
+      desc: '设置 range 后使用双月面板选择起止日期，value / onChange 使用 [开始, 结束] 数组。',
+      code: `const [range, setRange] = useState<[Date, Date] | null>(null);\n\n<DatePicker range value={range} onChange={(v) => setRange(Array.isArray(v) ? v : null)} />`,
+      render: <RangeDemo />,
     },
     {
       title: '受控用法',
@@ -118,16 +141,17 @@ const datePickerDemo: DemoConfig = {
     },
   ],
   api: [
-    { prop: 'value', desc: '当前日期（受控）', type: 'Date | null', default: '-' },
-    { prop: 'defaultValue', desc: '默认日期', type: 'Date | null', default: 'null' },
+    { prop: 'range', desc: '是否为范围选择', type: 'boolean', default: 'false' },
+    { prop: 'value', desc: '当前日期或范围（受控）', type: 'Date | [Date, Date] | null', default: '-' },
+    { prop: 'defaultValue', desc: '默认日期或范围', type: 'Date | [Date, Date] | null', default: 'null' },
     { prop: 'format', desc: '展示格式（支持 YYYY MM DD）', type: 'string', default: "'YYYY-MM-DD'" },
-    { prop: 'placeholder', desc: '占位文本', type: 'string', default: "'请选择日期'" },
+    { prop: 'placeholder', desc: '占位文本，范围模式支持 [开始占位, 结束占位]', type: 'string | [string, string]', default: "'请选择日期'" },
     { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
     { prop: 'disabledDate', desc: '不可选择的日期', type: '(date: Date) => boolean', default: '-' },
     { prop: 'allowClear', desc: '是否允许清除', type: 'boolean', default: 'true' },
     { prop: 'size', desc: '尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
     { prop: 'presets', desc: '快捷日期选项，value 支持日期或返回日期的函数', type: '{ label: string; value: Date | (() => Date) }[]', default: '[]' },
-    { prop: 'onChange', desc: '日期变化回调', type: '(date: Date | null) => void', default: '-' },
+    { prop: 'onChange', desc: '日期或范围变化回调', type: '(value: Date | [Date, Date] | null) => void', default: '-' },
     { prop: 'onOpenChange', desc: '面板展开状态变化回调', type: '(open: boolean) => void', default: '-' },
   ],
 };

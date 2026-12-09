@@ -13,6 +13,7 @@ import { useBodyScrollLock } from '../../../hooks/useBodyScrollLock';
 import { useControllableState } from '../../../hooks/useControllableState';
 import { useEscapeKey } from '../../../hooks/useEscapeKey';
 import { formatDate, pad } from '../../../utils/picker-utils';
+import type { DateRange, DateRangeDraft } from '../../internal/Picker/types';
 import type { MDateTimePickerMode, MDateTimePickerProps } from './types';
 
 import './MDateTimePicker.less';
@@ -145,10 +146,11 @@ const findEnabledIndex = (options: PickerOption[], index: number) => {
 };
 
 const MDateTimePicker = ({
+  range = false,
   value,
   defaultValue = null,
   format,
-  placeholder = '请选择日期时间',
+  placeholder,
   disabled = false,
   disabledDate,
   showTime = true,
@@ -167,10 +169,13 @@ const MDateTimePicker = ({
   style
 }: MDateTimePickerProps) => {
   const activeFormat = format ?? (showTime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD');
-  const [currentValue, setCurrentValue] = useControllableState<Date | null>({
+  const [currentValue, setCurrentValue] = useControllableState<Date | DateRange | null>({
     value,
     defaultValue
   });
+  const currentDate: Date | null = Array.isArray(currentValue) ? null : currentValue;
+  const currentRange: DateRange | null = Array.isArray(currentValue) ? currentValue : null;
+
   const [activeMode] = useControllableState<MDateTimePickerMode>({
     value: mode,
     defaultValue: defaultMode,
@@ -183,8 +188,13 @@ const MDateTimePicker = ({
   });
 
   const [rendered, setRendered] = useState(isOpen);
-  const [draftDate, setDraftDate] = useState<Date | null>(currentValue);
-  const [viewDate, setViewDate] = useState(currentValue ?? new Date());
+  const [draftDate, setDraftDate] = useState<Date | null>(currentDate);
+  // 范围草稿与当前编辑的端点（0 开始 / 1 结束）
+  const [draftRange, setDraftRange] = useState<DateRangeDraft>([null, null]);
+  const [activeBoundary, setActiveBoundary] = useState<0 | 1>(0);
+  // 清除后递增，用于把滚轮重新校准到当前时间
+  const [resetToken, setResetToken] = useState(0);
+  const [viewDate, setViewDate] = useState(currentDate ?? currentRange?.[0] ?? new Date());
   const [prevOpen, setPrevOpen] = useState(isOpen);
   const pickerRef = useRef<HTMLDivElement>(null);
 
@@ -192,9 +202,23 @@ const MDateTimePicker = ({
     setPrevOpen(isOpen);
     if (isOpen && !rendered) {
       setRendered(true);
-      const start = currentValue ?? new Date();
-      setDraftDate(start);
-      setViewDate(start);
+      if (range) {
+        if (currentRange) {
+          setDraftRange([currentRange[0], currentRange[1]]);
+          setViewDate(currentRange[0]);
+        } else {
+          // 无历史范围时先以当前时刻填充起点，保证打开面板后无需滚动滚轮即可回填
+          const now = new Date();
+          setDraftRange([now, null]);
+          setViewDate(now);
+        }
+        setActiveBoundary(0);
+        setDraftDate(null);
+      } else {
+        const start = currentDate ?? new Date();
+        setDraftDate(start);
+        setViewDate(start);
+      }
     }
   }
 
@@ -208,12 +232,16 @@ const MDateTimePicker = ({
   useEscapeKey(isOpen, close);
   useBodyScrollLock(isOpen, inline);
 
-  const baseDate = draftDate ?? viewDate ?? new Date();
+  // 范围模式下以当前端点为基准，未选择时回退到另一端或当前时间
+  const rangeBase = draftRange[activeBoundary]
+    ?? draftRange[activeBoundary === 0 ? 1 : 0]
+    ?? new Date();
+  const baseDate = range ? rangeBase : (draftDate ?? viewDate ?? new Date());
   const hour = baseDate.getHours();
   const minute = baseDate.getMinutes();
   const second = baseDate.getSeconds();
 
-  const anchorYear = (currentValue ?? new Date()).getFullYear();
+  const anchorYear = (currentDate ?? currentRange?.[0] ?? new Date()).getFullYear();
   const years = useMemo<PickerOption[]>(() => {
     const start = anchorYear - YEAR_RANGE;
     return Array.from({ length: YEAR_RANGE * 2 + 1 }, (_, index) => ({
@@ -275,6 +303,16 @@ const MDateTimePicker = ({
   };
 
   const replaceDraft = (next: Date) => {
+    if (range) {
+      const boundary = activeBoundary;
+      setDraftRange(previous => {
+        const copy: DateRangeDraft = [previous[0], previous[1]];
+        copy[boundary] = next;
+        return copy;
+      });
+      setViewDate(next);
+      return;
+    }
     setDraftDate(next);
     setViewDate(next);
   };
@@ -304,6 +342,25 @@ const MDateTimePicker = ({
   };
 
   const handleDateSelect = (date: Date) => {
+    if (range) {
+      // 保留当前端点原有的时分秒，仅替换日期部分
+      const source = draftRange[activeBoundary]
+        ?? draftRange[activeBoundary === 0 ? 1 : 0]
+        ?? new Date();
+      const next = new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate(),
+        showTime ? source.getHours() : 0,
+        showTime ? source.getMinutes() : 0,
+        showTime ? source.getSeconds() : 0
+      );
+      replaceDraft(next);
+      if (!draftRange[activeBoundary === 0 ? 1 : 0]) {
+        setActiveBoundary(activeBoundary === 0 ? 1 : 0);
+      }
+      return;
+    }
     const base = draftDate ?? viewDate ?? new Date();
     replaceDraft(new Date(
       date.getFullYear(),
@@ -319,10 +376,58 @@ const MDateTimePicker = ({
     updatePart(part, value);
   };
 
-  const commit = (date: Date | null) => {
-    setCurrentValue(date);
-    onChange?.(date);
+  const commit = (next: Date | DateRange | null) => {
+    setCurrentValue(next);
+    onChange?.(next);
     close();
+  };
+
+  const handleConfirm = () => {
+    if (!range) {
+      commit(draftDate);
+      return;
+    }
+    const [start, end] = draftRange;
+    let next: DateRange | null = null;
+    if (start && end) {
+      next = start <= end ? [start, end] : [end, start];
+    } else if (start) {
+      next = [start, start];
+    } else if (end) {
+      next = [end, end];
+    }
+    commit(next);
+  };
+
+  const handleClear = () => {
+    // 清除只重置取值，不关闭面板，方便继续选择
+    setCurrentValue(null);
+    onChange?.(null);
+    if (range) {
+      setDraftRange([null, null]);
+      setActiveBoundary(0);
+    } else {
+      setDraftDate(null);
+    }
+    setViewDate(new Date());
+    setResetToken(token => token + 1);
+  };
+
+  const selectBoundary = (side: 0 | 1) => {
+    setActiveBoundary(side);
+    const target = draftRange[side];
+    if (target) {
+      setViewDate(target);
+      return;
+    }
+    // 端点尚未选择时，用另一端或当前时刻补齐，避免切换后必须滚动滚轮才会填值
+    const fallback = draftRange[side === 0 ? 1 : 0] ?? new Date();
+    setDraftRange(previous => {
+      const copy: DateRangeDraft = [previous[0], previous[1]];
+      copy[side] = fallback;
+      return copy;
+    });
+    setViewDate(fallback);
   };
 
   const lockColumn = (column: HTMLElement, duration = 300) => {
@@ -519,9 +624,9 @@ const MDateTimePicker = ({
       const index = Math.max(0, options.findIndex(option => option.value === current));
       column.scrollTop = index * ITEM_HEIGHT;
     });
-  // 只在打开或切换模式时校准滚动位置，避免用户滚动时与 draft 更新互相覆盖
+  // 只在打开、切换模式、切换起止端点或清除后校准滚动位置，避免用户滚动时与 draft 更新互相覆盖
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeMode, isOpen]);
+  }, [activeMode, isOpen, activeBoundary, resetToken]);
 
   const renderStepper = (
     label: string,
@@ -611,14 +716,20 @@ const MDateTimePicker = ({
   const renderCalendar = () => (
     <>
       <MCalendar
-        value={draftDate ?? viewDate}
+        value={range
+          ? (draftRange[activeBoundary] ?? viewDate)
+          : (draftDate ?? viewDate)}
+        range={range}
+        rangeValue={range ? draftRange : undefined}
         disabledDate={disabledDate}
         onSelect={handleDateSelect}
         onPanelChange={date => setViewDate(date)}
       />
       {showTime && (
         <div className="zdy-mobile-datetimepicker-time">
-          <div className="zdy-mobile-datetimepicker-time-hint">时间</div>
+          <div className="zdy-mobile-datetimepicker-time-hint">
+            {range ? (activeBoundary === 0 ? '开始时间' : '结束时间') : '时间'}
+          </div>
           <div className="zdy-mobile-datetimepicker-steppers">
             {renderStepper('时', hour, 24, 'hour')}
             {renderStepper('分', minute, 60, 'minute')}
@@ -659,6 +770,28 @@ const MDateTimePicker = ({
           </button>
         </div>
 
+        {range && (
+          <div className="zdy-mobile-datetimepicker-range-tabs">
+            {([0, 1] as const).map(side => (
+              <button
+                type="button"
+                key={side}
+                className={classNames('zdy-mobile-datetimepicker-range-tab', {
+                  'zdy-mobile-datetimepicker-range-tab--active': activeBoundary === side
+                })}
+                onClick={() => selectBoundary(side)}
+              >
+                <span className="zdy-mobile-datetimepicker-range-tab-label">
+                  {side === 0 ? '开始' : '结束'}
+                </span>
+                <span className="zdy-mobile-datetimepicker-range-tab-value">
+                  {draftRange[side] ? formatDate(draftRange[side], activeFormat) : '请选择'}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className={classNames('zdy-mobile-datetimepicker-body', {
           'zdy-mobile-datetimepicker-body--calendar': activeMode === 'calendar'
         })}
@@ -671,7 +804,7 @@ const MDateTimePicker = ({
             <button
               type="button"
               className="zdy-mobile-datetimepicker-action zdy-mobile-datetimepicker-action--clear"
-              onClick={() => commit(null)}
+              onClick={handleClear}
             >
               清除
             </button>
@@ -686,7 +819,7 @@ const MDateTimePicker = ({
           <button
             type="button"
             className="zdy-mobile-datetimepicker-action zdy-mobile-datetimepicker-action--confirm"
-            onClick={() => commit(draftDate)}
+            onClick={handleConfirm}
           >
             确定
           </button>
@@ -695,20 +828,30 @@ const MDateTimePicker = ({
     </div>
   ) : null;
 
+  const triggerText = range
+    ? (currentRange
+      ? `${formatDate(currentRange[0], activeFormat)} ~ ${formatDate(currentRange[1], activeFormat)}`
+      : '')
+    : (currentDate ? formatDate(currentDate, activeFormat) : '');
+  const resolvedPlaceholder = Array.isArray(placeholder)
+    ? placeholder.join(' ~ ')
+    : (placeholder ?? (range ? '请选择日期范围' : '请选择日期时间'));
+  const isTriggerEmpty = range ? !currentRange : !currentDate;
+
   return (
     <>
       <button
         type="button"
         className={classNames('zdy-mobile-datetimepicker-trigger', {
           'zdy-mobile-datetimepicker-trigger--disabled': disabled,
-          'zdy-mobile-datetimepicker-trigger--empty': !currentValue
+          'zdy-mobile-datetimepicker-trigger--empty': isTriggerEmpty
         }, className)}
         style={style}
         disabled={disabled}
         onClick={() => setIsOpen(true)}
       >
         <span className="zdy-mobile-datetimepicker-trigger-text">
-          {currentValue ? formatDate(currentValue, activeFormat) : placeholder}
+          {triggerText || resolvedPlaceholder}
         </span>
         <Icon type="chevron-down" size={16} />
       </button>

@@ -41,7 +41,7 @@ const PickerDropdown = ({
     if (!anchor) return;
 
     const rect = anchor.getBoundingClientRect();
-    const width = extraWidth > 0 ? Math.max(rect.width, minWidth) + extraWidth : rect.width;
+    const width = Math.max(rect.width, minWidth) + (extraWidth > 0 ? extraWidth : 0);
 
     let top = rect.bottom + 4;
     let left = rect.left;

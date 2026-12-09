@@ -1,13 +1,16 @@
 import type { ReactNode } from 'react';
 import type { BaseComponentProps } from '../../../types';
+import type { DateRange } from '../../internal/Picker/types';
 
 export type MDateTimePickerMode = 'picker' | 'calendar';
 
 export interface MDateTimePickerProps extends BaseComponentProps {
-  value?: Date | null;
-  defaultValue?: Date | null;
+  /** 是否为范围选择 */
+  range?: boolean;
+  value?: Date | DateRange | null;
+  defaultValue?: Date | DateRange | null;
   format?: string;
-  placeholder?: string;
+  placeholder?: string | [string, string];
   disabled?: boolean;
   disabledDate?: (date: Date) => boolean;
   showTime?: boolean;
@@ -18,7 +21,7 @@ export interface MDateTimePickerProps extends BaseComponentProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  onChange?: (date: Date | null) => void;
+  onChange?: (value: Date | DateRange | null) => void;
   title?: ReactNode;
   inline?: boolean;
   closeOnMaskClick?: boolean;

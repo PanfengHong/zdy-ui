@@ -170,6 +170,36 @@
       cursor: not-allowed;
       opacity: 0.5;
     }
+
+    // 范围选择：区间整格浅色背景，首尾保留圆角
+    &--in-range,
+    &--range-start,
+    &--range-end {
+      background: @primary-color-light;
+    }
+
+    &--in-range {
+      border-radius: 0;
+    }
+
+    &--range-start {
+      border-radius: @border-radius-sm 0 0 @border-radius-sm;
+    }
+
+    &--range-end {
+      border-radius: 0 @border-radius-sm @border-radius-sm 0;
+    }
+
+    &--range-start&--range-end {
+      border-radius: @border-radius-sm;
+    }
+
+    &--range-start &-value,
+    &--range-end &-value {
+      color: #fff;
+      background: @primary-color;
+      border-radius: 50%;
+    }
   }
 
   &-months {

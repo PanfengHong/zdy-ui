@@ -2,6 +2,7 @@
 import { useState } from 'react';
 
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
+import type { DateRange } from '../../../types';
 import MDateTimePicker from './MDateTimePicker';
 
 const PickerDemo = () => {
@@ -9,7 +10,12 @@ const PickerDemo = () => {
 
   return (
     <div className="mdemo-stack">
-      <MDateTimePicker inline value={date} onChange={setDate} allowClear />
+      <MDateTimePicker
+        inline
+        value={date}
+        onChange={v => setDate(Array.isArray(v) ? null : v)}
+        allowClear
+      />
       <p className="mdemo-tip">当前时间：{date ? date.toLocaleString('zh-CN') : '未选择'}</p>
     </div>
   );
@@ -25,9 +31,32 @@ const CalendarDemo = () => {
         mode="calendar"
         showTime={false}
         value={date}
-        onChange={setDate}
+        onChange={v => setDate(Array.isArray(v) ? null : v)}
       />
       <p className="mdemo-tip">当前日期：{date ? date.toLocaleDateString('zh-CN') : '未选择'}</p>
+    </div>
+  );
+};
+
+const RangeDemo = () => {
+  const [value, setValue] = useState<DateRange | null>(null);
+
+  return (
+    <div className="mdemo-stack">
+      <MDateTimePicker
+        inline
+        range
+        showTime={false}
+        value={value}
+        onChange={v => setValue(Array.isArray(v) ? v : null)}
+        allowClear
+      />
+      <p className="mdemo-tip">
+        当前范围：
+        {value
+          ? `${value[0].toLocaleDateString('zh-CN')} ~ ${value[1].toLocaleDateString('zh-CN')}`
+          : '未选择'}
+      </p>
     </div>
   );
 };
@@ -63,6 +92,14 @@ const mDateTimePickerDemo: DemoConfig = {
       render: <PickerDemo />
     },
     {
+      title: '范围选择',
+      desc: '设置 range 后，面板顶部可切换开始/结束端点；滚轮或日历选择完成后点击确定提交 [开始, 结束]。',
+      code: `const [range, setRange] = useState<[Date, Date] | null>(null);
+
+<MDateTimePicker inline range showTime={false} value={range} onChange={v => setRange(Array.isArray(v) ? v : null)} allowClear />`,
+      render: <RangeDemo />
+    },
+    {
       title: '日历模式',
       desc: 'mode="calendar" 提供日历网格；showTime={false} 时只选择日期。',
       code: `const [date, setDate] = useState<Date | null>(null);
@@ -86,10 +123,11 @@ const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate
     }
   ],
   api: [
-    { prop: 'value', desc: '当前日期时间（受控）', type: 'Date | null', default: '-' },
-    { prop: 'defaultValue', desc: '默认日期时间', type: 'Date | null', default: 'null' },
+    { prop: 'range', desc: '是否为范围选择', type: 'boolean', default: 'false' },
+    { prop: 'value', desc: '当前日期时间或范围（受控）', type: 'Date | [Date, Date] | null', default: '-' },
+    { prop: 'defaultValue', desc: '默认日期时间或范围', type: 'Date | [Date, Date] | null', default: 'null' },
     { prop: 'format', desc: '显示格式，支持 YYYY/MM/DD/HH/mm/ss', type: 'string', default: '按 showTime 推导' },
-    { prop: 'placeholder', desc: '未选择时的占位文案', type: 'string', default: "'请选择日期时间'" },
+    { prop: 'placeholder', desc: '未选择时的占位文案，范围模式可传 [开始占位, 结束占位]', type: 'string | [string, string]', default: "'请选择日期时间'" },
     { prop: 'disabled', desc: '是否禁用触发器', type: 'boolean', default: 'false' },
     { prop: 'disabledDate', desc: '判断日期是否禁用', type: 'function(date)', default: '-' },
     { prop: 'showTime', desc: '是否显示时间列或时间步进器', type: 'boolean', default: 'true' },
@@ -100,7 +138,7 @@ const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate
     { prop: 'open', desc: '面板是否展开（受控）', type: 'boolean', default: '-' },
     { prop: 'defaultOpen', desc: '面板默认是否展开', type: 'boolean', default: 'false' },
     { prop: 'onOpenChange', desc: '展开状态变化回调', type: 'function(open)', default: '-' },
-    { prop: 'onChange', desc: '确认或清除时的回调', type: 'function(date)', default: '-' },
+    { prop: 'onChange', desc: '确认或清除时的回调', type: 'function(value: Date | [Date, Date] | null)', default: '-' },
     { prop: 'title', desc: '面板标题', type: 'ReactNode', default: "'选择日期时间'" },
     { prop: 'inline', desc: '是否在容器内内联渲染', type: 'boolean', default: 'false' },
     { prop: 'closeOnMaskClick', desc: '点击遮罩是否关闭', type: 'boolean', default: 'true' },

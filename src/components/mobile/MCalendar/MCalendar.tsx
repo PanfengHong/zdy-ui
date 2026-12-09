@@ -14,11 +14,15 @@ import type { MCalendarMode, MCalendarProps } from './types';
 
 import './MCalendar.less';
 
+const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+
 const MCalendar: React.FC<MCalendarProps> = ({
   value,
   defaultValue,
   mode,
   defaultMode = 'month',
+  range = false,
+  rangeValue = null,
   disabledDate,
   dateCellRender,
   monthCellRender,
@@ -41,6 +45,13 @@ const MCalendar: React.FC<MCalendarProps> = ({
   const [viewDate, setViewDate] = useState(selectedDate);
 
   const monthDates = useMemo(() => getMonthDates(viewDate), [viewDate]);
+
+  const rangeStartDay = rangeValue?.[0] ? startOfDay(rangeValue[0]) : null;
+  const rangeEndDay = rangeValue?.[1] ? startOfDay(rangeValue[1]) : null;
+  const [rangeFrom, rangeTo] =
+    rangeStartDay && rangeEndDay && rangeEndDay < rangeStartDay
+      ? [rangeEndDay, rangeStartDay]
+      : [rangeStartDay, rangeEndDay];
 
   const changeView = useCallback((next: Date) => {
     setViewDate(next);
@@ -122,15 +133,22 @@ const MCalendar: React.FC<MCalendarProps> = ({
           <div className="zdy-mobile-calendar-grid">
             {monthDates.map((date, index) => {
               const disabled = disabledDate?.(date) ?? false;
+              const day = startOfDay(date);
+              const isRangeStart = range && !!rangeFrom && isSameDay(day, rangeFrom);
+              const isRangeEnd = range && !!rangeTo && isSameDay(day, rangeTo);
+              const inRange = range && !!rangeFrom && !!rangeTo && day > rangeFrom && day < rangeTo;
               return (
                 <button
                   key={index}
                   type="button"
                   className={classNames('zdy-mobile-calendar-cell', {
                     'zdy-mobile-calendar-cell--other': !isSameMonth(date, viewDate),
-                    'zdy-mobile-calendar-cell--selected': isSameDay(date, selectedDate),
+                    'zdy-mobile-calendar-cell--selected': !range && isSameDay(date, selectedDate),
                     'zdy-mobile-calendar-cell--today': isToday(date),
-                    'zdy-mobile-calendar-cell--disabled': disabled
+                    'zdy-mobile-calendar-cell--disabled': disabled,
+                    'zdy-mobile-calendar-cell--range-start': isRangeStart,
+                    'zdy-mobile-calendar-cell--range-end': isRangeEnd,
+                    'zdy-mobile-calendar-cell--in-range': inRange
                   })}
                   disabled={disabled}
                   onClick={() => handleDateSelect(date)}

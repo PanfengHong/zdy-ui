@@ -1,16 +1,19 @@
 import React, { useRef, useState } from 'react';
 import type { TimePickerProps } from './types';
+import type { DateRange } from '../../internal/Picker/types';
 import TimePanel from './TimePanel';
 import Icon from '../Icon';
 import PickerTrigger from '../../internal/Picker/PickerTrigger';
 import PickerDropdown from '../../internal/Picker/PickerDropdown';
 import PickerPresets from '../../internal/Picker/PickerPresets';
 import { usePickerValue } from '../../internal/Picker/usePickerValue';
+import { useRangeValue } from '../../internal/Picker/useRangeValue';
 import '../../../styles/picker.less';
 
 const DEFAULT_FORMAT = 'HH:mm:ss';
 const PANEL_HEIGHT = 280;
 const PANEL_MIN_WIDTH = 200;
+const RANGE_PANEL_MIN_WIDTH = 440;
 const PRESET_SIDEBAR_WIDTH = 112;
 
 const isSameTime = (a: Date, b: Date) =>
@@ -19,10 +22,11 @@ const isSameTime = (a: Date, b: Date) =>
   a.getSeconds() === b.getSeconds();
 
 const TimePicker: React.FC<TimePickerProps> = ({
+  range = false,
   value: valueProp,
   defaultValue,
   format = DEFAULT_FORMAT,
-  placeholder = '请选择时间',
+  placeholder,
   disabled = false,
   allowClear = true,
   size = 'medium',
@@ -43,17 +47,31 @@ const TimePicker: React.FC<TimePickerProps> = ({
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
-  const { selected, inputText, applyChange, handleInputChange } = usePickerValue({
-    value: valueProp,
-    defaultValue,
+  const single = usePickerValue({
+    value: range ? undefined : (valueProp as Date | null | undefined),
+    defaultValue: range ? undefined : (defaultValue as Date | null | undefined),
     format,
-    onChange,
+    onChange: range ? undefined : (onChange as ((date: Date | null) => void) | undefined),
   });
 
-  const hour = selected?.getHours() ?? 0;
-  const minute = selected?.getMinutes() ?? 0;
-  const second = selected?.getSeconds() ?? 0;
+  const rangeValue = useRangeValue({
+    value: range ? valueProp : undefined,
+    defaultValue: range ? defaultValue : undefined,
+    format,
+    onChange: range ? (onChange as ((value: Date | DateRange | null) => void) | undefined) : undefined,
+  });
+
+  // 范围草稿：面板打开时以已选值为基准，未选时以当前时刻为基准
+  const [draft, setDraft] = useState<DateRange | null>(null);
+  const [activeSide, setActiveSide] = useState<0 | 1>(0);
+
+  const hour = single.selected?.getHours() ?? 0;
+  const minute = single.selected?.getMinutes() ?? 0;
+  const second = single.selected?.getSeconds() ?? 0;
   const hasPresets = presets.length > 0;
+
+  const draftStart = draft?.[0] ?? new Date();
+  const draftEnd = draft?.[1] ?? new Date();
 
   const handleClose = () => {
     setOpen(false);
@@ -66,28 +84,61 @@ const TimePicker: React.FC<TimePickerProps> = ({
       handleClose();
       return;
     }
+    if (range) {
+      const now = new Date();
+      setDraft(rangeValue.selected ?? [now, now]);
+      setActiveSide(0);
+    }
     setOpen(true);
     onOpenChange?.(true);
   };
 
   const handleSelect = (h: number, m: number, s: number) => {
-    const base = selected ?? new Date();
-    applyChange(new Date(base.getFullYear(), base.getMonth(), base.getDate(), h, m, s));
+    const base = single.selected ?? new Date();
+    single.applyChange(new Date(base.getFullYear(), base.getMonth(), base.getDate(), h, m, s));
+  };
+
+  const handleRangeSelect = (side: 0 | 1, h: number, m: number, s: number) => {
+    const base = side === 0 ? draftStart : draftEnd;
+    const nextDate = new Date(base.getFullYear(), base.getMonth(), base.getDate(), h, m, s);
+    let next: DateRange = side === 0 ? [nextDate, draftEnd] : [draftStart, nextDate];
+    // 起点晚于终点时收敛为同一时刻，避免出现反向区间
+    if (next[0] > next[1]) {
+      next = [nextDate, nextDate];
+    }
+    setDraft(next);
+    setActiveSide(side);
+    rangeValue.applyChange(next);
   };
 
   const handlePresetSelect = (date: Date) => {
-    applyChange(date);
+    single.applyChange(date);
     handleClose();
   };
 
+  const handleRangePresetSelect = (date: Date) => {
+    handleRangeSelect(activeSide, date.getHours(), date.getMinutes(), date.getSeconds());
+  };
+
   const handleNow = () => {
-    applyChange(new Date());
+    if (range) {
+      const now = new Date();
+      const next: DateRange = [now, now];
+      setDraft(next);
+      rangeValue.applyChange(next);
+    } else {
+      single.applyChange(new Date());
+    }
     handleClose();
   };
 
   const handleClear = (event: React.MouseEvent) => {
     event.stopPropagation();
-    applyChange(null);
+    if (range) {
+      rangeValue.applyChange(null);
+    } else {
+      single.applyChange(null);
+    }
   };
 
   const isPresetDisabled = (date: Date) => {
@@ -100,21 +151,29 @@ const TimePicker: React.FC<TimePickerProps> = ({
     return false;
   };
 
+  const startPlaceholder = Array.isArray(placeholder)
+    ? placeholder[0]
+    : placeholder ?? (range ? '开始时间' : '请选择时间');
+  const endPlaceholder = Array.isArray(placeholder) ? placeholder[1] : '结束时间';
+
   return (
     <>
       <PickerTrigger
         wrapperRef={wrapperRef}
-        inputText={inputText}
-        placeholder={placeholder}
+        inputText={range ? rangeValue.inputText : single.inputText}
+        placeholder={startPlaceholder}
         disabled={disabled}
         open={open}
         size={size}
         allowClear={allowClear}
-        clearable={!!selected}
+        clearable={range ? !!rangeValue.selected : !!single.selected}
         icon={<Icon type="clock" size={14} />}
         onToggle={handleToggle}
         onClear={handleClear}
-        onInputChange={handleInputChange}
+        onInputChange={range ? rangeValue.handleInputChange(0) : single.handleInputChange}
+        endInputText={range ? rangeValue.endInputText : undefined}
+        endPlaceholder={range ? endPlaceholder : undefined}
+        onEndInputChange={range ? rangeValue.handleInputChange(1) : undefined}
         className={className}
         style={style}
       />
@@ -122,35 +181,61 @@ const TimePicker: React.FC<TimePickerProps> = ({
         open={open}
         anchorRef={wrapperRef}
         onClose={handleClose}
-        panelHeight={PANEL_HEIGHT}
-        minWidth={PANEL_MIN_WIDTH}
+        panelHeight={range ? 320 : PANEL_HEIGHT}
+        minWidth={range ? RANGE_PANEL_MIN_WIDTH : PANEL_MIN_WIDTH}
         extraWidth={hasPresets ? PRESET_SIDEBAR_WIDTH : 0}
       >
         <div className="zdy-picker-content">
           {hasPresets && (
             <PickerPresets
               presets={presets}
-              selected={selected}
+              selected={range ? (activeSide === 0 ? draftStart : draftEnd) : single.selected}
               isDisabled={isPresetDisabled}
               isActive={isSameTime}
-              onSelect={handlePresetSelect}
+              onSelect={range ? handleRangePresetSelect : handlePresetSelect}
             />
           )}
           <div className="zdy-picker-panel-column">
-            <TimePanel
-              hour={hour}
-              minute={minute}
-              second={second}
-              hourStep={hourStep}
-              minuteStep={minuteStep}
-              secondStep={secondStep}
-              use12Hours={use12Hours}
-              hideDisabledOptions={hideDisabledOptions}
-              disabledHours={disabledHours}
-              disabledMinutes={disabledMinutes}
-              disabledSeconds={disabledSeconds}
-              onSelect={handleSelect}
-            />
+            {range ? (
+              <div className="zdy-picker-range-time-panels">
+                {([0, 1] as const).map((side) => (
+                  <div className="zdy-picker-range-time-side" key={side}>
+                    <div className="zdy-picker-range-side-title">
+                      {side === 0 ? '开始时间' : '结束时间'}
+                    </div>
+                    <TimePanel
+                      hour={(side === 0 ? draftStart : draftEnd).getHours()}
+                      minute={(side === 0 ? draftStart : draftEnd).getMinutes()}
+                      second={(side === 0 ? draftStart : draftEnd).getSeconds()}
+                      hourStep={hourStep}
+                      minuteStep={minuteStep}
+                      secondStep={secondStep}
+                      use12Hours={use12Hours}
+                      hideDisabledOptions={hideDisabledOptions}
+                      disabledHours={disabledHours}
+                      disabledMinutes={disabledMinutes}
+                      disabledSeconds={disabledSeconds}
+                      onSelect={(h, m, s) => handleRangeSelect(side, h, m, s)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <TimePanel
+                hour={hour}
+                minute={minute}
+                second={second}
+                hourStep={hourStep}
+                minuteStep={minuteStep}
+                secondStep={secondStep}
+                use12Hours={use12Hours}
+                hideDisabledOptions={hideDisabledOptions}
+                disabledHours={disabledHours}
+                disabledMinutes={disabledMinutes}
+                disabledSeconds={disabledSeconds}
+                onSelect={handleSelect}
+              />
+            )}
             <div className="zdy-picker-panel-footer">
               <button className="zdy-picker-footer-btn" onClick={handleNow}>
                 此刻

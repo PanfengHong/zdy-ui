@@ -1,5 +1,7 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
+import type { DateRange } from '../../../types';
 import TimePicker from './TimePicker';
 
 const fmt = (d: Date | null) => {
@@ -15,7 +17,7 @@ const BasicDemo = () => {
         <span>选中时间：</span>
         <strong style={{ color: '#1890ff' }}>{fmt(value)}</strong>
       </div>
-      <TimePicker onChange={(t) => setValue(t)} />
+      <TimePicker onChange={(v) => setValue(Array.isArray(v) ? null : v)} />
     </>
   );
 };
@@ -28,7 +30,22 @@ const ControlledDemo = () => {
         <span>当前时间：</span>
         <strong style={{ color: '#1890ff' }}>{fmt(controlled)}</strong>
       </div>
-      <TimePicker value={controlled} onChange={(t) => setControlled(t)} />
+      <TimePicker value={controlled} onChange={(v) => setControlled(Array.isArray(v) ? null : v)} />
+    </>
+  );
+};
+
+const RangeDemo = () => {
+  const [value, setValue] = useState<DateRange | null>(null);
+  return (
+    <>
+      <div style={{ marginBottom: 12 }}>
+        <span>选中时间范围：</span>
+        <strong style={{ color: '#1890ff' }}>
+          {value ? `${fmt(value[0])} ~ ${fmt(value[1])}` : '未选择'}
+        </strong>
+      </div>
+      <TimePicker range value={value} onChange={(v) => setValue(Array.isArray(v) ? v : null)} />
     </>
   );
 };
@@ -37,8 +54,14 @@ const timePickerDemo: DemoConfig = {
   demos: [
     {
       title: '基础用法',
-      code: `<TimePicker onChange={(t) => setValue(t)} />`,
+      code: `<TimePicker onChange={(v) => setValue(v)} />`,
       render: <BasicDemo />,
+    },
+    {
+      title: '范围选择',
+      desc: '设置 range 后左右两栏分别选择开始与结束时间，value / onChange 使用 [开始, 结束] 数组。',
+      code: `const [range, setRange] = useState<[Date, Date] | null>(null);\n\n<TimePicker range value={range} onChange={(v) => setRange(Array.isArray(v) ? v : null)} />`,
+      render: <RangeDemo />,
     },
     {
       title: '受控用法',
@@ -118,10 +141,11 @@ const timePickerDemo: DemoConfig = {
     },
   ],
   api: [
-    { prop: 'value', desc: '当前时间（受控）', type: 'Date | null', default: '-' },
-    { prop: 'defaultValue', desc: '默认时间', type: 'Date | null', default: 'null' },
+    { prop: 'range', desc: '是否为范围选择', type: 'boolean', default: 'false' },
+    { prop: 'value', desc: '当前时间或时间范围（受控）', type: 'Date | [Date, Date] | null', default: '-' },
+    { prop: 'defaultValue', desc: '默认时间或时间范围', type: 'Date | [Date, Date] | null', default: 'null' },
     { prop: 'format', desc: '展示格式（支持 HH mm ss）', type: 'string', default: "'HH:mm:ss'" },
-    { prop: 'placeholder', desc: '占位文本', type: 'string', default: "'请选择时间'" },
+    { prop: 'placeholder', desc: '占位文本，范围模式支持 [开始占位, 结束占位]', type: 'string | [string, string]', default: "'请选择时间'" },
     { prop: 'disabled', desc: '是否禁用', type: 'boolean', default: 'false' },
     { prop: 'allowClear', desc: '是否允许清除', type: 'boolean', default: 'true' },
     { prop: 'size', desc: '尺寸', type: "'small' | 'medium' | 'large'", default: "'medium'" },
@@ -134,7 +158,7 @@ const timePickerDemo: DemoConfig = {
     { prop: 'disabledSeconds', desc: '禁用的秒', type: '(hour, minute) => number[]', default: '-' },
     { prop: 'hideDisabledOptions', desc: '是否隐藏禁用项', type: 'boolean', default: 'false' },
     { prop: 'presets', desc: '快捷时间选项，value 支持日期或返回日期的函数', type: '{ label: string; value: Date | (() => Date) }[]', default: '[]' },
-    { prop: 'onChange', desc: '时间变化回调', type: '(date: Date | null) => void', default: '-' },
+    { prop: 'onChange', desc: '时间或时间范围变化回调', type: '(value: Date | [Date, Date] | null) => void', default: '-' },
     { prop: 'onOpenChange', desc: '面板展开状态变化回调', type: '(open: boolean) => void', default: '-' },
   ],
 };
