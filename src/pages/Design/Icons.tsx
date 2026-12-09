@@ -20,7 +20,7 @@ const iconGroups: { title: string; items: IconType[] }[] = [
   },
   {
     title: '导航与方向',
-    items: ['arrow-up', 'arrow-down', 'arrow-left', 'arrow-right', 'chevron-up', 'chevron-down', 'chevron-left', 'chevron-right', 'menu', 'home', 'log-in', 'log-out'],
+    items: ['arrow-up', 'arrow-down', 'arrow-left', 'arrow-right', 'chevron-up', 'chevron-down', 'chevron-left', 'chevron-right', 'chevrons-up', 'chevrons-down', 'chevrons-left', 'chevrons-right', 'menu', 'home', 'log-in', 'log-out'],
   },
   {
     title: '内容与媒体',

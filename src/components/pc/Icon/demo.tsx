@@ -18,6 +18,10 @@ const arrowIcons: IconType[] = [
   'chevron-down',
   'chevron-left',
   'chevron-right',
+  'chevrons-up',
+  'chevrons-down',
+  'chevrons-left',
+  'chevrons-right',
 ];
 
 const statusIcons: IconType[] = [
@@ -206,7 +210,7 @@ const iconDemo: DemoConfig = {
     },
     {
       title: '箭头图标',
-      code: `<Icon type="arrow-up" />\n<Icon type="arrow-down" />\n<Icon type="arrow-left" />\n<Icon type="arrow-right" />\n<Icon type="chevron-up" />\n<Icon type="chevron-down" />\n<Icon type="chevron-left" />\n<Icon type="chevron-right" />`,
+      code: `<Icon type="arrow-up" />\n<Icon type="arrow-down" />\n<Icon type="arrow-left" />\n<Icon type="arrow-right" />\n<Icon type="chevron-up" />\n<Icon type="chevron-down" />\n<Icon type="chevron-left" />\n<Icon type="chevron-right" />\n<Icon type="chevrons-up" />\n<Icon type="chevrons-down" />\n<Icon type="chevrons-left" />\n<Icon type="chevrons-right" />`,
       render: (
         <>
           <div className="icon-group">
