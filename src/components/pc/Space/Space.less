@@ -1,0 +1,25 @@
+@import '../../../styles/variables.less';
+
+.zdy-space {
+  display: inline-flex;
+  align-items: center;
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &--wrap {
+    flex-wrap: wrap;
+  }
+
+  &-item {
+    display: inline-flex;
+    min-width: 0;
+  }
+
+  &-split {
+    display: inline-flex;
+    align-items: center;
+    color: @text-color-secondary;
+  }
+}

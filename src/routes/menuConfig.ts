@@ -68,6 +68,8 @@ export const menuGroups: MenuGroup[] = [
       { id: 'layout', label: 'Layout 布局', icon: '📐', type: 'component', component: 'Layout', path: '/components/Layout', thumbnail: 'layout' },
       { id: 'grid', label: 'Grid 栅格', icon: '🔲', type: 'component', component: 'Grid', path: '/components/Grid', thumbnail: 'grid' },
       { id: 'masonry', label: 'Masonry 瀑布流', icon: '🧱', type: 'component', component: 'Masonry', path: '/components/Masonry', thumbnail: 'masonry' },
+      { id: 'divider', label: 'Divider 分割线', icon: '➖', type: 'component', component: 'Divider', path: '/components/Divider' },
+      { id: 'space', label: 'Space 间距', icon: '↔️', type: 'component', component: 'Space', path: '/components/Space' },
     ],
   },
   {
