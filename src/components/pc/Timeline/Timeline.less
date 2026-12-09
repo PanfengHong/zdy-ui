@@ -1,0 +1,140 @@
+@import '../../../styles/variables.less';
+
+.zdy-timeline {
+  margin: 0;
+  padding: 0;
+  color: @text-color;
+  font-size: @pc-font-size-base;
+  list-style: none;
+
+  .zdy-timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .zdy-timeline-item-tail {
+    position: absolute;
+    top: 12px;
+    bottom: -6px;
+    left: 5px;
+    border-left: 2px solid @border-color-split;
+  }
+
+  .zdy-timeline-item:last-child > .zdy-timeline-item-tail {
+    display: none;
+  }
+
+  .zdy-timeline-item-head {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    color: @primary-color;
+  }
+
+  .zdy-timeline-item-dot {
+    display: block;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background-color: var(--zdy-bg-container);
+  }
+
+  .zdy-timeline-item-content {
+    margin-left: 24px;
+  }
+
+  .zdy-timeline-item-label {
+    margin-bottom: 4px;
+    color: @text-color-secondary;
+    font-size: @pc-font-size-small;
+    line-height: 1.5;
+  }
+
+  .zdy-timeline-item-children {
+    line-height: 1.6;
+  }
+
+  .zdy-timeline-item--custom-dot .zdy-timeline-item-head {
+    width: auto;
+    height: auto;
+    font-size: 14px;
+  }
+
+  .zdy-timeline-item--pending {
+    .zdy-timeline-item-content {
+      margin: 0;
+      color: @text-color-secondary;
+      text-align: center;
+    }
+
+    .zdy-timeline-item-dot {
+      border-style: dashed;
+      color: @text-color-secondary;
+    }
+  }
+
+  // ======== 右侧 ========
+  &--right {
+    .zdy-timeline-item {
+      text-align: right;
+    }
+
+    .zdy-timeline-item-tail {
+      right: 5px;
+      left: auto;
+    }
+
+    .zdy-timeline-item-head {
+      right: 0;
+      left: auto;
+    }
+
+    .zdy-timeline-item-content {
+      margin-right: 24px;
+      margin-left: 0;
+    }
+  }
+
+  // ======== 左右交替 ========
+  &--alternate {
+    .zdy-timeline-item-tail {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .zdy-timeline-item-head {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .zdy-timeline-item-content {
+      width: calc(50% - 24px);
+      margin-left: 0;
+    }
+
+    .zdy-timeline-item--left {
+      text-align: right;
+    }
+
+    .zdy-timeline-item--right .zdy-timeline-item-content {
+      margin-left: calc(50% + 24px);
+    }
+
+    .zdy-timeline-item--pending .zdy-timeline-item-content {
+      width: auto;
+      margin: 0 auto;
+      text-align: center;
+    }
+  }
+}

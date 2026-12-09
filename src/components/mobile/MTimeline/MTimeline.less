@@ -1,0 +1,85 @@
+@import '../../../styles/variables.less';
+
+.zdy-mobile-timeline {
+  margin: 0;
+  padding: 0;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  list-style: none;
+
+  .zdy-mobile-timeline-item {
+    position: relative;
+    padding-bottom: 16px;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .zdy-mobile-timeline-item-tail {
+    position: absolute;
+    top: 10px;
+    bottom: -4px;
+    left: 4px;
+    border-left: 2px solid @border-color-split;
+  }
+
+  .zdy-mobile-timeline-item:last-child > .zdy-mobile-timeline-item-tail {
+    display: none;
+  }
+
+  .zdy-mobile-timeline-item-head {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10px;
+    height: 10px;
+    color: @primary-color;
+  }
+
+  .zdy-mobile-timeline-item-dot {
+    display: block;
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background-color: #fff;
+  }
+
+  .zdy-mobile-timeline-item-content {
+    margin-left: 20px;
+  }
+
+  .zdy-mobile-timeline-item-label {
+    margin-bottom: 2px;
+    color: @text-color-secondary;
+    font-size: @mobile-font-size-small;
+    line-height: 1.5;
+  }
+
+  .zdy-mobile-timeline-item-children {
+    line-height: 1.6;
+  }
+
+  .zdy-mobile-timeline-item--custom-dot .zdy-mobile-timeline-item-head {
+    width: auto;
+    height: auto;
+    font-size: 14px;
+  }
+
+  .zdy-mobile-timeline-item--pending {
+    .zdy-mobile-timeline-item-content {
+      margin-left: 20px;
+      color: @text-color-secondary;
+    }
+
+    .zdy-mobile-timeline-item-dot {
+      border-style: dashed;
+      color: @text-color-secondary;
+    }
+  }
+}

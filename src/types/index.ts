@@ -66,6 +66,7 @@ export * from '../components/pc/Select/types';
 export * from '../components/pc/Skeleton/types';
 export * from '../components/pc/Slider/types';
 export * from '../components/pc/Steps/types';
+export * from '../components/pc/Timeline/types';
 export * from '../components/pc/Switch/types';
 export * from '../components/pc/Table/types';
 export * from '../components/pc/Tabs/types';

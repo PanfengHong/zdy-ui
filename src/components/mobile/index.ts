@@ -31,6 +31,7 @@ export { default as MTable } from './MTable';
 export { default as MList } from './MList';
 export { default as MSwipeAction } from './MSwipeAction';
 export { default as MSteps } from './MSteps';
+export { default as MTimeline } from './MTimeline';
 export { default as MPagination } from './MPagination';
 export { default as MTabs } from './MTabs';
 export { default as MTree } from './MTree';

@@ -29,6 +29,7 @@ export { default as Table } from './Table';
 export { default as List } from './List';
 export { default as Breadcrumb } from './Breadcrumb';
 export { default as Steps } from './Steps';
+export { default as Timeline } from './Timeline';
 export { default as Pagination } from './Pagination';
 export { default as Anchor } from './Anchor';
 export { default as Tabs } from './Tabs';
