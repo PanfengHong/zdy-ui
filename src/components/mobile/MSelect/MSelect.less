@@ -133,6 +133,53 @@
   }
 }
 
+.zdy-mobile-select-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin: 12px 16px 4px;
+  padding: 0 12px;
+  border-radius: @border-radius-lg;
+  background: #f5f7fa;
+}
+
+.zdy-mobile-select-search-icon {
+  flex: none;
+  color: #94a3b8;
+}
+
+.zdy-mobile-select-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: @text-color;
+  font-size: @mobile-font-size-small;
+  outline: none;
+
+  &::placeholder {
+    color: @text-color-secondary;
+  }
+}
+
+.zdy-mobile-select-search-clear {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #cbd5e1;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .zdy-mobile-select-options {
   display: flex;
   flex-direction: column;
@@ -189,11 +236,51 @@
   white-space: nowrap;
 }
 
+// ============ 多列宫格 ============
+
+.zdy-mobile-select-options--grid {
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  .zdy-mobile-select-option {
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid @border-color-split;
+    border-radius: @border-radius-lg;
+    font-weight: 400;
+    text-align: center;
+
+    & + & {
+      border-top: 1px solid @border-color-split;
+    }
+  }
+
+  .zdy-mobile-select-option-label {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .zdy-mobile-select-option--active {
+    border-color: var(--zdy-color-primary);
+    background: var(--zdy-color-primary-light);
+    color: var(--zdy-color-primary);
+  }
+}
+
 .zdy-mobile-select-empty {
   padding: 32px 20px;
   color: @text-color-secondary;
   font-size: @mobile-font-size-small;
   text-align: center;
+
+  &--grid {
+    grid-column: 1 / -1;
+  }
 }
 
 .zdy-mobile-select-cancel-wrap {
