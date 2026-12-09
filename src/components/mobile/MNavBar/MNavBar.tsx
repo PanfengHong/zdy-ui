@@ -32,6 +32,14 @@ const MNavBar: React.FC<MNavBarProps> = ({
 
   const renderItem = (item: MNavBarItem) => {
     const active = item.key === currentKey;
+    const badges = (
+      <>
+        {item.dot && <span className="zdy-mobile-navbar-item-dot" />}
+        {item.badge !== undefined && item.badge !== null && (
+          <span className="zdy-mobile-navbar-item-badge">{item.badge}</span>
+        )}
+      </>
+    );
 
     return (
       <button
@@ -46,13 +54,15 @@ const MNavBar: React.FC<MNavBarProps> = ({
         disabled={item.disabled}
         onClick={() => handleSelect(item)}
       >
-        {item.icon && <span className="zdy-mobile-navbar-item-icon">{item.icon}</span>}
+        {item.icon && (
+          <span className="zdy-mobile-navbar-item-icon">
+            {item.icon}
+            {badges}
+          </span>
+        )}
         <span className="zdy-mobile-navbar-item-label">
           {item.label}
-          {item.dot && <span className="zdy-mobile-navbar-item-dot" />}
-          {item.badge !== undefined && item.badge !== null && (
-            <span className="zdy-mobile-navbar-item-badge">{item.badge}</span>
-          )}
+          {!item.icon && badges}
         </span>
       </button>
     );

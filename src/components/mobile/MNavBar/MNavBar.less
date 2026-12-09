@@ -103,11 +103,23 @@
 }
 
 .zdy-mobile-navbar-item-icon {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 20px;
   line-height: 1.2;
+
+  // 角标与红点落在图标右上角
+  .zdy-mobile-navbar-item-dot {
+    top: -1px;
+    right: -3px;
+  }
+
+  .zdy-mobile-navbar-item-badge {
+    top: -6px;
+    right: -8px;
+  }
 }
 
 .zdy-mobile-navbar-item-label {
@@ -118,27 +130,34 @@
   max-width: 100%;
   overflow: visible;
   white-space: nowrap;
+
+  // 无图标时回退到文字右上角
+  .zdy-mobile-navbar-item-dot {
+    top: -2px;
+    right: -6px;
+  }
+
+  .zdy-mobile-navbar-item-badge {
+    top: -8px;
+    right: -14px;
+  }
 }
 
 .zdy-mobile-navbar-item-dot {
   position: absolute;
-  top: -2px;
-  right: -6px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: @primary-color;
+  background: @error-color;
 }
 
 .zdy-mobile-navbar-item-badge {
   position: absolute;
-  top: -8px;
-  right: -14px;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
   border-radius: @border-radius-lg;
-  background: @primary-color;
+  background: @error-color;
   color: var(--zdy-color-white);
   font-size: 10px;
   line-height: 16px;

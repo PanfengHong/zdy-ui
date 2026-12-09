@@ -1,15 +1,16 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
+import Icon from '../../shared/Icon/Icon';
 import MButton from '../MButton/MButton';
 import MNavBar from './MNavBar';
 import type { MNavBarItem } from './types';
 
 const bottomItems: MNavBarItem[] = [
-  { key: 'home', label: '首页', icon: '🏠' },
-  { key: 'message', label: '消息', icon: '💬', badge: 5 },
-  { key: 'todo', label: '待办', icon: '✅', dot: true },
-  { key: 'mine', label: '我的', icon: '👤' },
+  { key: 'home', label: '首页', icon: <Icon type="home" size={22} /> },
+  { key: 'message', label: '消息', icon: <Icon type="message" size={22} />, badge: 5 },
+  { key: 'todo', label: '待办', icon: <Icon type="check" size={22} />, dot: true },
+  { key: 'mine', label: '我的', icon: <Icon type="user" size={22} /> },
 ];
 
 const ControlledDemo = () => {
@@ -59,10 +60,10 @@ const mNavBarDemo: DemoConfig = {
       desc: '默认 placement="bottom"，通过 items 配置图标、文案、数字角标、红点与禁用项；默认选中第一个可用项。',
       code: `<MNavBar
   items={[
-    { key: 'home', label: '首页', icon: '🏠' },
-    { key: 'message', label: '消息', icon: '💬', badge: 5 },
-    { key: 'todo', label: '待办', icon: '✅', dot: true },
-    { key: 'mine', label: '我的', icon: '👤' }
+    { key: 'home', label: '首页', icon: <Icon type="home" size={22} /> },
+    { key: 'message', label: '消息', icon: <Icon type="message" size={22} />, badge: 5 },
+    { key: 'todo', label: '待办', icon: <Icon type="check" size={22} />, dot: true },
+    { key: 'mine', label: '我的', icon: <Icon type="user" size={22} /> }
   ]}
 />`,
       render: (
@@ -82,8 +83,10 @@ const mNavBarDemo: DemoConfig = {
   value={value}
   onChange={setValue}
   items={[
-    { key: 'home', label: '首页', icon: '🏠' },
-    { key: 'mine', label: '我的', icon: '👤' }
+    { key: 'home', label: '首页', icon: <Icon type="home" size={22} /> },
+    { key: 'message', label: '消息', icon: <Icon type="message" size={22} />, badge: 5 },
+    { key: 'todo', label: '待办', icon: <Icon type="check" size={22} />, dot: true },
+    { key: 'mine', label: '我的', icon: <Icon type="user" size={22} /> }
   ]}
 />`,
       render: <ControlledDemo />,
