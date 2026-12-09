@@ -57,8 +57,7 @@ const featureIcons: IconType[] = [
   'eye-off',
   'mail',
   'menu',
-  'drag',
-  'calendar',
+  'drag',  'calendar',
   'phone',
   'log-out',
   'log-in',
@@ -83,6 +82,34 @@ const featureIcons: IconType[] = [
   'redo',
   'undo',
 ];
+
+const filledIcons: IconType[] = [
+  'star',
+  'heart',
+  'bell',
+  'user',
+  'users',
+  'home',
+  'message',
+  'cart',
+  'shop',
+  'package',
+  'folder',
+  'file',
+  'phone',
+  'moon',
+  'sun',
+];
+
+const statusFilledIcons: IconType[] = [
+  'circle-check',
+  'circle-x',
+  'circle-exclamation-point',
+  'circle-question-mark',
+  'info',
+];
+
+const lineIcons: IconType[] = ['add', 'close', 'check', 'search', 'edit', 'save'];
 
 const copyWithTextarea = (text: string) => {
   try {
@@ -135,9 +162,10 @@ interface IconCellOptions {
   label: string;
   size?: IconSizeType | number;
   color?: string;
+  filled?: boolean;
 }
 
-const renderIconCell = ({ key, icon, label, size, color }: IconCellOptions) => (
+const renderIconCell = ({ key, icon, label, size, color, filled }: IconCellOptions) => (
   <button
     key={key}
     type="button"
@@ -147,21 +175,21 @@ const renderIconCell = ({ key, icon, label, size, color }: IconCellOptions) => (
       void copyIconName(icon);
     }}
   >
-    <Icon type={icon} size={size} color={color} />
+    <Icon type={icon} size={size} color={color} filled={filled} />
     <span className="icon-group-item-label">{label}</span>
   </button>
 );
 
-const renderStaticCell = ({ key, icon, label, size, color }: IconCellOptions) => (
+const renderStaticCell = ({ key, icon, label, size, color, filled }: IconCellOptions) => (
   <div key={key} className="icon-group-item">
-    <Icon type={icon} size={size} color={color} />
+    <Icon type={icon} size={size} color={color} filled={filled} />
     <span className="icon-group-item-label">{label}</span>
   </div>
 );
 
 const iconDemo: DemoConfig = {
   intro:
-    'Icon 的图标统一由 Lucide（lucide-react，按需引入）渲染，type 与 Lucide 图标名保持一致；部分类型保留语义化别名，如delete → Trash；项目内自研图标由组件内的 localIcons 本地 SVG 实现兜底，如github，调用方无需区分具体来源。',
+    'Icon 的图标统一由 Lucide（lucide-react，按需引入）渲染，type 与 Lucide 图标名保持一致；部分类型保留语义化别名，如delete → Trash；项目内自研图标由组件内的 localIcons 本地 SVG 实现兜底，如github，调用方无需区分具体来源。开启 filled 后，支持填充的图标渲染为实心，状态图标填充后内部符号镂空，不支持的图标保持原有线性样式，无需引入额外的实心图标资源。',
   demos: [
     {
       title: '基础图标',
@@ -216,6 +244,38 @@ const iconDemo: DemoConfig = {
       ),
     },
     {
+      title: '实心图标',
+      code: `// 闭合轮廓图标填充为实心\n<Icon type="star" filled />\n<Icon type="heart" filled />\n<Icon type="bell" filled />\n\n// 状态图标：实心圆形 + 内部符号镂空\n<Icon type="circle-check" filled />\n<Icon type="circle-x" filled />\n\n// 不支持的图标保持线性\n<Icon type="add" filled />\n<Icon type="check" filled />`,
+      render: (
+        <>
+          <div className="icon-group">
+            <div className="icon-group-title">闭合图标填充</div>
+            <div className="icon-group-content">
+              {filledIcons.map((icon: IconType) =>
+                renderIconCell({ key: icon, icon, label: icon, filled: true }),
+              )}
+            </div>
+          </div>
+          <div className="icon-group" style={{ marginTop: 20 }}>
+            <div className="icon-group-title">状态图标（内部镂空）</div>
+            <div className="icon-group-content">
+              {statusFilledIcons.map((icon: IconType) =>
+                renderIconCell({ key: icon, icon, label: icon, filled: true }),
+              )}
+            </div>
+          </div>
+          <div className="icon-group" style={{ marginTop: 20 }}>
+            <div className="icon-group-title">不支持填充（保持线性）</div>
+            <div className="icon-group-content">
+              {lineIcons.map((icon: IconType) =>
+                renderIconCell({ key: icon, icon, label: icon, filled: true }),
+              )}
+            </div>
+          </div>
+        </>
+      ),
+    },
+    {
       title: '图标尺寸',
       code: `<Icon type="add" size="xs" />\n<Icon type="add" size="sm" />\n<Icon type="add" size="md" />\n<Icon type="add" size="lg" />\n<Icon type="add" size="xl" />\n<Icon type="add" size={64} />`,
       render: (
@@ -264,6 +324,12 @@ const iconDemo: DemoConfig = {
     },
     { prop: 'color', desc: '图标颜色，未设置时继承父级 color', type: 'string', default: 'inherit' },
     { prop: 'spin', desc: '是否旋转，常用于加载状态', type: 'boolean', default: 'false' },
+    {
+      prop: 'filled',
+      desc: '实心风格：普通图标实心填充，状态图标填充后内部符号镂空，不支持填充的保持线性',
+      type: 'boolean',
+      default: 'false',
+    },
   ],
 };
 

@@ -44,6 +44,20 @@
   }
 }
 
+// 状态图标实心：白色圆形作为可见区域，内部符号绘制为黑色形成镂空
+.zdy-icon-status-mask {
+  circle {
+    fill: #fff;
+    stroke: #fff;
+  }
+
+  path,
+  line {
+    fill: none;
+    stroke: #000;
+  }
+}
+
 .icon-group {
   &-title {
     font-size: 14px;

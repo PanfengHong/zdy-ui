@@ -36,10 +36,10 @@ const MessageItem: React.FC<MessageItemProps> = ({
   };
 
   const iconMap: Record<MessageType, React.ReactNode> = {
-    success: (<Icon type='circle-check' size={18} />),
-    info: (<Icon type='info' size={18} />),
-    warning: (<Icon type='circle-exclamation-point' size={18} />),
-    error: (<Icon type='circle-x' size={18} />)
+    success: (<Icon type='circle-check' size={18} filled />),
+    info: (<Icon type='info' size={18} filled />),
+    warning: (<Icon type='circle-exclamation-point' size={18} filled />),
+    error: (<Icon type='circle-x' size={18} filled />)
   };
 
   return (

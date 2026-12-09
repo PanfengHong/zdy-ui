@@ -87,4 +87,6 @@ export interface BaseIconProps extends BaseComponentProps {
   size?: IconSizeType | number;
   color?: string;
   spin?: boolean;
+  // 实心风格：可填充图标渲染为实心，状态图标镂空内部符号，其余保持线性
+  filled?: boolean;
 }

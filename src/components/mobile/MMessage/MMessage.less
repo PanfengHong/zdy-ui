@@ -38,10 +38,10 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  min-height: 56px;
-  padding: 12px 10px 12px 14px;
+  min-height: 44px;
+  padding: 10px 10px 10px 12px;
   color: @text-color;
   font-size: @mobile-font-size-small;
   line-height: 1.45;
@@ -61,19 +61,19 @@
   }
 
   &--info .zdy-mobile-message-icon {
-    background-color: @primary-color;
+    color: @primary-color;
   }
 
   &--success .zdy-mobile-message-icon {
-    background-color: @success-color;
+    color: @success-color;
   }
 
   &--warning .zdy-mobile-message-icon {
-    background-color: @warning-color;
+    color: @warning-color;
   }
 
   &--error .zdy-mobile-message-icon {
-    background-color: @error-color;
+    color: @error-color;
   }
 }
 
@@ -83,16 +83,14 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
-  color: #fff;
-  background-color: @primary-color;
-  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  color: @primary-color;
 
-  svg {
+  > .zdy-icon > svg {
     display: block;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -113,7 +111,7 @@
   box-sizing: border-box;
   width: 44px;
   height: 44px;
-  margin: -12px -10px -12px 0;
+  margin: -10px -10px -10px 0;
   padding: 0;
   color: @text-color-secondary;
   background: transparent;

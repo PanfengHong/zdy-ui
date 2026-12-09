@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import classNames from 'classnames';
 import { useLatest } from '../../../hooks/useLatest';
+import Icon from '../../shared/Icon/Icon';
 
 import './MMessage.less';
 import type {
@@ -19,52 +20,11 @@ const ANIMATION_DURATION = 200;
 
 const noop = () => {};
 
-const InfoIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-    <path d="M12 10.8v5.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    <circle cx="12" cy="7.8" r="1" fill="currentColor" />
-  </svg>
-);
-
-const SuccessIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-    <path
-      d="M8 12.3l2.7 2.7 5.5-5.8"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const WarningIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-    <path d="M12 7.8v5.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    <circle cx="12" cy="16.4" r="1" fill="currentColor" />
-  </svg>
-);
-
-const ErrorIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-    <path
-      d="M9.2 9.2l5.6 5.6m0-5.6l-5.6 5.6"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 const typeIconMap: Record<MMessageType, ReactNode> = {
-  info: <InfoIcon />,
-  success: <SuccessIcon />,
-  warning: <WarningIcon />,
-  error: <ErrorIcon />
+  info: <Icon type="info" size={18} filled />,
+  success: <Icon type="circle-check" size={18} filled />,
+  warning: <Icon type="circle-exclamation-point" size={18} filled />,
+  error: <Icon type="circle-x" size={18} filled />
 };
 
 interface MessageLayerProps {

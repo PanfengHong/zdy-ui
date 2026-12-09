@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import { useId } from 'react';
 import type { ReactNode } from 'react';
 import {
   ArrowDown,
@@ -189,26 +190,127 @@ const sizeMap: Record<IconSizeType, number> = {
   'xl': 32,
 };
 
-const Icon = ({ type = 'add', size = 'md', color, spin = false, className, style }: BaseIconProps) => {
+/**
+ * 实心模式下可安全填充的图标。
+ * 这些图标的轮廓相对完整，fill 后能得到清晰的实心剪影；
+ * 其余线性图标（箭头、加号等）不支持填充，保持原有线性样式。
+ */
+const fillableIcons = new Set<IconType>([
+  'star',
+  'heart',
+  'bell',
+  'thumbs-up',
+  'thumbs-down',
+  'user',
+  'users',
+  'home',
+  'message',
+  'cart',
+  'shop',
+  'package',
+  'folder',
+  'folder-open',
+  'file',
+  'phone',
+  'moon',
+  'sun',
+]);
+
+/**
+ * 状态类图标：实心时填充外圈圆形，并把内部状态符号镂空，
+ * 通过 SVG mask 保证符号透出背景而不是被填充覆盖。
+ */
+const statusIcons = new Set<IconType>([
+  'circle-check',
+  'circle-x',
+  'circle-exclamation-point',
+  'circle-question-mark',
+  'info',
+]);
+
+const Icon = ({
+  type = 'add',
+  size = 'md',
+  color,
+  spin = false,
+  filled = false,
+  className,
+  style
+}: BaseIconProps) => {
   const iconSize = typeof size === 'number' ? size : sizeMap[size];
   const localNode = localIcons[type];
   const LucideComponent = lucideIcons[type];
+  const canFill = filled && fillableIcons.has(type);
+  const statusFilled = filled && statusIcons.has(type);
+  // 仅可填充图标在实心模式下调整描边，其余图标保持默认线性样式
+  const strokeWidth = canFill ? 1.5 : 2;
+  // useId 可能包含特殊字符，用作 url(#id) 前先清理
+  const maskId = `zdy-icon-mask-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+  const renderStatusFilled = () => {
+    if (!LucideComponent) return null;
+    return (
+      <svg
+        width={iconSize}
+        height={iconSize}
+        viewBox="0 0 24 24"
+        className="zdy-icon-status-filled"
+      >
+        <defs>
+          <mask
+            id={maskId}
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="24"
+            height="24"
+          >
+            <g className="zdy-icon-status-mask">
+              <LucideComponent size={24} strokeWidth={2} />
+            </g>
+          </mask>
+        </defs>
+        <rect
+          x="0"
+          y="0"
+          width="24"
+          height="24"
+          fill="currentColor"
+          mask={`url(#${maskId})`}
+        />
+      </svg>
+    );
+  };
 
   return (
     <span
-      className={classNames('zdy-icon', `zdy-icon--${type}`, { 'zdy-icon--spin': spin }, className)}
+      className={classNames(
+        'zdy-icon',
+        `zdy-icon--${type}`,
+        {
+          'zdy-icon--spin': spin,
+          'zdy-icon--filled': filled
+        },
+        className
+      )}
       style={{ color, ...style }}
     >
-      {LucideComponent ? (
-        <LucideComponent size={iconSize} strokeWidth={2} />
+      {statusFilled ? (
+        renderStatusFilled()
+      ) : LucideComponent ? (
+        <LucideComponent
+          size={iconSize}
+          strokeWidth={strokeWidth}
+          fill={canFill ? 'currentColor' : 'none'}
+        />
       ) : localNode ? (
         <svg
           width={iconSize}
           height={iconSize}
           viewBox="0 0 24 24"
-          fill="none"
+          fill={canFill ? 'currentColor' : 'none'}
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeLinejoin="round"
         >
