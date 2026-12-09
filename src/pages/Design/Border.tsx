@@ -1,11 +1,15 @@
 const DesignBorderPage = () => {
   const borderRadii = [
     { name: 'none', value: '0px' },
-    { name: 'sm', value: '2px' },
-    { name: 'base', value: '4px' },
+    { name: 'xs', value: '2px' },
+    { name: 'sm', value: '4px' },
+    { name: 'base', value: '5px' },
     { name: 'md', value: '6px' },
     { name: 'lg', value: '8px' },
-    { name: 'xl', value: '12px' },
+    { name: 'xl', value: '10px' },
+    { name: '2xl', value: '12px' },
+    { name: '3xl', value: '16px' },
+    { name: 'round', value: '20px' },
     { name: 'full', value: '9999px' },
   ];
 

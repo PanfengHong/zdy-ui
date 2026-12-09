@@ -1,3 +1,5 @@
+@import '../../../styles/variables.less';
+
 // -------- 通用拖拽手柄 --------
 // touch-action: none 让移动端从手柄起拖时不会触发页面滚动
 .zdy-sortable-handle {
@@ -6,7 +8,7 @@
   justify-content: center;
   flex: none;
   color: var(--muted-foreground, rgba(0, 0, 0, 0.45));
-  border-radius: 4px;
+  border-radius: @border-radius-sm;
   cursor: grab;
   touch-action: none;
   user-select: none;

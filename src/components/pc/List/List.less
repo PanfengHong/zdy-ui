@@ -2,7 +2,7 @@
 .zdy-list {
   width: 100%;
   background: #fff;
-  border-radius: 8px;
+  border-radius: @border-radius-lg;
   overflow: hidden;
 
   .zdy-list-header {
@@ -225,7 +225,7 @@
   .zdy-list-card {
     width: 100%;
     border: 1px solid var(--zdy-border-color-split);
-    border-radius: 8px;
+    border-radius: @border-radius-lg;
     padding: 16px;
     transition: box-shadow 0.2s, border-color 0.2s;
     display: flex;
@@ -321,7 +321,7 @@
 
   .zdy-list-loading-line {
     height: 14px;
-    border-radius: 4px;
+    border-radius: @border-radius-sm;
     background: linear-gradient(90deg, var(--zdy-border-color-split) 25%, var(--zdy-border-color-strong) 50%, var(--zdy-border-color-split) 75%);
     background-size: 200% 100%;
     animation: zdy-list-shimmer 1.5s infinite;

@@ -49,7 +49,7 @@
     top: 0;
     right: 0;
     bottom: 0;
-    border-radius: 16px 0 0 16px;
+    border-radius: @border-radius-3xl 0 0 @border-radius-3xl;
     box-shadow: -8px 0 32px rgba(15, 23, 42, 0.12);
     transform: translate3d(100%, 0, 0);
   }
@@ -58,7 +58,7 @@
     top: 0;
     left: 0;
     bottom: 0;
-    border-radius: 0 16px 16px 0;
+    border-radius: 0 @border-radius-3xl @border-radius-3xl 0;
     box-shadow: 8px 0 32px rgba(15, 23, 42, 0.12);
     transform: translate3d(-100%, 0, 0);
   }
@@ -67,7 +67,7 @@
     top: 0;
     right: 0;
     left: 0;
-    border-radius: 0 0 20px 20px;
+    border-radius: 0 0 @border-radius-round @border-radius-round;
     box-shadow: 0 8px 32px rgba(15, 23, 42, 0.12);
     transform: translate3d(0, -100%, 0);
   }
@@ -76,7 +76,7 @@
     right: 0;
     bottom: 0;
     left: 0;
-    border-radius: 20px 20px 0 0;
+    border-radius: @border-radius-round @border-radius-round 0 0;
     box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.12);
     transform: translate3d(0, 100%, 0);
   }

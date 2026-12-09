@@ -21,7 +21,7 @@
   position: relative;
   aspect-ratio: 1;
   border: 1px solid @border-color-split;
-  border-radius: 10px;
+  border-radius: @border-radius-xl;
   background-color: #f2f4f8;
   overflow: hidden;
 
@@ -99,7 +99,7 @@
   min-height: 28px;
   padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 999px;
+  border-radius: @border-radius-full;
   background-color: transparent;
   color: #fff;
   font-size: @mobile-font-size-small;
@@ -153,7 +153,7 @@
   gap: 6px;
   aspect-ratio: 1;
   border: 1px dashed var(--zdy-border-color-strong);
-  border-radius: 10px;
+  border-radius: @border-radius-xl;
   background-color: #fafbfc;
   color: @text-color-secondary;
   font-size: @mobile-font-size-small;
@@ -222,7 +222,7 @@
   &-image {
     max-width: 100%;
     max-height: 100%;
-    border-radius: 8px;
+    border-radius: @border-radius-lg;
     object-fit: contain;
   }
 

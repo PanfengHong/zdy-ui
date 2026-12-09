@@ -68,7 +68,7 @@ const MCarousel = ({
       transformOrigin: 'center center',
       zIndex: isActive ? 100 : 100 - absOffset * 10,
       opacity,
-      borderRadius: 12,
+      borderRadius: 'var(--zdy-border-radius-2xl)',
       overflow: 'hidden',
       boxShadow: isActive
         ? '0 12px 32px rgba(15, 23, 42, 0.22)'

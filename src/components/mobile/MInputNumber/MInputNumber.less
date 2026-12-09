@@ -9,7 +9,7 @@
   overflow: hidden;
   background-color: #fff;
   border: 2px solid @border-color;
-  border-radius: 12px;
+  border-radius: @border-radius-2xl;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   -webkit-tap-highlight-color: transparent;
 
@@ -79,7 +79,7 @@
 
   &--small {
     height: 40px;
-    border-radius: 8px;
+    border-radius: @border-radius-lg;
 
     .zdy-mobile-input-number__input {
       font-size: @mobile-font-size-small;
@@ -93,7 +93,7 @@
 
   &--large {
     height: 56px;
-    border-radius: 16px;
+    border-radius: @border-radius-3xl;
 
     .zdy-mobile-input-number__input {
       font-size: @mobile-font-size-large;

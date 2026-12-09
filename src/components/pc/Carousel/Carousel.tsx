@@ -234,7 +234,7 @@ const Carousel: React.FC<BaseCarouselProps> = ({
         transformOrigin: 'center center',
         zIndex: z,
         opacity,
-        borderRadius: 12,
+        borderRadius: 'var(--zdy-border-radius-2xl)',
         overflow: 'hidden',
         boxShadow: isActive
           ? '0 16px 40px rgba(15, 23, 42, 0.22)'

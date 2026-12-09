@@ -34,7 +34,7 @@
   align-items: flex-start;
   padding: 16px;
   background-color: #fff;
-  border-radius: 4px;
+  border-radius: @border-radius-lg;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   width: 336px;
   pointer-events: auto;
@@ -43,27 +43,10 @@
   animation: notificationSlideIn 0.3s ease;
   position: relative;
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 4px;
-  }
-
-  &--success::before {
-    background-color: @success-color;
-  }
-
   &--success {
     .zdy-notification-icon {
       color: @success-color;
     }
-  }
-
-  &--info::before {
-    background-color: @primary-color;
   }
 
   &--info {
@@ -72,18 +55,10 @@
     }
   }
 
-  &--warning::before {
-    background-color: @warning-color;
-  }
-
   &--warning {
     .zdy-notification-icon {
       color: @warning-color;
     }
-  }
-
-  &--error::before {
-    background-color: @error-color;
   }
 
   &--error {
@@ -132,7 +107,7 @@
   color: @text-color-secondary;
   transition: color 0.2s ease;
   flex-shrink: 0;
-  border-radius: 2px;
+  border-radius: @border-radius-xs;
   display: flex;
   align-items: center;
   justify-content: center;
