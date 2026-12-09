@@ -15,7 +15,7 @@ const coverStyle = {
 
 const cardDemo: DemoConfig = {
   intro:
-    '卡片用于承载信息与操作，支持标题、额外操作、封面、底部操作区，以及边框与悬停浮起等展示形态。',
+    '卡片用于承载信息与操作，支持封面、标题、额外操作与底部操作区，以及边框与悬停浮起等展示形态。',
   demos: [
     {
       title: '基础用法',
@@ -65,6 +65,67 @@ const cardDemo: DemoConfig = {
       render: (
         <Card cover={<div style={coverStyle}>封面区域</div>} title="封面卡片" style={{ width: 300 }}>
           <p style={{ margin: 0 }}>封面内容会显示在标题上方。</p>
+        </Card>
+      ),
+    },
+    {
+      title: '图文卡片',
+      code: `
+<Card
+  style={{ width: 300 }}
+  cover={<div style={{ height: 180, background: 'linear-gradient(135deg, #dbeafe, #93c5fd)' }} />}
+  actions={[
+    <Icon key="settings" type="settings" />,
+    <Icon key="edit" type="edit" />,
+    <Icon key="more" type="more" />,
+  ]}
+>
+  <div style={{ display: 'flex', gap: 12 }}>
+    <img src="avatar.png" alt="" width={32} height={32} style={{ borderRadius: '50%' }} />
+    <div>
+      <div style={{ fontSize: 16, fontWeight: 700, color: '#1f2329' }}>Card title</div>
+      <div style={{ marginTop: 4, color: '#8a9099' }}>This is the description</div>
+    </div>
+  </div>
+</Card>
+      `.trim(),
+      render: (
+        <Card
+          style={{ width: 300 }}
+          cover={<div style={{ height: 180, background: 'linear-gradient(135deg, #dbeafe, #93c5fd 55%, #1e3a8a)' }} />}
+          actions={[
+            <Icon key="settings" type="settings" size="sm" />,
+            <Icon key="edit" type="edit" size="sm" />,
+            <Icon key="more" type="more" size="sm" />,
+          ]}
+        >
+          <div style={{ display: 'flex', gap: 12 }}>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flex: 'none',
+                width: 32,
+                height: 32,
+                borderRadius: '50%',
+                background: '#e0f2fe',
+                color: '#0369a1',
+                fontSize: 13,
+                fontWeight: 600,
+              }}
+            >
+              Z
+            </span>
+            <div>
+              <div style={{ fontSize: 16, fontWeight: 700, color: '#1f2329', lineHeight: 1.4 }}>
+                Card title
+              </div>
+              <div style={{ marginTop: 4, color: '#8a9099', lineHeight: 1.5 }}>
+                This is the description
+              </div>
+            </div>
+          </div>
         </Card>
       ),
     },

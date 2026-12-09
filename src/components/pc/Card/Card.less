@@ -6,8 +6,8 @@
   box-sizing: border-box;
   overflow: hidden;
   background-color: var(--zdy-bg-container);
-  border: 1px solid @border-color;
-  border-radius: @border-radius-lg;
+  border: 1px solid @border-color-strong;
+  border-radius: @border-radius-3xl;
   transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 
   &--borderless {
@@ -26,6 +26,7 @@
 
   &__cover {
     overflow: hidden;
+    border-radius: @border-radius-2xl @border-radius-2xl 0 0;
 
     > img {
       display: block;
@@ -38,8 +39,7 @@
     align-items: center;
     gap: 12px;
     min-height: 56px;
-    padding: 0 24px;
-    border-bottom: 1px solid @border-color-split;
+    padding: 0 20px;
   }
 
   &__title {
@@ -47,8 +47,8 @@
     min-width: 0;
     color: @text-color;
     font-size: @pc-font-size-large;
-    font-weight: 600;
-    line-height: 1.5;
+    font-weight: 700;
+    line-height: 1.4;
   }
 
   &__extra {
@@ -59,7 +59,7 @@
 
   &__body {
     flex: 1;
-    padding: 24px;
+    padding: 20px;
     color: @text-color;
     font-size: @pc-font-size-base;
     line-height: 1.6;
@@ -76,7 +76,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 12px 8px;
+    padding: 14px 8px;
     color: @text-color-secondary;
     font-size: @pc-font-size-base;
     cursor: pointer;
@@ -92,7 +92,18 @@
     }
 
     & + & {
-      border-left: 1px solid @border-color-split;
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 1px;
+        height: 20px;
+        background-color: @border-color-split;
+        transform: translateY(-50%);
+      }
     }
 
     &:hover {
@@ -102,6 +113,10 @@
   }
 
   &--small {
+    .zdy-card__cover {
+      border-radius: 0 0 @border-radius-lg @border-radius-lg;
+    }
+
     .zdy-card__head {
       min-height: 44px;
       padding: 0 16px;
@@ -116,7 +131,7 @@
     }
 
     .zdy-card__action {
-      padding: 8px;
+      padding: 10px 8px;
       font-size: @pc-font-size-small;
     }
   }

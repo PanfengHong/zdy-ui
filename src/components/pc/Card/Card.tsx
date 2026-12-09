@@ -16,6 +16,7 @@ const Card = ({
   children,
 }: BaseCardProps) => {
   const hasHead = Boolean(title) || Boolean(extra);
+  const hasBody = children !== undefined && children !== null;
   const hasActions = Boolean(actions && actions.length > 0);
 
   return (
@@ -36,7 +37,7 @@ const Card = ({
           {extra && <div className="zdy-card__extra">{extra}</div>}
         </div>
       )}
-      <div className="zdy-card__body">{children}</div>
+      {hasBody && <div className="zdy-card__body">{children}</div>}
       {hasActions && (
         <div className="zdy-card__actions">
           {actions?.map((action, index) => (
