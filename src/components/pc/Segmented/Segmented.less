@@ -1,0 +1,105 @@
+@import '../../../styles/variables.less';
+
+.zdy-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: @border-radius-lg;
+  background: #f5f7fa;
+
+  &--block {
+    display: flex;
+    width: 100%;
+
+    .zdy-segmented-item {
+      flex: 1;
+    }
+  }
+
+  &-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    height: 32px;
+    padding: 0 16px;
+    border: none;
+    border-radius: @border-radius-base;
+    background: transparent;
+    color: @text-color-secondary;
+    font-size: @pc-font-size-base;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover:not(.zdy-segmented-item--active):not(:disabled) {
+      color: @text-color;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--zdy-color-primary);
+      outline-offset: 1px;
+    }
+
+    &--active {
+      color: @text-color;
+      font-weight: 500;
+    }
+
+    &--disabled {
+      color: @text-color-disabled;
+      cursor: not-allowed;
+    }
+  }
+
+  &-item-icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
+
+  &-item-label {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    border-radius: @border-radius-base;
+    background: var(--zdy-bg-container);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // ======== 尺寸 ========
+  &--small .zdy-segmented-item {
+    height: 28px;
+    padding: 0 12px;
+    font-size: @pc-font-size-small;
+  }
+
+  &--large .zdy-segmented-item {
+    height: 36px;
+    padding: 0 20px;
+  }
+}

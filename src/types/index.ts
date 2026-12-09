@@ -72,6 +72,7 @@ export * from '../components/pc/Result/types';
 export * from '../components/pc/Radio/types';
 export * from '../components/pc/Rate/types';
 export * from '../components/pc/Select/types';
+export * from '../components/pc/Segmented/types';
 export * from '../components/pc/Skeleton/types';
 export * from '../components/pc/Slider/types';
 export * from '../components/pc/Steps/types';

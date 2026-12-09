@@ -132,6 +132,7 @@ export const menuGroups: MenuGroup[] = [
       { id: 'select', label: 'Select 下拉选择', icon: '📋', type: 'component', component: 'Select', path: '/components/Select', thumbnail: 'select' },
       { id: 'cascader', label: 'Cascader 级联选择', icon: '🗂️', type: 'component', component: 'Cascader', path: '/components/Cascader' },
       { id: 'radio', label: 'Radio 单选框', icon: '⭕', type: 'component', component: 'Radio', path: '/components/Radio', thumbnail: 'radio' },
+      { id: 'segmented', label: 'Segmented 分段控制器', icon: '🎛️', type: 'component', component: 'Segmented', path: '/components/Segmented' },
       { id: 'checkbox', label: 'Checkbox 多选框', icon: '☑️', type: 'component', component: 'Checkbox', path: '/components/Checkbox', thumbnail: 'checkbox' },
       { id: 'upload', label: 'Upload 上传', icon: '📤', type: 'component', component: 'Upload', path: '/components/Upload', thumbnail: 'upload' },
       { id: 'switch', label: 'Switch 开关', icon: '🔘', type: 'component', component: 'Switch', path: '/components/Switch', thumbnail: 'switch' },
