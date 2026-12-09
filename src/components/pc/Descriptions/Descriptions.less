@@ -1,0 +1,119 @@
+@import '../../../styles/variables.less';
+
+.zdy-descriptions {
+  box-sizing: border-box;
+  color: @text-color;
+  font-size: @pc-font-size-base;
+  line-height: 1.5;
+
+  &-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  &-title {
+    color: @text-color;
+    font-size: @pc-font-size-large;
+    font-weight: 600;
+  }
+
+  &-extra {
+    margin-left: auto;
+  }
+
+  // ======== 无边框布局 ========
+  &-items {
+    display: grid;
+    row-gap: 16px;
+    column-gap: 24px;
+  }
+
+  &-item {
+    display: flex;
+    min-width: 0;
+  }
+
+  &-label {
+    flex: none;
+    margin-right: 8px;
+    color: @text-color-secondary;
+  }
+
+  &-content {
+    flex: 1;
+    min-width: 0;
+    color: @text-color;
+    word-break: break-word;
+  }
+
+  &-colon {
+    margin-left: 1px;
+  }
+
+  // ======== 竖向布局 ========
+  &--vertical:not(.zdy-descriptions--bordered) {
+    .zdy-descriptions-item {
+      flex-direction: column;
+    }
+
+    .zdy-descriptions-label {
+      margin-right: 0;
+      margin-bottom: 4px;
+    }
+  }
+
+  // ======== 带边框布局 ========
+  &--bordered {
+    .zdy-descriptions-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .zdy-descriptions-label,
+    .zdy-descriptions-content,
+    .zdy-descriptions-cell--fill {
+      padding: 12px 16px;
+      border: 1px solid @border-color-split;
+      font-weight: 400;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .zdy-descriptions-label {
+      margin: 0;
+      background: var(--zdy-bg-light);
+      color: @text-color-secondary;
+      font-weight: 500;
+    }
+
+    .zdy-descriptions-content {
+      background: var(--zdy-bg-container);
+      color: @text-color;
+      word-break: break-word;
+    }
+  }
+
+  // ======== 小尺寸 ========
+  &--small {
+    font-size: @pc-font-size-small;
+
+    .zdy-descriptions-items {
+      row-gap: 12px;
+      column-gap: 16px;
+    }
+
+    .zdy-descriptions-title {
+      font-size: @pc-font-size-base;
+    }
+
+    &.zdy-descriptions--bordered {
+      .zdy-descriptions-label,
+      .zdy-descriptions-content,
+      .zdy-descriptions-cell--fill {
+        padding: 8px 12px;
+      }
+    }
+  }
+}

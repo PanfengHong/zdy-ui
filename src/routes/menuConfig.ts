@@ -103,6 +103,7 @@ export const menuGroups: MenuGroup[] = [
       { id: 'tree', label: 'Tree 树形控件', icon: '🌳', type: 'component', component: 'Tree', path: '/components/Tree', thumbnail: 'tree' },
       { id: 'calendar', label: 'Calendar 日历', icon: '📅', type: 'component', component: 'Calendar', path: '/components/Calendar', thumbnail: 'calendar' },
       { id: 'empty', label: 'Empty 空状态', icon: '📭', type: 'component', component: 'Empty', path: '/components/Empty', thumbnail: 'empty' },
+      { id: 'descriptions', label: 'Descriptions 描述列表', icon: '📃', type: 'component', component: 'Descriptions', path: '/components/Descriptions' },
       { id: 'image', label: 'Image 图片', icon: '🖼️', type: 'component', component: 'Image', path: '/components/Image', thumbnail: 'image' },
       { id: 'popover', label: 'Popover 气泡', icon: '💭', type: 'component', component: 'Popover', path: '/components/Popover', thumbnail: 'popover' },
       { id: 'popconfirm', label: 'Popconfirm 气泡确认框', icon: '❓', type: 'component', component: 'Popconfirm', path: '/components/Popconfirm' },

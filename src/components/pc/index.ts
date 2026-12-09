@@ -37,6 +37,7 @@ export { default as Tabs } from './Tabs';
 export { default as Tree } from './Tree';
 export { default as Calendar } from './Calendar';
 export { default as Empty } from './Empty';
+export { default as Descriptions } from './Descriptions';
 export { default as Popover } from './Popover';
 export { default as Popconfirm } from './Popconfirm';
 export { default as Tooltip } from './Tooltip';
