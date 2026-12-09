@@ -39,6 +39,36 @@
     }
   }
 
+  // -------- 拖拽排序 --------
+  .zdy-list-sortable-item {
+    display: flex;
+    align-items: stretch;
+
+    .zdy-list-item {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  // 拖拽模式下分隔线挂在外层包裹上，避免逐项 :last-child 失效
+  .zdy-list-items--split .zdy-list-sortable-item {
+    border-bottom: 1px solid var(--zdy-border-color-split);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .zdy-list-item {
+      border-bottom: none;
+    }
+  }
+
+  .zdy-list-drag-handle {
+    width: 24px;
+    height: 24px;
+    margin: 16px 0 0 8px;
+  }
+
   .zdy-list-item {
     display: flex;
     padding: 16px 24px;

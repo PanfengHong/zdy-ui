@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import List from './List';
+import type { ListItemProps } from './types';
 
 const defaultData = [
   {
@@ -91,6 +93,19 @@ const paginationData = Array.from({ length: 23 }).map((_, i) => ({
   content: `这是第 ${i + 1} 项的详细内容，展示列表的分页功能。`,
 }));
 
+const DragListDemo = () => {
+  const [data, setData] = useState<ListItemProps[]>(defaultData);
+  return (
+    <div style={{ maxWidth: 640 }}>
+      <List
+        dataSource={data}
+        draggable
+        onDragEnd={(_from, _to, newData) => setData(newData)}
+      />
+    </div>
+  );
+};
+
 const listDemo: DemoConfig = {
   demos: [
     {
@@ -154,6 +169,17 @@ const listDemo: DemoConfig = {
           />
         </div>
       ),
+    },
+    {
+      title: '拖拽排序',
+      code: `const [data, setData] = useState(listData);
+
+<List
+  dataSource={data}
+  draggable
+  onDragEnd={(from, to, newData) => setData(newData)}
+/>`,
+      render: <DragListDemo />,
     },
     {
       title: '带分页',
@@ -225,6 +251,8 @@ const listDemo: DemoConfig = {
     { prop: 'grid', desc: '栅格配置', type: '{ column, gutter, ... }', default: '-' },
     { prop: 'dataSource', desc: '数据源', type: 'ListItemProps[]', default: '-' },
     { prop: 'renderItem', desc: '自定义渲染', type: '(item, index) => ReactNode', default: '-' },
+    { prop: 'draggable', desc: '是否开启拖拽排序（栅格布局下不生效）', type: 'boolean', default: 'false' },
+    { prop: 'onDragEnd', desc: '拖拽排序完成回调，返回重排后的完整数据', type: '(from, to, newData) => void', default: '-' },
     { prop: 'pagination', desc: '分页配置；分页按钮由 Pagination 的 list 模式统一提供', type: 'false | PaginationConfig', default: 'false' },
     { prop: 'locale', desc: '国际化配置', type: '{ emptyText }', default: '-' },
   ],

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import MTable from './MTable';
 import type { RowAction, TableColumn } from './types';
@@ -42,6 +43,31 @@ const rowActions: RowAction<TaskRecord>[] = [
   { key: 'detail', label: '查看详情', onClick: (record) => console.log('查看详情', record) },
   { key: 'done', label: '标记完成', danger: true, onClick: (record) => console.log('标记完成', record) }
 ];
+
+const DragMTableDemo = () => {
+  const [tableData, setTableData] = useState<TaskRecord[]>(dataSource);
+  const [cardData, setCardData] = useState<TaskRecord[]>(dataSource);
+
+  return (
+    <div className="mdemo-stack">
+      <div className="mdemo-tip">表格模式：拖动左侧手柄排序</div>
+      <MTable
+        columns={columns}
+        dataSource={tableData}
+        draggable
+        onDragEnd={(_from, _to, newData) => setTableData(newData)}
+      />
+      <div className="mdemo-tip">卡片模式：拖动右上角手柄排序</div>
+      <MTable
+        mode="card"
+        columns={columns}
+        dataSource={cardData}
+        draggable
+        onDragEnd={(_from, _to, newData) => setCardData(newData)}
+      />
+    </div>
+  );
+};
 
 const mTableDemo: DemoConfig = {
   intro:
@@ -100,6 +126,20 @@ const mTableDemo: DemoConfig = {
       )
     },
     {
+      title: '拖拽排序',
+      desc: '开启 draggable 后，表格模式在首列前增加拖拽列，卡片模式在右上角显示手柄，拖动即可调整行顺序。',
+      code: `const [data, setData] = useState(tableData);
+
+<MTable
+  columns={columns}
+  dataSource={data}
+  draggable
+  onDragEnd={(from, to, newData) => setData(newData)}
+/>
+<MTable mode="card" columns={columns} dataSource={data} draggable onDragEnd={onDragEnd} />`,
+      render: <DragMTableDemo />
+    },
+    {
       title: '分页',
       desc: 'pagination 配置每页条数，默认表格模式同样复用 MPagination；demo 中传 inline 以适配手机预览容器。',
       code: `<MTable
@@ -132,6 +172,8 @@ const mTableDemo: DemoConfig = {
     { prop: 'rowActions', desc: '行操作：表格模式渲染为操作列，卡片模式左滑后展示', type: 'RowAction[]', default: '-' },
     { prop: 'renderCard', desc: '卡片模式下自定义整张卡片渲染', type: '(record, index) => ReactNode', default: '-' },
     { prop: 'pagination', desc: '分页配置，false 表示不分页', type: 'boolean | TablePaginationConfig', default: 'false' },
+    { prop: 'draggable', desc: '是否开启行拖拽排序', type: 'boolean', default: 'false' },
+    { prop: 'onDragEnd', desc: '拖拽排序完成回调，返回重排后的完整数据', type: '(from, to, newData) => void', default: '-' },
     { prop: 'inline', desc: '分页弹层内联渲染，用于手机预览容器', type: 'boolean', default: 'false' },
   ]
 };

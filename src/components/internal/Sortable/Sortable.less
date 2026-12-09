@@ -1,0 +1,44 @@
+// -------- 通用拖拽手柄 --------
+// touch-action: none 让移动端从手柄起拖时不会触发页面滚动
+.zdy-sortable-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--muted-foreground, rgba(0, 0, 0, 0.45));
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    color: var(--foreground, rgba(0, 0, 0, 0.85));
+    background-color: var(--muted, rgba(0, 0, 0, 0.04));
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+// -------- 拖拽中的项 --------
+// 拖拽库对拖动项使用 position: fixed + transform 实现平滑跟随，
+// 这里只补充悬浮感，不叠加会影响 transform 的过渡动画。
+div.zdy-sortable-item--dragging {
+  z-index: 100;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+// 表格行被拖起时需要切换为 table 显示模式，position: fixed 才能生效
+tr.zdy-sortable-item--dragging {
+  display: table;
+  z-index: 100;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.18));
+
+  > td {
+    background-color: var(--background, #fff);
+  }
+}

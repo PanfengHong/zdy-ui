@@ -54,8 +54,8 @@
     font-weight: 500;
   }
 
-  .zdy-mobile-table-grid th:first-child,
-  .zdy-mobile-table-grid td:first-child {
+  // 首个数据列吸附（拖拽列存在时用内联 left 让出空间）
+  .zdy-mobile-table-grid .zdy-mobile-table-sticky-col {
     position: sticky;
     left: 0;
     z-index: 2;
@@ -63,9 +63,32 @@
     box-shadow: 1px 0 0 @border-color-split;
   }
 
-  .zdy-mobile-table-grid th:first-child {
+  .zdy-mobile-table-grid th.zdy-mobile-table-sticky-col {
     z-index: 3;
     background: @background-color-hover;
+  }
+
+  // 拖拽列
+  .zdy-mobile-table-grid .zdy-mobile-table-drag-head,
+  .zdy-mobile-table-grid .zdy-mobile-table-drag-cell {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    padding: 0 6px;
+    background: #fff;
+  }
+
+  .zdy-mobile-table-grid th.zdy-mobile-table-drag-head {
+    z-index: 3;
+    background: @background-color-hover;
+  }
+
+  .zdy-mobile-table-grid .zdy-mobile-table-drag-cell .zdy-sortable-handle {
+    width: 32px;
+    height: 32px;
   }
 
   .zdy-mobile-table-grid .zdy-mobile-table-actions-head,
@@ -133,6 +156,26 @@
 
   .zdy-mobile-table-row {
     border-radius: @border-radius-lg;
+  }
+
+  // 卡片模式拖拽手柄悬浮在卡片右上角
+  .zdy-mobile-table-row--sortable {
+    position: relative;
+  }
+
+  .zdy-mobile-table-row--sortable .zdy-mobile-table-card-head {
+    padding-right: 36px;
+  }
+
+  .zdy-mobile-table-row--sortable .zdy-mobile-table-drag-handle {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    color: @text-color-secondary;
+    background: #fff;
   }
 
   .zdy-mobile-table-card {

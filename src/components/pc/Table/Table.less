@@ -7,7 +7,6 @@
   @primary-color 10%,
   var(--background)
 );
-@drop-indicator: @primary-color;
 // 固定列紧邻滚动区一侧的投影
 @fixed-elevation-left: 8px 0 8px -8px rgba(0, 0, 0, 0.18);
 @fixed-elevation-right: -8px 0 8px -8px rgba(0, 0, 0, 0.18);
@@ -94,11 +93,6 @@
         background-color: @selected-solid-hover;
       }
     }
-
-    // 拖拽源行
-    tr.zdy-table-row--dragging td {
-      opacity: 0.55;
-    }
   }
 
   // ===== 固定列 =====
@@ -143,47 +137,6 @@
   .zdy-table-wrapper--shadow-left & .zdy-table-cell--edge-right,
   .zdy-table-wrapper--shadow-left & thead th.zdy-table-cell--edge-right {
     box-shadow: @fixed-separator-r, @fixed-elevation-right;
-  }
-
-  // ===== 拖拽落点指示线（box-shadow，不占布局，行高零变化）=====
-  tbody tr.zdy-table-row--drop-before > td {
-    box-shadow: inset 0 2px 0 0 @drop-indicator;
-  }
-  tbody tr.zdy-table-row--drop-after > td {
-    box-shadow: inset 0 -2px 0 0 @drop-indicator;
-  }
-  // 指示线 + 固定列投影同时存在时合并
-  .zdy-table-wrapper--shadow-right
-    tbody
-    tr.zdy-table-row--drop-before
-    > td.zdy-table-cell--edge-left {
-    box-shadow:
-      inset 0 2px 0 0 @drop-indicator,
-      @fixed-elevation-left;
-  }
-  .zdy-table-wrapper--shadow-left
-    tbody
-    tr.zdy-table-row--drop-before
-    > td.zdy-table-cell--edge-right {
-    box-shadow:
-      inset 0 2px 0 0 @drop-indicator,
-      @fixed-elevation-right;
-  }
-  .zdy-table-wrapper--shadow-right
-    tbody
-    tr.zdy-table-row--drop-after
-    > td.zdy-table-cell--edge-left {
-    box-shadow:
-      inset 0 -2px 0 0 @drop-indicator,
-      @fixed-elevation-left;
-  }
-  .zdy-table-wrapper--shadow-left
-    tbody
-    tr.zdy-table-row--drop-after
-    > td.zdy-table-cell--edge-right {
-    box-shadow:
-      inset 0 -2px 0 0 @drop-indicator,
-      @fixed-elevation-right;
   }
 
   // ===== 辅助列宽 =====

@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import type { DemoConfig } from '../../../pages/Components/Demo/types';
 import MList from './MList';
+import type { ListItemProps } from './types';
 
 const baseData = [
   {
@@ -44,9 +46,101 @@ const pagedData = Array.from({ length: 9 }).map((_, index) => ({
   extra: `第 ${index + 1} 页`
 }));
 
+const DragMListDemo = () => {
+  const [data, setData] = useState<ListItemProps[]>(baseData);
+  return (
+    <div className="mdemo-stack">
+      <MList
+        dataSource={data}
+        draggable
+        onDragEnd={(_from, _to, newData) => setData(newData)}
+      />
+      <div className="mdemo-tip">长按左侧手柄拖动排序</div>
+    </div>
+  );
+};
+
+const PullRefreshListDemo = () => {
+  const [data, setData] = useState<ListItemProps[]>(baseData);
+  const handleRefresh = () =>
+    new Promise<void>(resolve => {
+      setTimeout(() => {
+        setData(prev => [
+          {
+            key: `refresh-${Date.now()}`,
+            title: `新消息 ${prev.length + 1}`,
+            description: '下拉刷新后获取到的最新消息。',
+            extra: '刚刚'
+          },
+          ...prev
+        ]);
+        resolve();
+      }, 1200);
+    });
+
+  return (
+    <div className="mdemo-stack">
+      <div className="mdemo-scroll-box">
+        <MList
+          dataSource={data}
+          pullToRefresh={{ onRefresh: handleRefresh }}
+        />
+      </div>
+      <div className="mdemo-tip">在列表顶部向下拖动，松开后触发刷新</div>
+    </div>
+  );
+};
+
+const LOAD_MORE_PAGE_SIZE = 6;
+const LOAD_MORE_TOTAL = 18;
+
+const createLoadMoreData = (start: number, count: number): ListItemProps[] =>
+  Array.from({ length: count }).map((_, index) => ({
+    key: `load-${start + index}`,
+    title: `任务 ${start + index + 1}`,
+    description: `上拉加载的第 ${start + index + 1} 条任务记录。`,
+    avatar: (
+      <span style={{ color: '#1677ff', fontSize: 16, fontWeight: 600 }}>
+        {start + index + 1}
+      </span>
+    ),
+    extra: '待处理'
+  }));
+
+const LoadMoreListDemo = () => {
+  const [data, setData] = useState<ListItemProps[]>(() =>
+    createLoadMoreData(0, LOAD_MORE_PAGE_SIZE)
+  );
+  const handleLoadMore = () =>
+    new Promise<void>(resolve => {
+      setTimeout(() => {
+        setData(prev => [
+          ...prev,
+          ...createLoadMoreData(prev.length, LOAD_MORE_PAGE_SIZE)
+        ]);
+        resolve();
+      }, 900);
+    });
+
+  return (
+    <div className="mdemo-stack">
+      <div className="mdemo-scroll-box">
+        <MList
+          dataSource={data}
+          loadMore={{
+            onLoadMore: handleLoadMore,
+            hasMore: data.length < LOAD_MORE_TOTAL
+          }}
+        />
+      </div>
+      <div className="mdemo-tip">滚动到底部自动加载，最多 {LOAD_MORE_TOTAL} 条</div>
+    </div>
+  );
+};
+
 const mListDemo: DemoConfig = {
   intro:
-    '移动端列表用于展示结构化数据，支持头像、标题、描述、扩展信息与操作区，并提供加载态、空状态和分页。分页复用 MPagination 的简洁模式，与 MTable 共用统一分页逻辑。',
+    '移动端列表用于展示结构化数据，支持头像、标题、描述、扩展信息与操作区，并提供加载态、空状态、分页、下拉刷新与上拉加载。分页复用 MPagination 的简洁模式，与 MTable 共用统一分页逻辑。',
   demos: [
     {
       title: '基础列表',
@@ -60,6 +154,40 @@ const mListDemo: DemoConfig = {
           <MList header="消息中心" dataSource={baseData} />
         </div>
       )
+    },
+    {
+      title: '拖拽排序',
+      desc: '开启 draggable 后每项左侧出现手柄，长按手柄拖动即可调整顺序，松手时平滑落位。',
+      code: `const [data, setData] = useState(listData);
+
+<MList
+  dataSource={data}
+  draggable
+  onDragEnd={(from, to, newData) => setData(newData)}
+/>`,
+      render: <DragMListDemo />
+    },
+    {
+      title: '下拉刷新',
+      desc: '传入 pullToRefresh 后，在列表顶部向下拖动即可触发刷新，刷新完成前保持加载态。',
+      code: `const [data, setData] = useState(listData);
+
+<MList
+  dataSource={data}
+  pullToRefresh={{ onRefresh: handleRefresh }}
+/>`,
+      render: <PullRefreshListDemo />
+    },
+    {
+      title: '上拉加载',
+      desc: '传入 loadMore 后，滚动接近底部自动触发加载，hasMore 为 false 时展示没有更多了。',
+      code: `const [data, setData] = useState(listData);
+
+<MList
+  dataSource={data}
+  loadMore={{ onLoadMore: handleLoadMore, hasMore }}
+/>`,
+      render: <LoadMoreListDemo />
     },
     {
       title: '垂直布局与操作区',
@@ -97,8 +225,12 @@ const mListDemo: DemoConfig = {
     { prop: 'divided', desc: '是否显示分隔线', type: 'boolean', default: 'true' },
     { prop: 'dataSource', desc: '列表数据', type: 'ListItemProps[]', default: '-' },
     { prop: 'renderItem', desc: '自定义列表项渲染', type: '(item, index) => ReactNode', default: '-' },
+    { prop: 'draggable', desc: '是否开启拖拽排序', type: 'boolean', default: 'false' },
+    { prop: 'onDragEnd', desc: '拖拽排序完成回调，返回重排后的完整数据', type: '(from, to, newData) => void', default: '-' },
     { prop: 'pagination', desc: '分页配置，false 表示不分页；由 MPagination 简洁模式渲染', type: 'false | ListPaginationConfig', default: 'false' },
-    { prop: 'locale', desc: '空状态文案配置', type: '{ emptyText }', default: '-' },
+    { prop: 'pullToRefresh', desc: '下拉刷新配置，false / 不传表示关闭', type: 'false | MListPullToRefreshConfig', default: 'false' },
+    { prop: 'loadMore', desc: '上拉加载配置，false / 不传表示关闭；开启后不渲染分页', type: 'false | MListLoadMoreConfig', default: 'false' },
+    { prop: 'locale', desc: '空状态与刷新/加载文案配置', type: '{ emptyText, pullDownText, releaseText, refreshingText, loadMoreText, loadingText, noMoreText }', default: '-' },
     { prop: 'children', desc: '自定义列表内容，优先于 dataSource', type: 'ReactNode', default: '-' },
   ]
 };

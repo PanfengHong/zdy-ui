@@ -89,6 +89,23 @@
   width: 0;
 }
 
+/* 拖拽库对拖动项使用 position: fixed，父级 zoom 会同时缩放其 left/top 与尺寸，
+   这里按 1 / 0.8 反向补偿，避免拖拽元素偏移到机身外 */
+.iphone-content [data-rfd-draggable-context-id][style*="position: fixed"] {
+  zoom: 1.25;
+}
+
+/* 补偿 zoom 后元素整体会放大 1.25 倍，再对内容做一次反向缩放，保持与列表其余项一致 */
+.iphone-content [data-rfd-draggable-context-id][style*="position: fixed"]:not(tr) > * {
+  zoom: 0.8;
+}
+
+.iphone-content
+  tr[data-rfd-draggable-context-id][style*="position: fixed"]
+  > td {
+  zoom: 0.8;
+}
+
 .iphone-home-indicator {
   position: absolute;
   bottom: 9px;

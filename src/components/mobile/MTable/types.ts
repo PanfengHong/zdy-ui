@@ -46,4 +46,12 @@ export interface MTableProps<T extends object = TableRecord> extends BaseCompone
   pagination?: boolean | TablePaginationConfig;
   /** 分页弹层内联渲染，用于手机预览等受限容器 */
   inline?: boolean;
+  /** 是否开启行拖拽排序 */
+  draggable?: boolean;
+  /** 行拖拽排序完成回调，返回重排后的完整数据 */
+  onDragEnd?: (
+    fromIndex: number,
+    toIndex: number,
+    newData: T[]
+  ) => void;
 }

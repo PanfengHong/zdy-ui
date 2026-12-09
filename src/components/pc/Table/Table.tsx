@@ -11,6 +11,15 @@ import { useTablePagination } from "../../shared/Table/useTablePagination";
 import Popover from "../Popover/Popover";
 import Pagination from "../Pagination/Pagination";
 import Icon from "../Icon/Icon";
+import {
+  SortableProvider,
+  SortableDroppable,
+  SortableItem,
+  reorder,
+  lockTableColumnWidths,
+  unlockTableColumnWidths,
+} from "../../internal/Sortable";
+import type { SortableHandleProps } from "../../internal/Sortable";
 
 import "./Table.less";
 
@@ -179,84 +188,16 @@ const Table = <T extends object = TableRecord>({
     [rowSelection, selectedKeys, updateSelectedKeys, getRowKey],
   );
 
-  // -------- 行拖拽 --------
-  // draggable 直接挂在拖拽手柄上：只有抓手柄才能起拖，
-  // 完全不影响 checkbox 点击 / 文本选择 / 操作按钮
-  const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
-  const dragFromIndexRef = useRef<number | null>(null);
-  // dropIndicator: 插入位置（0..dataSource.length），表示"插到第 N 行之前"
-  const [dropIndicator, setDropIndicator] = useState<number | null>(null);
-
-  const handleDragStart = (index: number, e: React.DragEvent) => {
-    dragFromIndexRef.current = index;
-    setDraggingIndex(index);
-    e.dataTransfer.effectAllowed = "move";
-    // Firefox 必须 setData 才会真正启动拖拽
-    e.dataTransfer.setData("text/plain", String(index));
-    // 拖影使用整行而不是小手柄
-    const rowEl = (e.currentTarget as HTMLElement).closest("tr");
-    if (rowEl) {
-      try {
-        e.dataTransfer.setDragImage(rowEl, 0, 12);
-      } catch {
-        /* 老浏览器忽略 */
-      }
-    }
-  };
-
-  const computeDropPosition = (rowEl: HTMLElement, clientY: number): number => {
-    const rect = rowEl.getBoundingClientRect();
-    const rowIndex = Number(rowEl.getAttribute("data-row-index"));
-    return clientY > rect.top + rect.height / 2 ? rowIndex + 1 : rowIndex;
-  };
-
-  const handleDragOver = (e: React.DragEvent) => {
-    if (dragFromIndexRef.current === null) return;
-    e.preventDefault();
-    e.dataTransfer.dropEffect = "move";
-    const pos = computeDropPosition(e.currentTarget as HTMLElement, e.clientY);
-    setDropIndicator((prev) => (prev === pos ? prev : pos));
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    const from = dragFromIndexRef.current;
-    const indicator = dropIndicator;
-    dragFromIndexRef.current = null;
-    setDraggingIndex(null);
-    setDropIndicator(null);
-    if (from === null || indicator === null) return;
-    // 前端分页时拖拽仅在当前页内进行，把页内坐标换算成全量 dataSource 坐标
-    const pageOffset =
-      paginationEnabled && !isRemotePagination
-        ? (safePageCurrent - 1) * pageSize
-        : 0;
-    const globalFrom = from + pageOffset;
-    let globalInsert = indicator + pageOffset;
-    if (globalFrom < globalInsert) globalInsert -= 1;
-    if (globalFrom === globalInsert) return;
-    const newData = [...dataSource];
-    const [moved] = newData.splice(globalFrom, 1);
-    newData.splice(globalInsert, 0, moved);
-    onDragEnd?.(globalFrom, globalInsert, newData as unknown as T[]);
-  };
-
-  const handleDragEnd = () => {
-    dragFromIndexRef.current = null;
-    setDraggingIndex(null);
-    setDropIndicator(null);
-  };
-
   // -------- 分页（共享数据层，分页 UI 仍由 PC 端渲染） --------
   const {
     pageConfig,
     paginationEnabled,
-    isRemotePagination,
     safePageCurrent,
     pageSize,
     pageTotal,
     pageRange,
     displayData,
+    pageOffset,
     handlePageChange,
     handlePageSizeChange
   } = useTablePagination({ dataSource, pagination });
@@ -328,6 +269,23 @@ const Table = <T extends object = TableRecord>({
     canScrollLeft: false,
     canScrollRight: false,
   });
+
+  // -------- 行拖拽 --------
+  // 拖拽期间锁定列宽，避免行脱离表格布局时列宽跳动
+  const handleSortStart = useCallback(() => {
+    lockTableColumnWidths(tableRef.current);
+  }, []);
+
+  const handleSortEnd = useCallback(
+    (fromIndex: number, toIndex: number) => {
+      // 前端分页时拖拽仅在当前页内进行，把页内坐标换算成全量 dataSource 坐标
+      const globalFrom = pageOffset + fromIndex;
+      const globalTo = pageOffset + toIndex;
+      const newData = reorder(dataSource, globalFrom, globalTo);
+      onDragEnd?.(globalFrom, globalTo, newData as unknown as T[]);
+    },
+    [pageOffset, dataSource, onDragEnd],
+  );
 
   const updateScrollState = useCallback(() => {
     const el = wrapperRef.current;
@@ -467,6 +425,7 @@ const Table = <T extends object = TableRecord>({
     rowKeyVal: string | number,
     isSelected: boolean,
     checkProps: { disabled?: boolean } | undefined,
+    dragHandleProps: SortableHandleProps,
   ) => {
     const offset = stickyOffsets[def.key];
     const isEdgeLeft = edgeCells.left === def.key;
@@ -490,11 +449,9 @@ const Table = <T extends object = TableRecord>({
     if (def.kind === "drag") {
       content = (
         <span
-          className="zdy-table-drag-handle"
+          className="zdy-table-drag-handle zdy-sortable-handle"
           title="拖拽排序"
-          draggable
-          onDragStart={(e) => handleDragStart(rowIndex, e)}
-          onDragEnd={handleDragEnd}
+          {...(dragHandleProps ?? {})}
         >
           <Icon type="drag" size={14} />
         </span>
@@ -593,7 +550,65 @@ const Table = <T extends object = TableRecord>({
         ))
     : null;
 
-  return (
+  // -------- 表体行 --------
+  const renderBodyRows = (dragEnabled: boolean) =>
+    displayData.map((row, localIndex) => {
+      // 对外（render / rowActions / getCheckboxProps / 拖拽回调）
+      // 一律使用全量 dataSource 下标
+      const rowIndex = pageOffset + localIndex;
+      const rowKeyVal = getRowKey(row, rowIndex);
+      const isSelected = selectedKeys.includes(rowKeyVal);
+      const checkProps = rowSelection?.getCheckboxProps?.(row, rowIndex);
+
+      const renderCells = (dragHandleProps: SortableHandleProps) =>
+        cellDefs.map((def) =>
+          renderBodyCell(
+            def,
+            row,
+            rowIndex,
+            rowKeyVal,
+            isSelected,
+            checkProps,
+            dragHandleProps,
+          ),
+        );
+
+      if (!dragEnabled) {
+        return (
+          <tr
+            key={rowKeyVal}
+            className={classNames("zdy-table-row", {
+              "zdy-table-row--selected": isSelected,
+            })}
+          >
+            {renderCells(null)}
+          </tr>
+        );
+      }
+
+      return (
+        <SortableItem
+          key={rowKeyVal}
+          draggableId={String(rowKeyVal)}
+          index={localIndex}
+        >
+          {({ innerRef, draggableProps, dragHandleProps, isDragging }) => (
+            <tr
+              ref={innerRef}
+              {...draggableProps}
+              className={classNames("zdy-table-row", {
+                "zdy-table-row--selected": isSelected,
+                "zdy-sortable-item--dragging": isDragging,
+              })}
+            >
+              {renderCells(dragHandleProps)}
+            </tr>
+          )}
+        </SortableItem>
+      );
+    });
+
+  const tableNode = (
     <div
       className={classNames(
         "zdy-table-container",
@@ -620,46 +635,13 @@ const Table = <T extends object = TableRecord>({
               {cellDefs.map((def) => renderHeaderCell(def))}
             </tr>
           </thead>
-          <tbody>
-            {displayData.map((row, localIndex) => {
-              // 对外（render / rowActions / getCheckboxProps / 拖拽回调）
-              // 一律使用全量 dataSource 下标
-              const rowIndex =
-                paginationEnabled && !isRemotePagination
-                  ? (safePageCurrent - 1) * pageSize + localIndex
-                  : localIndex;
-              const rowKeyVal = getRowKey(row, rowIndex);
-              const isSelected = selectedKeys.includes(rowKeyVal);
-              const checkProps = rowSelection?.getCheckboxProps?.(row, rowIndex);
-
-              return (
-                <tr
-                  key={rowKeyVal}
-                  data-row-index={localIndex}
-                  className={classNames("zdy-table-row", {
-                    "zdy-table-row--selected": isSelected,
-                    "zdy-table-row--dragging": draggingIndex === localIndex,
-                    "zdy-table-row--drop-before": dropIndicator === localIndex,
-                    "zdy-table-row--drop-after":
-                      dropIndicator === localIndex + 1,
-                  })}
-                  onDragOver={handleDragOver}
-                  onDrop={handleDrop}
-                >
-                  {cellDefs.map((def) =>
-                    renderBodyCell(
-                      def,
-                      row,
-                      rowIndex,
-                      rowKeyVal,
-                      isSelected,
-                      checkProps,
-                    ),
-                  )}
-                </tr>
-              );
-            })}
-          </tbody>
+          {draggable ? (
+            <SortableDroppable as="tbody">
+              {renderBodyRows(true)}
+            </SortableDroppable>
+          ) : (
+            <tbody>{renderBodyRows(false)}</tbody>
+          )}
         </table>
       </div>
       {paginationEnabled && (
@@ -679,6 +661,18 @@ const Table = <T extends object = TableRecord>({
         </div>
       )}
     </div>
+  );
+
+  return draggable ? (
+    <SortableProvider
+      onDragEnd={handleSortEnd}
+      onBeforeDragStart={handleSortStart}
+      onDragFinished={unlockTableColumnWidths}
+    >
+      {tableNode}
+    </SortableProvider>
+  ) : (
+    tableNode
   );
 };
 

@@ -21,6 +21,7 @@ export function useListPagination<T>({
     pageTotal,
     totalPages,
     safePageCurrent,
+    pageOffset,
     displayData,
     handlePageChange
   } = usePagination<T>({ dataSource, pagination });
@@ -31,6 +32,7 @@ export function useListPagination<T>({
     total: pageTotal,
     totalPages,
     current: safePageCurrent,
+    pageOffset,
     pagedDataSource: displayData,
     handlePageChange
   };

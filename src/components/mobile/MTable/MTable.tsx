@@ -1,9 +1,20 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { useRef } from 'react';
 import classNames from 'classnames';
 import MSwipeAction from '../MSwipeAction';
 import type { MSwipeActionItem } from '../MSwipeAction';
 import MPagination from '../MPagination';
+import Icon from '../../shared/Icon/Icon';
 import { useTablePagination } from '../../shared/Table/useTablePagination';
+import {
+  SortableProvider,
+  SortableDroppable,
+  SortableItem,
+  reorder,
+  lockTableColumnWidths,
+  unlockTableColumnWidths
+} from '../../internal/Sortable';
+import type { SortableHandleProps } from '../../internal/Sortable';
 import type {
   MTableProps,
   TableColumn,
@@ -11,6 +22,8 @@ import type {
 } from './types';
 
 import './MTable.less';
+
+const DRAG_COLUMN_WIDTH = 44;
 
 const getColumnKey = (column: TableColumn, index: number) =>
   column.key ?? (typeof column.dataIndex === 'string' ? column.dataIndex : `column-${index}`);
@@ -47,12 +60,15 @@ const MTable = <T extends object = TableRecord>({
   renderCard,
   pagination = false,
   inline = false,
+  draggable = false,
+  onDragEnd,
   className = '',
   style
 }: MTableProps<T>) => {
   // 组件内部统一按 TableRecord 处理，对外保留行数据的泛型
   const columns = columnList as TableColumn[];
   const dataSource = rowList as TableRecord[];
+  const tableRef = useRef<HTMLTableElement>(null);
   const {
     pageConfig,
     paginationEnabled,
@@ -66,6 +82,29 @@ const MTable = <T extends object = TableRecord>({
   } = useTablePagination({ dataSource, pagination });
 
   const hasRowActions = Boolean(rowActions && rowActions.length > 0);
+  const dragEnabled = draggable && !loading && displayData.length > 0;
+
+  // 拖拽期间锁定列宽，避免行脱离表格布局时列宽跳动
+  const handleSortStart = () => {
+    if (mode === 'table') lockTableColumnWidths(tableRef.current);
+  };
+
+  const handleSortEnd = (fromIndex: number, toIndex: number) => {
+    const globalFrom = pageOffset + fromIndex;
+    const globalTo = pageOffset + toIndex;
+    const newData = reorder(dataSource, globalFrom, globalTo);
+    onDragEnd?.(globalFrom, globalTo, newData as unknown as T[]);
+  };
+
+  const renderDragHandle = (dragHandleProps: SortableHandleProps) => (
+    <span
+      className="zdy-mobile-table-drag-handle zdy-sortable-handle"
+      title="拖拽排序"
+      {...(dragHandleProps ?? {})}
+    >
+      <Icon type="drag" size={16} />
+    </span>
+  );
 
   const renderCardContent = (record: TableRecord, globalIndex: number) => {
     if (renderCard) return renderCard(record as unknown as T, globalIndex);
@@ -109,71 +148,142 @@ const MTable = <T extends object = TableRecord>({
       onClick: () => action.onClick?.(record as unknown as T, globalIndex)
     }));
 
+    const body = swipeActions && swipeActions.length > 0 ? (
+      <MSwipeAction actions={swipeActions}>{card}</MSwipeAction>
+    ) : (
+      card
+    );
+
+    if (!dragEnabled) {
+      return (
+        <div className="zdy-mobile-table-row" key={key}>
+          {body}
+        </div>
+      );
+    }
+
     return (
-      <div className="zdy-mobile-table-row" key={key}>
-        {swipeActions && swipeActions.length > 0 ? (
-          <MSwipeAction actions={swipeActions}>{card}</MSwipeAction>
-        ) : (
-          card
+      <SortableItem key={key} draggableId={String(key)} index={index}>
+        {({ innerRef, draggableProps, dragHandleProps, isDragging }) => (
+          <div
+            ref={innerRef}
+            {...draggableProps}
+            className={classNames('zdy-mobile-table-row', 'zdy-mobile-table-row--sortable', {
+              'zdy-sortable-item--dragging': isDragging
+            })}
+          >
+            {renderDragHandle(dragHandleProps)}
+            {body}
+          </div>
         )}
-      </div>
+      </SortableItem>
     );
   };
 
+  const renderTableRows = () =>
+    displayData.map((record, index) => {
+      const globalIndex = pageOffset + index;
+      const key = getRowKeyValue(record, globalIndex, rowKey);
+
+      const renderCells = (dragHandleProps: SortableHandleProps) => (
+        <>
+          {dragEnabled && (
+            <td className="zdy-mobile-table-drag-cell">{renderDragHandle(dragHandleProps)}</td>
+          )}
+          {columns.map((column, columnIndex) => {
+            const sticky = columnIndex === 0;
+            return (
+              <td
+                key={getColumnKey(column, columnIndex)}
+                className={classNames({ 'zdy-mobile-table-sticky-col': sticky })}
+                style={{
+                  ...getCellStyle(column),
+                  ...(sticky ? { left: dragEnabled ? DRAG_COLUMN_WIDTH : 0 } : null)
+                }}
+              >
+                {getCellValue(column, record, globalIndex)}
+              </td>
+            );
+          })}
+          {hasRowActions && (
+            <td className="zdy-mobile-table-actions-cell">
+              <div className="zdy-mobile-table-actions">
+                {rowActions?.map(action => (
+                  <button
+                    type="button"
+                    key={action.key}
+                    className={classNames('zdy-mobile-table-action', {
+                      'zdy-mobile-table-action--danger': action.danger,
+                      'zdy-mobile-table-action--divided': action.divider
+                    })}
+                    disabled={action.disabled}
+                    onClick={() => action.onClick?.(record as unknown as T, globalIndex)}
+                  >
+                    {action.icon && (
+                      <span className="zdy-mobile-table-action-icon">{action.icon}</span>
+                    )}
+                    <span>{action.label}</span>
+                  </button>
+                ))}
+              </div>
+            </td>
+          )}
+        </>
+      );
+
+      if (!dragEnabled) {
+        return <tr key={key}>{renderCells(null)}</tr>;
+      }
+
+      return (
+        <SortableItem key={key} draggableId={String(key)} index={index}>
+          {({ innerRef, draggableProps, dragHandleProps, isDragging }) => (
+            <tr
+              ref={innerRef}
+              {...draggableProps}
+              className={classNames({ 'zdy-sortable-item--dragging': isDragging })}
+            >
+              {renderCells(dragHandleProps)}
+            </tr>
+          )}
+        </SortableItem>
+      );
+    });
+
   const renderTable = () => (
     <div className="zdy-mobile-table-scroll">
-      <table className="zdy-mobile-table-grid">
+      <table className="zdy-mobile-table-grid" ref={tableRef}>
         <thead>
           <tr>
-            {columns.map((column, columnIndex) => (
-              <th key={getColumnKey(column, columnIndex)} style={getCellStyle(column)} scope="col">
-                {column.title}
-              </th>
-            ))}
+            {dragEnabled && (
+              <th className="zdy-mobile-table-drag-head" scope="col" aria-label="拖拽排序" />
+            )}
+            {columns.map((column, columnIndex) => {
+              const sticky = columnIndex === 0;
+              return (
+                <th
+                  key={getColumnKey(column, columnIndex)}
+                  className={classNames({ 'zdy-mobile-table-sticky-col': sticky })}
+                  style={{
+                    ...getCellStyle(column),
+                    ...(sticky ? { left: dragEnabled ? DRAG_COLUMN_WIDTH : 0 } : null)
+                  }}
+                  scope="col"
+                >
+                  {column.title}
+                </th>
+              );
+            })}
             {hasRowActions && (
               <th className="zdy-mobile-table-actions-head" scope="col">操作</th>
             )}
           </tr>
         </thead>
-        <tbody>
-          {displayData.map((record, index) => {
-            const globalIndex = pageOffset + index;
-            const key = getRowKeyValue(record, globalIndex, rowKey);
-
-            return (
-              <tr key={key}>
-                {columns.map((column, columnIndex) => (
-                  <td key={getColumnKey(column, columnIndex)} style={getCellStyle(column)}>
-                    {getCellValue(column, record, globalIndex)}
-                  </td>
-                ))}
-                {hasRowActions && (
-                  <td className="zdy-mobile-table-actions-cell">
-                    <div className="zdy-mobile-table-actions">
-                      {rowActions?.map(action => (
-                        <button
-                          type="button"
-                          key={action.key}
-                          className={classNames('zdy-mobile-table-action', {
-                            'zdy-mobile-table-action--danger': action.danger,
-                            'zdy-mobile-table-action--divided': action.divider
-                          })}
-                          disabled={action.disabled}
-                          onClick={() => action.onClick?.(record as unknown as T, globalIndex)}
-                        >
-                          {action.icon && (
-                            <span className="zdy-mobile-table-action-icon">{action.icon}</span>
-                          )}
-                          <span>{action.label}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </td>
-                )}
-              </tr>
-            );
-          })}
-        </tbody>
+        {dragEnabled ? (
+          <SortableDroppable as="tbody">{renderTableRows()}</SortableDroppable>
+        ) : (
+          <tbody>{renderTableRows()}</tbody>
+        )}
       </table>
     </div>
   );
@@ -215,16 +325,19 @@ const MTable = <T extends object = TableRecord>({
     if (loading) return renderLoading();
     if (displayData.length === 0) return renderEmpty();
     if (mode === 'card') {
-      return (
-        <div className="zdy-mobile-table-body">
-          {displayData.map(renderCardRow)}
-        </div>
+      const rows = displayData.map(renderCardRow);
+      return dragEnabled ? (
+        <SortableDroppable className="zdy-mobile-table-body">
+          {rows}
+        </SortableDroppable>
+      ) : (
+        <div className="zdy-mobile-table-body">{rows}</div>
       );
     }
     return renderTable();
   };
 
-  return (
+  const tableNode = (
     <div
       className={classNames(
         'zdy-mobile-table',
@@ -253,6 +366,18 @@ const MTable = <T extends object = TableRecord>({
         </div>
       )}
     </div>
+  );
+
+  return dragEnabled ? (
+    <SortableProvider
+      onDragEnd={handleSortEnd}
+      onBeforeDragStart={handleSortStart}
+      onDragFinished={unlockTableColumnWidths}
+    >
+      {tableNode}
+    </SortableProvider>
+  ) : (
+    tableNode
   );
 };
 

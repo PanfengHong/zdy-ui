@@ -1,7 +1,14 @@
 import React from 'react';
 import classNames from 'classnames';
 import Pagination from '../Pagination/Pagination';
+import Icon from '../Icon/Icon';
 import { useListPagination } from '../../shared/List/useListPagination';
+import {
+  SortableProvider,
+  SortableDroppable,
+  SortableItem,
+  reorder,
+} from '../../internal/Sortable';
 import type { BaseListProps, ListItemProps } from './types';
 
 import './List.less';
@@ -17,6 +24,8 @@ const List: React.FC<BaseListProps> = ({
   pagination = false,
   locale,
   children,
+  draggable = false,
+  onDragEnd,
   className,
   style,
 }) => {
@@ -25,11 +34,21 @@ const List: React.FC<BaseListProps> = ({
     total,
     current,
     pageSize,
+    pageOffset,
     pagedDataSource,
     handlePageChange
   } = useListPagination({ dataSource, pagination });
 
   const isGrid = !!grid;
+  const dragEnabled =
+    draggable && !isGrid && !loading && (dataSource?.length ?? 0) > 0;
+
+  const handleSortEnd = (fromIndex: number, toIndex: number) => {
+    const globalFrom = pageOffset + fromIndex;
+    const globalTo = pageOffset + toIndex;
+    const newData = reorder(dataSource ?? [], globalFrom, globalTo);
+    onDragEnd?.(globalFrom, globalTo, newData);
+  };
 
   const renderSkeleton = () => (
     <div className="zdy-list-loading">
@@ -206,18 +225,63 @@ const List: React.FC<BaseListProps> = ({
       );
     }
 
+    const renderSortableItem = (item: ListItemProps, index: number) => {
+      const key = item.key ?? index;
+      const node = renderItem ? renderItem(item, index) : renderListItem(item, index);
+      return (
+        <SortableItem key={key} draggableId={String(key)} index={index}>
+          {({ innerRef, draggableProps, dragHandleProps, isDragging }) => (
+            <div
+              ref={innerRef}
+              {...draggableProps}
+              className={classNames('zdy-list-sortable-item', {
+                'zdy-sortable-item--dragging': isDragging,
+              })}
+            >
+              <span
+                className="zdy-list-drag-handle zdy-sortable-handle"
+                title="拖拽排序"
+                {...(dragHandleProps ?? {})}
+              >
+                <Icon type="drag" size={14} />
+              </span>
+              {node}
+            </div>
+          )}
+        </SortableItem>
+      );
+    };
+
+    const itemNodes = items.map((item, index) =>
+      dragEnabled
+        ? renderSortableItem(item, index)
+        : renderItem
+          ? renderItem(item, index)
+          : renderListItem(item, index),
+    );
+
+    if (dragEnabled) {
+      return (
+        <SortableDroppable
+          className={classNames('zdy-list-items', {
+            'zdy-list-items--split': true,
+          })}
+        >
+          {itemNodes}
+        </SortableDroppable>
+      );
+    }
+
     return (
       <div className={classNames('zdy-list-items', {
         'zdy-list-items--split': true,
       })}>
-        {items.map((item, index) =>
-          renderItem ? renderItem(item, index) : renderListItem(item, index)
-        )}
+        {itemNodes}
       </div>
     );
   };
 
-  return (
+  const listNode = (
     <div className={classNames('zdy-list', className)} style={style}>
       {header && <div className="zdy-list-header">{header}</div>}
       <div className="zdy-list-body">
@@ -235,6 +299,12 @@ const List: React.FC<BaseListProps> = ({
       )}
       {footer && <div className="zdy-list-footer">{footer}</div>}
     </div>
+  );
+
+  return dragEnabled ? (
+    <SortableProvider onDragEnd={handleSortEnd}>{listNode}</SortableProvider>
+  ) : (
+    listNode
   );
 };
 

@@ -18,5 +18,13 @@ export interface BaseListProps extends BaseComponentProps {
   locale?: {
     emptyText?: React.ReactNode;
   };
+  /** 是否开启拖拽排序（栅格布局下不生效） */
+  draggable?: boolean;
+  /** 拖拽排序完成回调，返回重排后的完整数据 */
+  onDragEnd?: (
+    fromIndex: number,
+    toIndex: number,
+    newData: ListItemProps[]
+  ) => void;
   children?: React.ReactNode;
 }

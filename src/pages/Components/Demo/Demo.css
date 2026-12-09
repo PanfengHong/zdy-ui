@@ -36,6 +36,14 @@
   gap: 12px;
 }
 
+.mdemo-scroll-box {
+  height: 320px;
+  padding: 8px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #f4f6f9;
+}
+
 .mdemo-stack .zdy-mobile-button {
   width: 100%;
 }
