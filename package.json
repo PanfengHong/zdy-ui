@@ -4,504 +4,616 @@
   "version": "2.0.1",
   "description": "A React component library with PC and mobile versions",
   "type": "module",
-  "main": "./dist/zdy-design.cjs.js",
-  "module": "./dist/zdy-design.es.js",
+  "main": "./dist/zdy-design.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
   "exports": {
     ".": {
       "import": "./dist/index.js",
-      "require": "./dist/zdy-design.umd.js",
+      "require": "./dist/zdy-design.cjs",
       "types": "./dist/index.d.ts"
     },
     "./styles.css": "./dist/zdy-design.css",
     "./pc/Alert": {
       "import": "./dist/pc/Alert.js",
-      "require": "./dist/pc/Alert.js",
+      "require": "./dist/pc/Alert.cjs",
       "types": "./dist/pc/Alert.d.ts"
     },
     "./pc/Anchor": {
       "import": "./dist/pc/Anchor.js",
-      "require": "./dist/pc/Anchor.js",
+      "require": "./dist/pc/Anchor.cjs",
       "types": "./dist/pc/Anchor.d.ts"
+    },
+    "./pc/AutoComplete": {
+      "import": "./dist/pc/AutoComplete.js",
+      "require": "./dist/pc/AutoComplete.cjs",
+      "types": "./dist/pc/AutoComplete.d.ts"
     },
     "./pc/Avatar": {
       "import": "./dist/pc/Avatar.js",
-      "require": "./dist/pc/Avatar.js",
+      "require": "./dist/pc/Avatar.cjs",
       "types": "./dist/pc/Avatar.d.ts"
+    },
+    "./pc/Badge": {
+      "import": "./dist/pc/Badge.js",
+      "require": "./dist/pc/Badge.cjs",
+      "types": "./dist/pc/Badge.d.ts"
     },
     "./pc/Board": {
       "import": "./dist/pc/Board.js",
-      "require": "./dist/pc/Board.js",
+      "require": "./dist/pc/Board.cjs",
       "types": "./dist/pc/Board.d.ts"
     },
     "./pc/Breadcrumb": {
       "import": "./dist/pc/Breadcrumb.js",
-      "require": "./dist/pc/Breadcrumb.js",
+      "require": "./dist/pc/Breadcrumb.cjs",
       "types": "./dist/pc/Breadcrumb.d.ts"
     },
     "./pc/Button": {
       "import": "./dist/pc/Button.js",
-      "require": "./dist/pc/Button.js",
+      "require": "./dist/pc/Button.cjs",
       "types": "./dist/pc/Button.d.ts"
     },
     "./pc/Calendar": {
       "import": "./dist/pc/Calendar.js",
-      "require": "./dist/pc/Calendar.js",
+      "require": "./dist/pc/Calendar.cjs",
       "types": "./dist/pc/Calendar.d.ts"
+    },
+    "./pc/Card": {
+      "import": "./dist/pc/Card.js",
+      "require": "./dist/pc/Card.cjs",
+      "types": "./dist/pc/Card.d.ts"
     },
     "./pc/Carousel": {
       "import": "./dist/pc/Carousel.js",
-      "require": "./dist/pc/Carousel.js",
+      "require": "./dist/pc/Carousel.cjs",
       "types": "./dist/pc/Carousel.d.ts"
     },
     "./pc/Cascader": {
       "import": "./dist/pc/Cascader.js",
-      "require": "./dist/pc/Cascader.js",
+      "require": "./dist/pc/Cascader.cjs",
       "types": "./dist/pc/Cascader.d.ts"
     },
     "./pc/Checkbox": {
       "import": "./dist/pc/Checkbox.js",
-      "require": "./dist/pc/Checkbox.js",
+      "require": "./dist/pc/Checkbox.cjs",
       "types": "./dist/pc/Checkbox.d.ts"
     },
     "./pc/Collapse": {
       "import": "./dist/pc/Collapse.js",
-      "require": "./dist/pc/Collapse.js",
+      "require": "./dist/pc/Collapse.cjs",
       "types": "./dist/pc/Collapse.d.ts"
     },
     "./pc/ColorPicker": {
       "import": "./dist/pc/ColorPicker.js",
-      "require": "./dist/pc/ColorPicker.js",
+      "require": "./dist/pc/ColorPicker.cjs",
       "types": "./dist/pc/ColorPicker.d.ts"
     },
     "./pc/DatePicker": {
       "import": "./dist/pc/DatePicker.js",
-      "require": "./dist/pc/DatePicker.js",
+      "require": "./dist/pc/DatePicker.cjs",
       "types": "./dist/pc/DatePicker.d.ts"
     },
     "./pc/DateTimePicker": {
       "import": "./dist/pc/DateTimePicker.js",
-      "require": "./dist/pc/DateTimePicker.js",
+      "require": "./dist/pc/DateTimePicker.cjs",
       "types": "./dist/pc/DateTimePicker.d.ts"
+    },
+    "./pc/Descriptions": {
+      "import": "./dist/pc/Descriptions.js",
+      "require": "./dist/pc/Descriptions.cjs",
+      "types": "./dist/pc/Descriptions.d.ts"
     },
     "./pc/Dialog": {
       "import": "./dist/pc/Dialog.js",
-      "require": "./dist/pc/Dialog.js",
+      "require": "./dist/pc/Dialog.cjs",
       "types": "./dist/pc/Dialog.d.ts"
+    },
+    "./pc/Divider": {
+      "import": "./dist/pc/Divider.js",
+      "require": "./dist/pc/Divider.cjs",
+      "types": "./dist/pc/Divider.d.ts"
     },
     "./pc/Drawer": {
       "import": "./dist/pc/Drawer.js",
-      "require": "./dist/pc/Drawer.js",
+      "require": "./dist/pc/Drawer.cjs",
       "types": "./dist/pc/Drawer.d.ts"
+    },
+    "./pc/Dropdown": {
+      "import": "./dist/pc/Dropdown.js",
+      "require": "./dist/pc/Dropdown.cjs",
+      "types": "./dist/pc/Dropdown.d.ts"
     },
     "./pc/Empty": {
       "import": "./dist/pc/Empty.js",
-      "require": "./dist/pc/Empty.js",
+      "require": "./dist/pc/Empty.cjs",
       "types": "./dist/pc/Empty.d.ts"
     },
     "./pc/Form": {
       "import": "./dist/pc/Form.js",
-      "require": "./dist/pc/Form.js",
+      "require": "./dist/pc/Form.cjs",
       "types": "./dist/pc/Form.d.ts"
     },
     "./pc/Grid": {
       "import": "./dist/pc/Grid.js",
-      "require": "./dist/pc/Grid.js",
+      "require": "./dist/pc/Grid.cjs",
       "types": "./dist/pc/Grid.d.ts"
     },
     "./pc/Icon": {
       "import": "./dist/pc/Icon.js",
-      "require": "./dist/pc/Icon.js",
+      "require": "./dist/pc/Icon.cjs",
       "types": "./dist/pc/Icon.d.ts"
     },
     "./pc/Image": {
       "import": "./dist/pc/Image.js",
-      "require": "./dist/pc/Image.js",
+      "require": "./dist/pc/Image.cjs",
       "types": "./dist/pc/Image.d.ts"
     },
     "./pc/Input": {
       "import": "./dist/pc/Input.js",
-      "require": "./dist/pc/Input.js",
+      "require": "./dist/pc/Input.cjs",
       "types": "./dist/pc/Input.d.ts"
+    },
+    "./pc/InputNumber": {
+      "import": "./dist/pc/InputNumber.js",
+      "require": "./dist/pc/InputNumber.cjs",
+      "types": "./dist/pc/InputNumber.d.ts"
     },
     "./pc/Intro": {
       "import": "./dist/pc/Intro.js",
-      "require": "./dist/pc/Intro.js",
+      "require": "./dist/pc/Intro.cjs",
       "types": "./dist/pc/Intro.d.ts"
     },
     "./pc/Layout": {
       "import": "./dist/pc/Layout.js",
-      "require": "./dist/pc/Layout.js",
+      "require": "./dist/pc/Layout.cjs",
       "types": "./dist/pc/Layout.d.ts"
     },
     "./pc/List": {
       "import": "./dist/pc/List.js",
-      "require": "./dist/pc/List.js",
+      "require": "./dist/pc/List.cjs",
       "types": "./dist/pc/List.d.ts"
     },
     "./pc/Loading": {
       "import": "./dist/pc/Loading.js",
-      "require": "./dist/pc/Loading.js",
+      "require": "./dist/pc/Loading.cjs",
       "types": "./dist/pc/Loading.d.ts"
     },
     "./pc/Masonry": {
       "import": "./dist/pc/Masonry.js",
-      "require": "./dist/pc/Masonry.js",
+      "require": "./dist/pc/Masonry.cjs",
       "types": "./dist/pc/Masonry.d.ts"
     },
     "./pc/Menu": {
       "import": "./dist/pc/Menu.js",
-      "require": "./dist/pc/Menu.js",
+      "require": "./dist/pc/Menu.cjs",
       "types": "./dist/pc/Menu.d.ts"
     },
     "./pc/Message": {
       "import": "./dist/pc/Message.js",
-      "require": "./dist/pc/Message.js",
+      "require": "./dist/pc/Message.cjs",
       "types": "./dist/pc/Message.d.ts"
     },
     "./pc/Notification": {
       "import": "./dist/pc/Notification.js",
-      "require": "./dist/pc/Notification.js",
+      "require": "./dist/pc/Notification.cjs",
       "types": "./dist/pc/Notification.d.ts"
     },
     "./pc/Pagination": {
       "import": "./dist/pc/Pagination.js",
-      "require": "./dist/pc/Pagination.js",
+      "require": "./dist/pc/Pagination.cjs",
       "types": "./dist/pc/Pagination.d.ts"
+    },
+    "./pc/Popconfirm": {
+      "import": "./dist/pc/Popconfirm.js",
+      "require": "./dist/pc/Popconfirm.cjs",
+      "types": "./dist/pc/Popconfirm.d.ts"
     },
     "./pc/Popover": {
       "import": "./dist/pc/Popover.js",
-      "require": "./dist/pc/Popover.js",
+      "require": "./dist/pc/Popover.cjs",
       "types": "./dist/pc/Popover.d.ts"
     },
     "./pc/Progress": {
       "import": "./dist/pc/Progress.js",
-      "require": "./dist/pc/Progress.js",
+      "require": "./dist/pc/Progress.cjs",
       "types": "./dist/pc/Progress.d.ts"
+    },
+    "./pc/QRCode": {
+      "import": "./dist/pc/QRCode.js",
+      "require": "./dist/pc/QRCode.cjs",
+      "types": "./dist/pc/QRCode.d.ts"
     },
     "./pc/Radio": {
       "import": "./dist/pc/Radio.js",
-      "require": "./dist/pc/Radio.js",
+      "require": "./dist/pc/Radio.cjs",
       "types": "./dist/pc/Radio.d.ts"
     },
     "./pc/Rate": {
       "import": "./dist/pc/Rate.js",
-      "require": "./dist/pc/Rate.js",
+      "require": "./dist/pc/Rate.cjs",
       "types": "./dist/pc/Rate.d.ts"
+    },
+    "./pc/Result": {
+      "import": "./dist/pc/Result.js",
+      "require": "./dist/pc/Result.cjs",
+      "types": "./dist/pc/Result.d.ts"
+    },
+    "./pc/Segmented": {
+      "import": "./dist/pc/Segmented.js",
+      "require": "./dist/pc/Segmented.cjs",
+      "types": "./dist/pc/Segmented.d.ts"
     },
     "./pc/Select": {
       "import": "./dist/pc/Select.js",
-      "require": "./dist/pc/Select.js",
+      "require": "./dist/pc/Select.cjs",
       "types": "./dist/pc/Select.d.ts"
+    },
+    "./pc/Signature": {
+      "import": "./dist/pc/Signature.js",
+      "require": "./dist/pc/Signature.cjs",
+      "types": "./dist/pc/Signature.d.ts"
     },
     "./pc/Skeleton": {
       "import": "./dist/pc/Skeleton.js",
-      "require": "./dist/pc/Skeleton.js",
+      "require": "./dist/pc/Skeleton.cjs",
       "types": "./dist/pc/Skeleton.d.ts"
     },
     "./pc/Slider": {
       "import": "./dist/pc/Slider.js",
-      "require": "./dist/pc/Slider.js",
+      "require": "./dist/pc/Slider.cjs",
       "types": "./dist/pc/Slider.d.ts"
+    },
+    "./pc/Space": {
+      "import": "./dist/pc/Space.js",
+      "require": "./dist/pc/Space.cjs",
+      "types": "./dist/pc/Space.d.ts"
+    },
+    "./pc/Splitter": {
+      "import": "./dist/pc/Splitter.js",
+      "require": "./dist/pc/Splitter.cjs",
+      "types": "./dist/pc/Splitter.d.ts"
     },
     "./pc/Steps": {
       "import": "./dist/pc/Steps.js",
-      "require": "./dist/pc/Steps.js",
+      "require": "./dist/pc/Steps.cjs",
       "types": "./dist/pc/Steps.d.ts"
     },
     "./pc/Switch": {
       "import": "./dist/pc/Switch.js",
-      "require": "./dist/pc/Switch.js",
+      "require": "./dist/pc/Switch.cjs",
       "types": "./dist/pc/Switch.d.ts"
     },
     "./pc/Table": {
       "import": "./dist/pc/Table.js",
-      "require": "./dist/pc/Table.js",
+      "require": "./dist/pc/Table.cjs",
       "types": "./dist/pc/Table.d.ts"
     },
     "./pc/Tabs": {
       "import": "./dist/pc/Tabs.js",
-      "require": "./dist/pc/Tabs.js",
+      "require": "./dist/pc/Tabs.cjs",
       "types": "./dist/pc/Tabs.d.ts"
     },
     "./pc/Tag": {
       "import": "./dist/pc/Tag.js",
-      "require": "./dist/pc/Tag.js",
+      "require": "./dist/pc/Tag.cjs",
       "types": "./dist/pc/Tag.d.ts"
     },
     "./pc/Textarea": {
       "import": "./dist/pc/Textarea.js",
-      "require": "./dist/pc/Textarea.js",
+      "require": "./dist/pc/Textarea.cjs",
       "types": "./dist/pc/Textarea.d.ts"
     },
     "./pc/TimePicker": {
       "import": "./dist/pc/TimePicker.js",
-      "require": "./dist/pc/TimePicker.js",
+      "require": "./dist/pc/TimePicker.cjs",
       "types": "./dist/pc/TimePicker.d.ts"
+    },
+    "./pc/Timeline": {
+      "import": "./dist/pc/Timeline.js",
+      "require": "./dist/pc/Timeline.cjs",
+      "types": "./dist/pc/Timeline.d.ts"
+    },
+    "./pc/Tooltip": {
+      "import": "./dist/pc/Tooltip.js",
+      "require": "./dist/pc/Tooltip.cjs",
+      "types": "./dist/pc/Tooltip.d.ts"
     },
     "./pc/Transfer": {
       "import": "./dist/pc/Transfer.js",
-      "require": "./dist/pc/Transfer.js",
+      "require": "./dist/pc/Transfer.cjs",
       "types": "./dist/pc/Transfer.d.ts"
     },
     "./pc/Tree": {
       "import": "./dist/pc/Tree.js",
-      "require": "./dist/pc/Tree.js",
+      "require": "./dist/pc/Tree.cjs",
       "types": "./dist/pc/Tree.d.ts"
     },
     "./pc/Upload": {
       "import": "./dist/pc/Upload.js",
-      "require": "./dist/pc/Upload.js",
+      "require": "./dist/pc/Upload.cjs",
       "types": "./dist/pc/Upload.d.ts"
     },
     "./pc/Watermark": {
       "import": "./dist/pc/Watermark.js",
-      "require": "./dist/pc/Watermark.js",
+      "require": "./dist/pc/Watermark.cjs",
       "types": "./dist/pc/Watermark.d.ts"
     },
     "./mobile/MActionBar": {
       "import": "./dist/mobile/MActionBar.js",
-      "require": "./dist/mobile/MActionBar.js",
+      "require": "./dist/mobile/MActionBar.cjs",
       "types": "./dist/mobile/MActionBar.d.ts"
     },
     "./mobile/MActionSheet": {
       "import": "./dist/mobile/MActionSheet.js",
-      "require": "./dist/mobile/MActionSheet.js",
+      "require": "./dist/mobile/MActionSheet.cjs",
       "types": "./dist/mobile/MActionSheet.d.ts"
     },
     "./mobile/MActionSheetGrid": {
       "import": "./dist/mobile/MActionSheetGrid.js",
-      "require": "./dist/mobile/MActionSheetGrid.js",
+      "require": "./dist/mobile/MActionSheetGrid.cjs",
       "types": "./dist/mobile/MActionSheetGrid.d.ts"
     },
     "./mobile/MAlert": {
       "import": "./dist/mobile/MAlert.js",
-      "require": "./dist/mobile/MAlert.js",
+      "require": "./dist/mobile/MAlert.cjs",
       "types": "./dist/mobile/MAlert.d.ts"
+    },
+    "./mobile/MBadge": {
+      "import": "./dist/mobile/MBadge.js",
+      "require": "./dist/mobile/MBadge.cjs",
+      "types": "./dist/mobile/MBadge.d.ts"
     },
     "./mobile/MButton": {
       "import": "./dist/mobile/MButton.js",
-      "require": "./dist/mobile/MButton.js",
+      "require": "./dist/mobile/MButton.cjs",
       "types": "./dist/mobile/MButton.d.ts"
     },
     "./mobile/MCalendar": {
       "import": "./dist/mobile/MCalendar.js",
-      "require": "./dist/mobile/MCalendar.js",
+      "require": "./dist/mobile/MCalendar.cjs",
       "types": "./dist/mobile/MCalendar.d.ts"
     },
     "./mobile/MCarousel": {
       "import": "./dist/mobile/MCarousel.js",
-      "require": "./dist/mobile/MCarousel.js",
+      "require": "./dist/mobile/MCarousel.cjs",
       "types": "./dist/mobile/MCarousel.d.ts"
     },
     "./mobile/MCascader": {
       "import": "./dist/mobile/MCascader.js",
-      "require": "./dist/mobile/MCascader.js",
+      "require": "./dist/mobile/MCascader.cjs",
       "types": "./dist/mobile/MCascader.d.ts"
     },
     "./mobile/MCheckbox": {
       "import": "./dist/mobile/MCheckbox.js",
-      "require": "./dist/mobile/MCheckbox.js",
+      "require": "./dist/mobile/MCheckbox.cjs",
       "types": "./dist/mobile/MCheckbox.d.ts"
     },
     "./mobile/MCollapse": {
       "import": "./dist/mobile/MCollapse.js",
-      "require": "./dist/mobile/MCollapse.js",
+      "require": "./dist/mobile/MCollapse.cjs",
       "types": "./dist/mobile/MCollapse.d.ts"
     },
     "./mobile/MColorPicker": {
       "import": "./dist/mobile/MColorPicker.js",
-      "require": "./dist/mobile/MColorPicker.js",
+      "require": "./dist/mobile/MColorPicker.cjs",
       "types": "./dist/mobile/MColorPicker.d.ts"
     },
     "./mobile/MDateTimePicker": {
       "import": "./dist/mobile/MDateTimePicker.js",
-      "require": "./dist/mobile/MDateTimePicker.js",
+      "require": "./dist/mobile/MDateTimePicker.cjs",
       "types": "./dist/mobile/MDateTimePicker.d.ts"
     },
     "./mobile/MDialog": {
       "import": "./dist/mobile/MDialog.js",
-      "require": "./dist/mobile/MDialog.js",
+      "require": "./dist/mobile/MDialog.cjs",
       "types": "./dist/mobile/MDialog.d.ts"
     },
     "./mobile/MDrawer": {
       "import": "./dist/mobile/MDrawer.js",
-      "require": "./dist/mobile/MDrawer.js",
+      "require": "./dist/mobile/MDrawer.cjs",
       "types": "./dist/mobile/MDrawer.d.ts"
     },
     "./mobile/MEmpty": {
       "import": "./dist/mobile/MEmpty.js",
-      "require": "./dist/mobile/MEmpty.js",
+      "require": "./dist/mobile/MEmpty.cjs",
       "types": "./dist/mobile/MEmpty.d.ts"
     },
     "./mobile/MForm": {
       "import": "./dist/mobile/MForm.js",
-      "require": "./dist/mobile/MForm.js",
+      "require": "./dist/mobile/MForm.cjs",
       "types": "./dist/mobile/MForm.d.ts"
     },
     "./mobile/MGrid": {
       "import": "./dist/mobile/MGrid.js",
-      "require": "./dist/mobile/MGrid.js",
+      "require": "./dist/mobile/MGrid.cjs",
       "types": "./dist/mobile/MGrid.d.ts"
     },
     "./mobile/MImage": {
       "import": "./dist/mobile/MImage.js",
-      "require": "./dist/mobile/MImage.js",
+      "require": "./dist/mobile/MImage.cjs",
       "types": "./dist/mobile/MImage.d.ts"
     },
     "./mobile/MInput": {
       "import": "./dist/mobile/MInput.js",
-      "require": "./dist/mobile/MInput.js",
+      "require": "./dist/mobile/MInput.cjs",
       "types": "./dist/mobile/MInput.d.ts"
+    },
+    "./mobile/MInputNumber": {
+      "import": "./dist/mobile/MInputNumber.js",
+      "require": "./dist/mobile/MInputNumber.cjs",
+      "types": "./dist/mobile/MInputNumber.d.ts"
     },
     "./mobile/MIntro": {
       "import": "./dist/mobile/MIntro.js",
-      "require": "./dist/mobile/MIntro.js",
+      "require": "./dist/mobile/MIntro.cjs",
       "types": "./dist/mobile/MIntro.d.ts"
     },
     "./mobile/MLayout": {
       "import": "./dist/mobile/MLayout.js",
-      "require": "./dist/mobile/MLayout.js",
+      "require": "./dist/mobile/MLayout.cjs",
       "types": "./dist/mobile/MLayout.d.ts"
     },
     "./mobile/MList": {
       "import": "./dist/mobile/MList.js",
-      "require": "./dist/mobile/MList.js",
+      "require": "./dist/mobile/MList.cjs",
       "types": "./dist/mobile/MList.d.ts"
     },
     "./mobile/MLoading": {
       "import": "./dist/mobile/MLoading.js",
-      "require": "./dist/mobile/MLoading.js",
+      "require": "./dist/mobile/MLoading.cjs",
       "types": "./dist/mobile/MLoading.d.ts"
     },
     "./mobile/MMasonry": {
       "import": "./dist/mobile/MMasonry.js",
-      "require": "./dist/mobile/MMasonry.js",
+      "require": "./dist/mobile/MMasonry.cjs",
       "types": "./dist/mobile/MMasonry.d.ts"
     },
     "./mobile/MMenu": {
       "import": "./dist/mobile/MMenu.js",
-      "require": "./dist/mobile/MMenu.js",
+      "require": "./dist/mobile/MMenu.cjs",
       "types": "./dist/mobile/MMenu.d.ts"
     },
     "./mobile/MMessage": {
       "import": "./dist/mobile/MMessage.js",
-      "require": "./dist/mobile/MMessage.js",
+      "require": "./dist/mobile/MMessage.cjs",
       "types": "./dist/mobile/MMessage.d.ts"
     },
     "./mobile/MNavBar": {
       "import": "./dist/mobile/MNavBar.js",
-      "require": "./dist/mobile/MNavBar.js",
+      "require": "./dist/mobile/MNavBar.cjs",
       "types": "./dist/mobile/MNavBar.d.ts"
+    },
+    "./mobile/MNumberKeyboard": {
+      "import": "./dist/mobile/MNumberKeyboard.js",
+      "require": "./dist/mobile/MNumberKeyboard.cjs",
+      "types": "./dist/mobile/MNumberKeyboard.d.ts"
     },
     "./mobile/MPagination": {
       "import": "./dist/mobile/MPagination.js",
-      "require": "./dist/mobile/MPagination.js",
+      "require": "./dist/mobile/MPagination.cjs",
       "types": "./dist/mobile/MPagination.d.ts"
     },
     "./mobile/MPopover": {
       "import": "./dist/mobile/MPopover.js",
-      "require": "./dist/mobile/MPopover.js",
+      "require": "./dist/mobile/MPopover.cjs",
       "types": "./dist/mobile/MPopover.d.ts"
     },
     "./mobile/MProgress": {
       "import": "./dist/mobile/MProgress.js",
-      "require": "./dist/mobile/MProgress.js",
+      "require": "./dist/mobile/MProgress.cjs",
       "types": "./dist/mobile/MProgress.d.ts"
     },
     "./mobile/MRadio": {
       "import": "./dist/mobile/MRadio.js",
-      "require": "./dist/mobile/MRadio.js",
+      "require": "./dist/mobile/MRadio.cjs",
       "types": "./dist/mobile/MRadio.d.ts"
     },
     "./mobile/MRate": {
       "import": "./dist/mobile/MRate.js",
-      "require": "./dist/mobile/MRate.js",
+      "require": "./dist/mobile/MRate.cjs",
       "types": "./dist/mobile/MRate.d.ts"
+    },
+    "./mobile/MResult": {
+      "import": "./dist/mobile/MResult.js",
+      "require": "./dist/mobile/MResult.cjs",
+      "types": "./dist/mobile/MResult.d.ts"
     },
     "./mobile/MSearchBar": {
       "import": "./dist/mobile/MSearchBar.js",
-      "require": "./dist/mobile/MSearchBar.js",
+      "require": "./dist/mobile/MSearchBar.cjs",
       "types": "./dist/mobile/MSearchBar.d.ts"
     },
     "./mobile/MSelect": {
       "import": "./dist/mobile/MSelect.js",
-      "require": "./dist/mobile/MSelect.js",
+      "require": "./dist/mobile/MSelect.cjs",
       "types": "./dist/mobile/MSelect.d.ts"
+    },
+    "./mobile/MSignature": {
+      "import": "./dist/mobile/MSignature.js",
+      "require": "./dist/mobile/MSignature.cjs",
+      "types": "./dist/mobile/MSignature.d.ts"
     },
     "./mobile/MSkeleton": {
       "import": "./dist/mobile/MSkeleton.js",
-      "require": "./dist/mobile/MSkeleton.js",
+      "require": "./dist/mobile/MSkeleton.cjs",
       "types": "./dist/mobile/MSkeleton.d.ts"
     },
     "./mobile/MSlider": {
       "import": "./dist/mobile/MSlider.js",
-      "require": "./dist/mobile/MSlider.js",
+      "require": "./dist/mobile/MSlider.cjs",
       "types": "./dist/mobile/MSlider.d.ts"
     },
     "./mobile/MSteps": {
       "import": "./dist/mobile/MSteps.js",
-      "require": "./dist/mobile/MSteps.js",
+      "require": "./dist/mobile/MSteps.cjs",
       "types": "./dist/mobile/MSteps.d.ts"
-    },
-    "./mobile/MSwitch": {
-      "import": "./dist/mobile/MSwitch.js",
-      "require": "./dist/mobile/MSwitch.js",
-      "types": "./dist/mobile/MSwitch.d.ts"
     },
     "./mobile/MSwipeAction": {
       "import": "./dist/mobile/MSwipeAction.js",
-      "require": "./dist/mobile/MSwipeAction.js",
+      "require": "./dist/mobile/MSwipeAction.cjs",
       "types": "./dist/mobile/MSwipeAction.d.ts"
+    },
+    "./mobile/MSwitch": {
+      "import": "./dist/mobile/MSwitch.js",
+      "require": "./dist/mobile/MSwitch.cjs",
+      "types": "./dist/mobile/MSwitch.d.ts"
     },
     "./mobile/MTable": {
       "import": "./dist/mobile/MTable.js",
-      "require": "./dist/mobile/MTable.js",
+      "require": "./dist/mobile/MTable.cjs",
       "types": "./dist/mobile/MTable.d.ts"
     },
     "./mobile/MTabs": {
       "import": "./dist/mobile/MTabs.js",
-      "require": "./dist/mobile/MTabs.js",
+      "require": "./dist/mobile/MTabs.cjs",
       "types": "./dist/mobile/MTabs.d.ts"
     },
     "./mobile/MTag": {
       "import": "./dist/mobile/MTag.js",
-      "require": "./dist/mobile/MTag.js",
+      "require": "./dist/mobile/MTag.cjs",
       "types": "./dist/mobile/MTag.d.ts"
     },
     "./mobile/MTextarea": {
       "import": "./dist/mobile/MTextarea.js",
-      "require": "./dist/mobile/MTextarea.js",
+      "require": "./dist/mobile/MTextarea.cjs",
       "types": "./dist/mobile/MTextarea.d.ts"
+    },
+    "./mobile/MTimeline": {
+      "import": "./dist/mobile/MTimeline.js",
+      "require": "./dist/mobile/MTimeline.cjs",
+      "types": "./dist/mobile/MTimeline.d.ts"
     },
     "./mobile/MToast": {
       "import": "./dist/mobile/MToast.js",
-      "require": "./dist/mobile/MToast.js",
+      "require": "./dist/mobile/MToast.cjs",
       "types": "./dist/mobile/MToast.d.ts"
     },
     "./mobile/MTree": {
       "import": "./dist/mobile/MTree.js",
-      "require": "./dist/mobile/MTree.js",
+      "require": "./dist/mobile/MTree.cjs",
       "types": "./dist/mobile/MTree.d.ts"
     },
     "./mobile/MUpload": {
       "import": "./dist/mobile/MUpload.js",
-      "require": "./dist/mobile/MUpload.js",
+      "require": "./dist/mobile/MUpload.cjs",
       "types": "./dist/mobile/MUpload.d.ts"
     },
     "./mobile/MWatermark": {
       "import": "./dist/mobile/MWatermark.js",
-      "require": "./dist/mobile/MWatermark.js",
+      "require": "./dist/mobile/MWatermark.cjs",
       "types": "./dist/mobile/MWatermark.d.ts"
     },
     "./pc": {
       "import": "./dist/pc/index.js",
+      "require": "./dist/pc/index.cjs",
       "types": "./dist/pc/index.d.ts"
     },
     "./mobile": {
-      "import": "./dist/mobile/Mindex.js",
-      "types": "./dist/mobile/Mindex.d.ts"
+      "import": "./dist/mobile/index.js",
+      "require": "./dist/mobile/index.cjs",
+      "types": "./dist/mobile/index.d.ts"
     },
     "./types": {
       "types": "./dist/types/index.d.ts"
@@ -512,9 +624,9 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && BUILD_FORMAT=umd vite build && npm run build:types && node scripts/generate-barrels.mjs",
-    "build:es": "vite build",
-    "build:umd": "BUILD_FORMAT=umd vite build",
+    "build": "node scripts/build.mjs",
+    "build:es": "node scripts/build.mjs es",
+    "build:cjs": "node scripts/build.mjs cjs",
     "build:types": "tsc -p tsconfig.types.json",
     "build:barrels": "node scripts/generate-barrels.mjs",
     "build:all": "npm run build",
@@ -535,10 +647,7 @@
     "@hello-pangea/dnd": "^18.0.1",
     "classnames": "^2.5.1",
     "lucide-react": "^1.85.0",
-    "qrcode-generator": "^1.5.2",
-    "react": ">=17.0.0",
-    "react-dom": ">=17.0.0",
-    "react-router-dom": "^7.18.2"
+    "qrcode-generator": "^1.5.2"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
@@ -556,6 +665,9 @@
     "husky": "^9.1.7",
     "less": "^4.5.1",
     "prettier": "^3.10.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.2",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^8.2.2",

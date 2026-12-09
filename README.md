@@ -302,25 +302,30 @@ zdy-ui/
 
 ```
 dist/
-├── index.js                 # 主入口：PC 具名导出 + Mobile 命名空间（ES 格式）
+├── index.js                 # 主入口：PC 具名导出 + PC/Mobile 命名空间（ES 格式）
 ├── index.d.ts               # 主入口类型声明
-├── zdy-design.umd.js        # UMD 全量包（可直接 <script> 标签使用）
-├── zdy-design.css           # 全量 CSS（可选手动引用）
+├── zdy-design.cjs           # CJS 全量包（require 入口）
+├── zdy-design.css           # 全量 CSS（手动引用 / SSR 内联，可选）
 ├── pc/
 │   ├── index.js             # PC 所有组件具名导出
+│   ├── index.cjs            # PC barrel 的 CJS 版本
 │   ├── index.d.ts
-│   ├── Alert.js             # 单个 PC 组件 ES 入口（含 CSS 自动注入）
+│   ├── Alert.js             # 单个 PC 组件 ES 入口（仅注入自身样式）
+│   ├── Alert.cjs            # 单个 PC 组件 CJS 入口
 │   ├── Alert.d.ts
 │   ├── Button.js
 │   └── ...
 ├── mobile/
 │   ├── index.js             # Mobile 所有组件具名导出
+│   ├── index.cjs
 │   ├── index.d.ts
-│   ├── MAlert.js            # 单个 Mobile 组件 ES 入口（含 CSS 自动注入）
+│   ├── MAlert.js            # 单个 Mobile 组件 ES 入口（仅注入自身样式）
+│   ├── MAlert.cjs
 │   └── ...
 ├── types/
 │   └── index.d.ts           # 公共类型
-└── components/              # tsc 生成的原始 .d.ts 结构（被 pc/*/mobile/* 下 d.ts 桥接引用）
+├── components/              # tsc 生成的原始 .d.ts 结构（被 pc/*/mobile/* 下 d.ts 桥接引用）
+└── *.css                    # 每个组件独立的真实 CSS 文件
 ```
 
 ## 性能排障

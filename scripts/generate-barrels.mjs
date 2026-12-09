@@ -49,6 +49,9 @@ for (const name of pcComponents) {
   mainLines.push(`export { default as ${name} } from './pc/${name}.js';`);
 }
 mainLines.push('');
+mainLines.push('// PC components: namespaced access (PC.Button)');
+mainLines.push('export * as PC from "./pc/index.js";');
+mainLines.push('');
 mainLines.push('// Mobile components: namespaced to avoid colliding with PC exports');
 mainLines.push('export * as Mobile from "./mobile/index.js";');
 mainLines.push('');
@@ -151,7 +154,7 @@ const pkg = JSON.parse(readFileSync(pkgJsonPath, 'utf-8'));
 const exportsObj = {
   '.': {
     import: './dist/index.js',
-    require: './dist/zdy-design.umd.js',
+    require: './dist/zdy-design.cjs',
     types: './dist/index.d.ts'
   },
   './styles.css': './dist/zdy-design.css'
@@ -161,7 +164,7 @@ const exportsObj = {
 for (const name of pcComponents) {
   exportsObj[`./pc/${name}`] = {
     import: `./dist/pc/${name}.js`,
-    require: `./dist/pc/${name}.js`,
+    require: `./dist/pc/${name}.cjs`,
     types: `./dist/pc/${name}.d.ts`
   };
 }
@@ -170,7 +173,7 @@ for (const name of pcComponents) {
 for (const name of mobileComponents) {
   exportsObj[`./mobile/${name}`] = {
     import: `./dist/mobile/${name}.js`,
-    require: `./dist/mobile/${name}.js`,
+    require: `./dist/mobile/${name}.cjs`,
     types: `./dist/mobile/${name}.d.ts`
   };
 }
@@ -178,11 +181,13 @@ for (const name of mobileComponents) {
 // Add barrel subpath exports
 exportsObj['./pc'] = {
   import: './dist/pc/index.js',
+  require: './dist/pc/index.cjs',
   types: './dist/pc/index.d.ts'
 };
 
 exportsObj['./mobile'] = {
   import: './dist/mobile/index.js',
+  require: './dist/mobile/index.cjs',
   types: './dist/mobile/index.d.ts'
 };
 

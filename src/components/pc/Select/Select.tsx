@@ -327,7 +327,7 @@ function Select<T extends SelectValue = string>({
                         aria-label="移除"
                         onClick={(event) => handleRemove(event, value)}
                       >
-                        <Icon type="x" size={12} color="currentColor" />
+                        <Icon type="close" size={12} color="currentColor" />
                       </span>
                     </span>
                   );

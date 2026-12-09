@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import classNames from 'classnames';
 import Icon from '../../shared/Icon/Icon';
 import ImageViewer from './viewers/ImageViewer';

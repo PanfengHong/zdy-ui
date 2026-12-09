@@ -454,7 +454,6 @@ const Upload = ({
     totalChunks: number,
     identifier: string,
     file: File,
-    uid: string,
     onChunkProgress: (loaded: number, total: number) => void
   ) =>
     new Promise<void>((resolve, reject) => {
@@ -555,7 +554,7 @@ const Upload = ({
 
       for (;;) {
         try {
-          await sendChunk(context, blob, index, totalChunks, identifier, file, uid, (loaded, total) => {
+          await sendChunk(context, blob, index, totalChunks, identifier, file, (loaded, total) => {
             const doneChunks = context.uploadedChunks.size;
             const percent = ((doneChunks + loaded / total) / totalChunks) * 100;
             emitProgress(uid, Math.min(99, Math.round(percent)));
@@ -973,7 +972,7 @@ const Upload = ({
             <div className="zdy-upload-crop-header">
               <span>裁剪图片</span>
               <button type="button" className="zdy-upload-crop-close" onClick={() => closeCrop(null)} aria-label="关闭">
-                <Icon type="x" size={16} color="currentColor" />
+                <Icon type="close" size={16} color="currentColor" />
               </button>
             </div>
 

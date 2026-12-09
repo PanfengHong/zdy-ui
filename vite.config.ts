@@ -105,14 +105,16 @@ function injectCssIntoJs(): Plugin {
       for (const chunk of Object.values(bundle)) {
         if (chunk.type !== 'chunk') continue;
 
-        // 方式一：通过 viteMetadata.importedCss 查找（ES 构建，cssCodeSplit: true）
+        // 入口 chunk 仅做 re-export，样式由其依赖的组件 chunk 各自注入。
+        // 若在入口注入，Rolldown 会把全量 CSS 聚合进每个入口（单组件入口膨胀 360KB+）。
+        if (chunk.isEntry && !isUMDBuild) continue;
+
+        // 方式一：通过 viteMetadata.importedCss 查找（ES/CJS 构建，cssCodeSplit: true）
         const importedCss = (chunk as any).viteMetadata?.importedCss as Set<string> | undefined;
         const cssFiles = importedCss ? Array.from(importedCss) : [];
 
-        // 方式二：UMD fallback — 如果没有 importedCss 但 bundle 中有 CSS asset，
-        // 且当前 chunk 是主入口 chunk（UMD 只有一个 JS chunk），注入所有 CSS
-        if (cssFiles.length === 0 && Object.keys(allCssAssets).length > 0) {
-          // UMD 模式：检查是否是主入口 chunk（包含 facadeModuleId）
+        // 方式二：UMD fallback — 单入口构建没有 importedCss，注入所有 CSS
+        if (isUMDBuild && cssFiles.length === 0 && Object.keys(allCssAssets).length > 0) {
           if (chunk.facadeModuleId != null) {
             cssFiles.push(...Object.keys(allCssAssets));
           }
@@ -137,13 +139,24 @@ function injectCssIntoJs(): Plugin {
             injection += `(function(){if(typeof document==='undefined')return;if(document.querySelector('style[data-zdy-tokens]'))return;var s=document.createElement('style');s.setAttribute('data-zdy-tokens','');s.textContent=${JSON.stringify(tokensCss)};document.head.appendChild(s);})();\n`;
           }
           injection += `(function(){if(typeof document==='undefined')return;var s=document.createElement('style');s.setAttribute('data-zdy-css','');s.textContent=${JSON.stringify(cssText)};document.head.appendChild(s);})();\n`;
-          chunk.code = injection + chunk.code;
+          // CJS 产物顶部有 "use strict" 指令，注入代码必须放在其后以保持严格模式
+          const strictPrefix = '"use strict";';
+          chunk.code = chunk.code.startsWith(strictPrefix)
+            ? strictPrefix + injection + chunk.code.slice(strictPrefix.length)
+            : injection + chunk.code;
           injectedCount++;
         }
       }
 
       if (injectedCount > 0) {
         console.log(`✓ [injectCssIntoJs] Injected CSS into ${injectedCount} JS chunk(s)`);
+      }
+
+      if (!isUMDBuild) {
+        const unconsumedCss = Object.keys(allCssAssets).filter((f) => !consumedCssFiles.has(f));
+        if (unconsumedCss.length > 0) {
+          console.warn(`⚠ [injectCssIntoJs] CSS 未被任何 chunk 注入: ${unconsumedCss.join(', ')}`);
+        }
       }
     },
   };
@@ -168,6 +181,7 @@ function getComponentEntries(dir: string, prefix: string): Record<string, string
 }
 
 const isUMDBuild = process.env.BUILD_FORMAT === 'umd';
+const isCJSBuild = process.env.BUILD_FORMAT === 'cjs';
 const isDemoBuild = process.env.BUILD_MODE === 'demo';
 
 const pcComponentEntries = getComponentEntries('src/components/pc', 'pc');
@@ -176,6 +190,7 @@ const mobileComponentEntries = getComponentEntries('src/components/mobile', 'mob
 const esEntry = {
   index: path.resolve(dirname, 'src/index.ts'),
   'pc/index': path.resolve(dirname, 'src/components/pc/index.ts'),
+  'mobile/index': path.resolve(dirname, 'src/components/mobile/index.ts'),
   ...pcComponentEntries,
   ...mobileComponentEntries,
 };
@@ -227,23 +242,29 @@ export default defineConfig((): UserConfig => {
       },
     },
     build: {
-      emptyOutDir: !isUMDBuild,
+      // 仅 ES 首轮清空 dist；CJS 轮次需保留上一轮产物
+      emptyOutDir: !isUMDBuild && !isCJSBuild,
       cssCodeSplit: !isUMDBuild,
       lib: {
         entry: isUMDBuild ? umdEntry : esEntry,
         name: 'ZdyDesign',
         fileName: (format: string, entryName: string) => {
-          if (format === 'es') return `${entryName}.js`;
           if (format === 'umd') return 'zdy-design.umd.js';
-          return `${entryName}.${format}.js`;
+          if (format === 'cjs') {
+            // 根入口产出 package.json 中 main 指向的固定文件名。
+            // 扩展名必须是 .cjs：package.json 为 type: module，.js 会被当作 ESM。
+            return entryName === 'index' ? 'zdy-design.cjs' : `${entryName}.cjs`;
+          }
+          return `${entryName}.js`;
         },
-        formats: isUMDBuild ? ['umd'] : ['es'],
+        formats: isUMDBuild ? ['umd'] : isCJSBuild ? ['cjs'] : ['es'],
       },
       rollupOptions: {
         external: [/^react(-dom)?(\/.+)?$/],
         output: {
-          exports: 'named' as const,
-          format: 'es',
+          // 组件入口只有 default 导出，auto 让 CJS 侧直接 module.exports = 组件，
+          // 根入口为具名导出时仍输出 exports.Button
+          exports: 'auto' as const,
           globals: {
             react: 'React',
             'react-dom': 'ReactDOM',
