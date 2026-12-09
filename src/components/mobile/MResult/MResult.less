@@ -1,0 +1,73 @@
+@import '../../../styles/variables.less';
+
+.zdy-mobile-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 40px 20px;
+  color: @text-color;
+  font-size: @mobile-font-size-base;
+  line-height: 1.5;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+
+  &-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  &-title {
+    color: @text-color;
+    font-size: @mobile-font-size-large;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &-subtitle {
+    margin-top: 8px;
+    color: @text-color-secondary;
+    font-size: @mobile-font-size-small;
+    line-height: 1.6;
+  }
+
+  &-extra {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 24px;
+
+    // 移动端底部操作按钮铺满宽度，方便拇指操作
+    > .zdy-mobile-button {
+      width: 100%;
+    }
+  }
+
+  &-content {
+    width: 100%;
+    margin-top: 24px;
+    text-align: left;
+  }
+
+  // 状态色：图标颜色与状态一一对应
+  &--success &-icon {
+    color: @success-color;
+  }
+
+  &--error &-icon {
+    color: @error-color;
+  }
+
+  &--info &-icon {
+    color: @primary-color;
+  }
+
+  &--warning &-icon {
+    color: @warning-color;
+  }
+}

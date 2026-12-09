@@ -21,6 +21,7 @@ export { default as MLoading } from './MLoading';
 export { default as MSkeleton } from './MSkeleton';
 export { default as MWatermark } from './MWatermark';
 export { default as MProgress } from './MProgress';
+export { default as MResult } from './MResult';
 export { default as MToast } from './MToast';
 
 // 展示组件

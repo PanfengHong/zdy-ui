@@ -1,0 +1,68 @@
+@import '../../../styles/variables.less';
+
+.zdy-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 48px 32px;
+  color: @text-color;
+  font-size: @pc-font-size-base;
+  line-height: 1.5;
+  text-align: center;
+
+  &-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  &-title {
+    color: @text-color;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &-subtitle {
+    max-width: 560px;
+    margin-top: 8px;
+    color: @text-color-secondary;
+    font-size: @pc-font-size-base;
+    line-height: 1.6;
+  }
+
+  &-extra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  &-content {
+    width: 100%;
+    max-width: 720px;
+    margin-top: 24px;
+    text-align: left;
+  }
+
+  // 状态色：图标颜色与状态一一对应
+  &--success &-icon {
+    color: @success-color;
+  }
+
+  &--error &-icon {
+    color: @error-color;
+  }
+
+  &--info &-icon {
+    color: @primary-color;
+  }
+
+  &--warning &-icon {
+    color: @warning-color;
+  }
+}

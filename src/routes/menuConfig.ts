@@ -83,6 +83,7 @@ export const menuGroups: MenuGroup[] = [
       { id: 'skeleton', label: 'Skeleton 骨架屏', icon: '💀', type: 'component', component: 'Skeleton', path: '/components/Skeleton', thumbnail: 'skeleton' },
       { id: 'watermark', label: 'Watermark 水印', icon: '💧', type: 'component', component: 'Watermark', path: '/components/Watermark', thumbnail: 'watermark' },
       { id: 'progress', label: 'Progress 进度条', icon: '📊', type: 'component', component: 'Progress', path: '/components/Progress', thumbnail: 'progress' },
+      { id: 'result', label: 'Result 结果页', icon: '✅', type: 'component', component: 'Result', path: '/components/Result' },
     ],
   },
   {
@@ -175,6 +176,7 @@ export const mobileMenuGroups: MenuGroup[] = [
       { id: 'm-skeleton', label: 'MSkeleton 骨架屏', icon: '💀', type: 'component', component: 'MSkeleton', path: '/components/MSkeleton?platform=mobile' },
       { id: 'm-watermark', label: 'MWatermark 水印', icon: '💧', type: 'component', component: 'MWatermark', path: '/components/MWatermark?platform=mobile' },
       { id: 'm-progress', label: 'MProgress 进度条', icon: '📊', type: 'component', component: 'MProgress', path: '/components/MProgress?platform=mobile' },
+      { id: 'm-result', label: 'MResult 结果页', icon: '✅', type: 'component', component: 'MResult', path: '/components/MResult?platform=mobile' },
     ],
   },
   {

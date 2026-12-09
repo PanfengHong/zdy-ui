@@ -21,6 +21,7 @@ export { default as Loading } from './Loading';
 export { default as Skeleton } from './Skeleton';
 export { default as Watermark } from './Watermark';
 export { default as Progress } from './Progress';
+export { default as Result } from './Result';
 
 // 展示组件
 export { default as Menu } from './Menu';
