@@ -25,6 +25,7 @@ export interface BaseComponentProps {
 
 export * from '../components/pc/Alert/types';
 export * from '../components/pc/Avatar/types';
+export * from '../components/pc/Badge/types';
 export * from '../components/pc/Anchor/types';
 export * from '../components/pc/Board/types';
 export * from '../components/pc/Card/types';

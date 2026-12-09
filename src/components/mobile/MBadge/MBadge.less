@@ -1,0 +1,86 @@
+@import '../../../styles/variables.less';
+
+.zdy-mobile-badge {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+
+  &-children {
+    display: inline-block;
+  }
+
+  &-indicator {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    white-space: nowrap;
+    transform: translate(50%, -50%);
+    transform-origin: 100% 0;
+  }
+
+  // 无包裹内容时独立展示，取消绝对定位
+  &--standalone &-indicator {
+    position: static;
+    transform: none;
+  }
+
+  &-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: @border-radius-full;
+    background: @error-color;
+    box-shadow: 0 0 0 1px var(--zdy-color-white);
+    color: var(--zdy-color-white);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  &-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: @error-color;
+    box-shadow: 0 0 0 1px var(--zdy-color-white);
+  }
+
+  &--small &-count {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+
+  &--small &-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  // ======== 独立状态点 ========
+  &-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &-status-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  &-status-text {
+    color: @text-color;
+    font-size: @mobile-font-size-small;
+    line-height: 1.5;
+  }
+}
