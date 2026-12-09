@@ -10,6 +10,9 @@ const Input = forwardRef<HTMLInputElement, BaseInputProps>(({
   disabled = false,
   value,
   onChange,
+  onFocus,
+  onBlur,
+  onKeyDown,
   prefix,
   suffix,
   prepend,
@@ -64,6 +67,9 @@ const Input = forwardRef<HTMLInputElement, BaseInputProps>(({
         disabled={disabled}
         value={value}
         onChange={onChange}
+        onFocus={onFocus}
+        onBlur={onBlur}
+        onKeyDown={onKeyDown}
       />
       {clearable && <span className="zdy-input__clearable">x</span>}
       {suffix && <span ref={suffixRef} className="zdy-input__suffix">{suffix}</span>}

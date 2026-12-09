@@ -24,6 +24,7 @@ export interface BaseComponentProps {
 // ============================================================
 
 export * from '../components/pc/Alert/types';
+export * from '../components/pc/AutoComplete/types';
 export * from '../components/pc/Avatar/types';
 export * from '../components/pc/Badge/types';
 export * from '../components/pc/Anchor/types';

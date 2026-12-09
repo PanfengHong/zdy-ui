@@ -125,6 +125,7 @@ export const menuGroups: MenuGroup[] = [
     label: '表单',
     items: [
       { id: 'input', label: 'Input 输入框', icon: '📝', type: 'component', component: 'Input', path: '/components/Input', thumbnail: 'input' },
+      { id: 'autocomplete', label: 'AutoComplete 自动完成', icon: '🔎', type: 'component', component: 'AutoComplete', path: '/components/AutoComplete' },
       { id: 'inputnumber', label: 'InputNumber 数字输入框', icon: '🔢', type: 'component', component: 'InputNumber', path: '/components/InputNumber' },
       { id: 'signature', label: 'Signature 签名', icon: '✍️', type: 'component', component: 'Signature', path: '/components/Signature' },
       { id: 'textarea', label: 'Textarea 文本域', icon: '📄', type: 'component', component: 'Textarea', path: '/components/Textarea', thumbnail: 'textarea' },

@@ -54,6 +54,7 @@ export { default as QRCode } from './QRCode';
 
 // 表单组件
 export { default as Input } from './Input';
+export { default as AutoComplete } from './AutoComplete';
 export { default as InputNumber } from './InputNumber';
 export { default as Signature } from './Signature';
 export { default as Textarea } from './Textarea';

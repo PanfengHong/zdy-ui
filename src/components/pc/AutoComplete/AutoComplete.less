@@ -1,0 +1,68 @@
+@import '../../../styles/variables.less';
+
+.zdy-autocomplete {
+  position: relative;
+  width: 100%;
+}
+
+.zdy-autocomplete-dropdown {
+  z-index: 1100;
+  box-sizing: border-box;
+  max-height: 260px;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid @border-color-split;
+  border-radius: @border-radius-lg;
+  background: var(--zdy-bg-container);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  font-size: @pc-font-size-base;
+}
+
+.zdy-autocomplete-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: @border-radius-base;
+  background: transparent;
+  color: @text-color;
+  font-size: @pc-font-size-base;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  & + & {
+    margin-top: 2px;
+  }
+
+  &--active {
+    background: var(--zdy-bg-hover);
+  }
+
+  &--disabled {
+    color: @text-color-disabled;
+    cursor: not-allowed;
+
+    &.zdy-autocomplete-option--active {
+      background: transparent;
+    }
+  }
+}
+
+.zdy-autocomplete-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zdy-autocomplete-empty {
+  padding: 10px 12px;
+  color: @text-color-secondary;
+  font-size: @pc-font-size-small;
+  text-align: center;
+}
