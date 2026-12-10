@@ -126,6 +126,7 @@ export const menuGroups: MenuGroup[] = [
     label: '表单',
     items: [
       { id: 'input', label: 'Input 输入框', icon: '📝', type: 'component', component: 'Input', path: '/components/Input', thumbnail: 'input' },
+      { id: 'verificationcode', label: 'VerificationCode 验证码输入框', icon: '🔐', type: 'component', component: 'VerificationCode', path: '/components/VerificationCode' },
       { id: 'autocomplete', label: 'AutoComplete 自动完成', icon: '🔎', type: 'component', component: 'AutoComplete', path: '/components/AutoComplete' },
       { id: 'inputnumber', label: 'InputNumber 数字输入框', icon: '🔢', type: 'component', component: 'InputNumber', path: '/components/InputNumber' },
       { id: 'signature', label: 'Signature 签名', icon: '✍️', type: 'component', component: 'Signature', path: '/components/Signature' },
@@ -216,6 +217,7 @@ export const mobileMenuGroups: MenuGroup[] = [
     label: '表单',
     items: [
       { id: 'm-input', label: 'MInput 输入框', icon: '📝', type: 'component', component: 'MInput', path: '/components/MInput?platform=mobile' },
+      { id: 'm-verification-code', label: 'MVerificationCode 验证码输入框', icon: '🔐', type: 'component', component: 'MVerificationCode', path: '/components/MVerificationCode?platform=mobile' },
       { id: 'm-inputnumber', label: 'MInputNumber 数字输入框', icon: '🔢', type: 'component', component: 'MInputNumber', path: '/components/MInputNumber?platform=mobile' },
       { id: 'm-number-keyboard', label: 'MNumberKeyboard 数字键盘', icon: '⌨️', type: 'component', component: 'MNumberKeyboard', path: '/components/MNumberKeyboard?platform=mobile' },
       { id: 'm-signature', label: 'MSignature 签名', icon: '✍️', type: 'component', component: 'MSignature', path: '/components/MSignature?platform=mobile' },

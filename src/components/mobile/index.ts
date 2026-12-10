@@ -46,6 +46,7 @@ export { default as MBadge } from './MBadge';
 
 // 表单组件
 export { default as MInput } from './MInput';
+export { default as MVerificationCode } from './MVerificationCode';
 export { default as MInputNumber } from './MInputNumber';
 export { default as MNumberKeyboard } from './MNumberKeyboard';
 export { default as MSignature } from './MSignature';

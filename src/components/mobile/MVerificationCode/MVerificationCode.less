@@ -1,0 +1,87 @@
+@import '../../../styles/variables.less';
+
+.zdy-mobile-verification-code {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+
+  // 真实输入框覆盖在格子上，透明但可接收键盘、粘贴与短信自动填充
+  &__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    // 16px 以下 iOS 聚焦时会自动放大页面
+    font-size: 16px;
+    opacity: 0;
+    cursor: text;
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 48px;
+    box-sizing: border-box;
+    border: 2px solid @border-color;
+    border-radius: @border-radius-2xl;
+    background-color: #fff;
+    color: @text-color;
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &--active {
+      border-color: @primary-color;
+      box-shadow: 0 0 0 3px rgba(51, 112, 255, 0.2);
+    }
+  }
+
+  &--small {
+    gap: 6px;
+
+    .zdy-mobile-verification-code__cell {
+      height: 40px;
+      font-size: 18px;
+      border-radius: @border-radius-lg;
+    }
+  }
+
+  &--large {
+    gap: 10px;
+
+    .zdy-mobile-verification-code__cell {
+      height: 56px;
+      font-size: 24px;
+      border-radius: @border-radius-3xl;
+    }
+  }
+
+  &--disabled {
+    .zdy-mobile-verification-code__input {
+      cursor: not-allowed;
+    }
+
+    .zdy-mobile-verification-code__cell {
+      color: @text-color-disabled;
+      background-color: var(--zdy-bg-hover);
+      border-color: @border-color;
+      box-shadow: none;
+    }
+  }
+}

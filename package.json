@@ -335,6 +335,11 @@
       "require": "./dist/pc/Upload.cjs",
       "types": "./dist/pc/Upload.d.ts"
     },
+    "./pc/VerificationCode": {
+      "import": "./dist/pc/VerificationCode.js",
+      "require": "./dist/pc/VerificationCode.cjs",
+      "types": "./dist/pc/VerificationCode.d.ts"
+    },
     "./pc/Watermark": {
       "import": "./dist/pc/Watermark.js",
       "require": "./dist/pc/Watermark.cjs",
@@ -599,6 +604,11 @@
       "import": "./dist/mobile/MUpload.js",
       "require": "./dist/mobile/MUpload.cjs",
       "types": "./dist/mobile/MUpload.d.ts"
+    },
+    "./mobile/MVerificationCode": {
+      "import": "./dist/mobile/MVerificationCode.js",
+      "require": "./dist/mobile/MVerificationCode.cjs",
+      "types": "./dist/mobile/MVerificationCode.d.ts"
     },
     "./mobile/MWatermark": {
       "import": "./dist/mobile/MWatermark.js",

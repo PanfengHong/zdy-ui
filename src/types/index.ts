@@ -87,4 +87,5 @@ export * from '../components/pc/TimePicker/types';
 export * from '../components/pc/Transfer/types';
 export * from '../components/pc/Tree/types';
 export * from '../components/pc/Upload/types';
+export * from '../components/pc/VerificationCode/types';
 export * from '../components/pc/Watermark/types';
