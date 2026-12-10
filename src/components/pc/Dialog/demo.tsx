@@ -46,7 +46,7 @@ const IconDialogDemo = () => {
   );
 };
 
-const DescriptionDialogDemo = () => {
+const ExtraDialogDemo = () => {
   const [visible, setVisible] = useState(false);
   return (
     <>
@@ -57,7 +57,6 @@ const DescriptionDialogDemo = () => {
       </div>
       <Dialog
         title="编辑 Agent"
-        description="变更将在下次运行时生效。"
         extra={<Button>查看帮助</Button>}
         visible={visible}
         onClose={() => setVisible(false)}
@@ -74,6 +73,29 @@ const DescriptionDialogDemo = () => {
   );
 };
 
+const DraggableDialogDemo = () => {
+  const [visible, setVisible] = useState(false);
+  return (
+    <>
+      <div style={{ display: 'flex', gap: '16px' }}>
+        <Button onClick={() => setVisible(true)}>打开可拖拽对话框</Button>
+      </div>
+      <Dialog
+        title="可拖拽 / 最大化"
+        maximizable
+        visible={visible}
+        onClose={() => setVisible(false)}
+        onCancel={() => setVisible(false)}
+        onOk={() => setVisible(false)}
+      >
+        <div style={{ height: '240px' }}>
+          按住标题栏拖动我，点击右上角按钮切换最大化。
+        </div>
+      </Dialog>
+    </>
+  );
+};
+
 const dialogDemo: DemoConfig = {
   demos: [
     {
@@ -82,34 +104,56 @@ const dialogDemo: DemoConfig = {
       render: <BasicDialogDemo />,
     },
     {
-      title: '描述与自定义操作',
-      desc: 'description 展示在标题下方，extra 渲染在关闭按钮左侧；两者都不会影响标题行的垂直居中。',
+      title: '自定义操作',
+      desc: 'extra 渲染在关闭按钮左侧，与标题行垂直居中。',
       code: `<Dialog
   title="编辑 Agent"
-  description="变更将在下次运行时生效。"
-  extra={<Button size="small">查看帮助</Button>}
+  extra={<Button>查看帮助</Button>}
   visible={visible}
   onClose={() => setVisible(false)}
 >
   对话框内容
 </Dialog>`,
-      render: <DescriptionDialogDemo />,
+      render: <ExtraDialogDemo />,
+    },
+    {
+      title: '拖拽与最大化',
+      desc: 'draggable 默认开启，标题栏显示 move 光标并可拖动；maximizable 在关闭按钮左侧展示最大化按钮，最大化后四周保留 wrap 的留白。',
+      code: `<Dialog
+  title="可拖拽 / 最大化"
+  maximizable
+  visible={visible}
+  onClose={() => setVisible(false)}
+>
+  内容
+</Dialog>`,
+      render: <DraggableDialogDemo />,
     },
     {
       title: '带图标对话框',
-      code: `<Dialog\n  visible={visible}\n title="对话框标题"\n icon={<Icon name="home" />}\n  onClose={() => setVisible(false)}\n>\n  对话框内容\n</Dialog>`,
+      desc: 'icon 会渲染在标题左侧，与标题保持垂直居中。',
+      code: `<Dialog
+  title="对话框标题"
+  icon={<Icon type="home" />}
+  visible={visible}
+  onClose={() => setVisible(false)}
+>
+  对话框内容
+</Dialog>`,
       render: <IconDialogDemo />,
     },
   ],
   api: [
     { prop: 'visible', desc: '是否显示对话框', type: 'boolean', default: 'false' },
     { prop: 'title', desc: '对话框标题', type: 'ReactNode', default: '-' },
-    { prop: 'description', desc: '标题下方的描述', type: 'ReactNode', default: '-' },
     { prop: 'extra', desc: '关闭按钮左侧的自定义操作', type: 'ReactNode', default: '-' },
     { prop: 'width', desc: '对话框宽度', type: 'string | number', default: '520' },
     { prop: 'closable', desc: '是否显示关闭按钮', type: 'boolean', default: 'true' },
     { prop: 'mask', desc: '是否显示遮罩', type: 'boolean', default: 'true' },
     { prop: 'maskClosable', desc: '点击遮罩是否关闭', type: 'boolean', default: 'true' },
+    { prop: 'draggable', desc: '是否可拖拽移动（最大化时禁用）', type: 'boolean', default: 'true' },
+    { prop: 'maximizable', desc: '是否显示最大化按钮', type: 'boolean', default: 'false' },
+    { prop: 'onMaximizeChange', desc: '最大化状态变化回调', type: 'function', default: '-' },
     { prop: 'onClose', desc: '关闭回调', type: 'function', default: '-' },
     { prop: 'footer', desc: '自定义底部；传 null 隐藏底部', type: 'ReactNode | null', default: '默认取消/确定' },
     { prop: 'onOk', desc: '点击确定回调，未传时调用 onClose', type: 'function', default: '-' },

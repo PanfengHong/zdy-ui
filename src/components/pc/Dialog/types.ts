@@ -5,11 +5,15 @@ import type { BaseButtonProps } from '../Button/types';
 export interface BaseDialogProps extends BaseComponentProps {
   visible?: boolean;
   title?: React.ReactNode;
-  /** 标题下方的描述内容 */
-  description?: React.ReactNode;
   icon?: React.ReactNode;
   /** 关闭按钮左侧的自定义操作区 */
   extra?: React.ReactNode;
+  /** 是否可拖拽移动（最大化时自动禁用） */
+  draggable?: boolean;
+  /** 是否显示最大化按钮 */
+  maximizable?: boolean;
+  /** 最大化状态变化回调 */
+  onMaximizeChange?: (maximized: boolean) => void;
   width?: string | number;
   closable?: boolean;
   mask?: boolean;
