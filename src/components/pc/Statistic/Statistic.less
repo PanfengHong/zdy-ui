@@ -1,0 +1,126 @@
+@import '../../../styles/variables.less';
+
+.zdy-statistic {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 20px 24px;
+  background-color: var(--zdy-bg-container);
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  border-radius: @border-radius-2xl;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 12px rgba(15, 23, 42, 0.04);
+  color: @text-color;
+  line-height: 1.4;
+
+  &-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: @border-radius-xl;
+
+    &--primary {
+      color: var(--zdy-color-primary);
+      background-color: var(--zdy-color-primary-light);
+    }
+
+    &--success {
+      color: var(--zdy-color-success);
+      background-color: rgba(82, 196, 26, 0.12);
+    }
+
+    &--warning {
+      color: var(--zdy-color-warning);
+      background-color: rgba(250, 173, 20, 0.14);
+    }
+
+    &--danger {
+      color: var(--zdy-color-danger);
+      background-color: rgba(255, 77, 79, 0.12);
+    }
+  }
+
+  &-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &-title {
+    color: @text-color-secondary;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  &-content {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &-prefix,
+  &-suffix {
+    font-size: 0.62em;
+    font-weight: 600;
+  }
+
+  &-value {
+    white-space: nowrap;
+
+    &--loading {
+      display: inline-block;
+      width: 96px;
+      height: 1em;
+      border-radius: @border-radius-xs;
+      background-color: var(--zdy-bg-hover);
+      animation: zdyStatisticPulse 1.2s ease-in-out infinite;
+    }
+  }
+
+  &-trend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+
+    &--up {
+      color: var(--zdy-color-success);
+    }
+
+    &--down {
+      color: var(--zdy-color-danger);
+    }
+  }
+
+  &-trend-value {
+    font-weight: 600;
+  }
+
+  &-trend-label {
+    color: @text-color-secondary;
+  }
+}
+
+@keyframes zdyStatisticPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}

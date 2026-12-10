@@ -116,6 +116,7 @@ export const menuGroups: MenuGroup[] = [
       { id: 'intro', label: 'Intro 引导', icon: '🎯', type: 'component', component: 'Intro', path: '/components/Intro', thumbnail: 'intro' },
       { id: 'tag', label: 'Tag 标签', icon: '🏷️', type: 'component', component: 'Tag', path: '/components/Tag', thumbnail: 'tag' },
       { id: 'badge', label: 'Badge 徽标', icon: '🔴', type: 'component', component: 'Badge', path: '/components/Badge' },
+      { id: 'statistic', label: 'Statistic 统计数值', icon: '📈', type: 'component', component: 'Statistic', path: '/components/Statistic' },
       { id: 'board', label: 'Board 看板', icon: '📊', type: 'component', component: 'Board', path: '/components/Board', thumbnail: 'board' },
       { id: 'card', label: 'Card 卡片', icon: '🃏', type: 'component', component: 'Card', path: '/components/Card' },
       { id: 'qrcode', label: 'QRCode 二维码', icon: '🔳', type: 'component', component: 'QRCode', path: '/components/QRCode' },

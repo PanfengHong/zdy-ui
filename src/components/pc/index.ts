@@ -49,6 +49,7 @@ export { default as Collapse } from './Collapse';
 export { default as Intro } from './Intro';
 export { default as Tag } from './Tag';
 export { default as Badge } from './Badge';
+export { default as Statistic } from './Statistic';
 export { default as Board } from './Board';
 export { default as Card } from './Card';
 export { default as QRCode } from './QRCode';

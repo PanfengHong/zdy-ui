@@ -275,6 +275,11 @@
       "require": "./dist/pc/Splitter.cjs",
       "types": "./dist/pc/Splitter.d.ts"
     },
+    "./pc/Statistic": {
+      "import": "./dist/pc/Statistic.js",
+      "require": "./dist/pc/Statistic.cjs",
+      "types": "./dist/pc/Statistic.d.ts"
+    },
     "./pc/Steps": {
       "import": "./dist/pc/Steps.js",
       "require": "./dist/pc/Steps.cjs",

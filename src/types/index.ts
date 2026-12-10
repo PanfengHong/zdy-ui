@@ -76,6 +76,7 @@ export * from '../components/pc/Segmented/types';
 export * from '../components/pc/Skeleton/types';
 export * from '../components/pc/Slider/types';
 export * from '../components/pc/Splitter/types';
+export * from '../components/pc/Statistic/types';
 export * from '../components/pc/Steps/types';
 export * from '../components/pc/Timeline/types';
 export * from '../components/pc/Switch/types';
