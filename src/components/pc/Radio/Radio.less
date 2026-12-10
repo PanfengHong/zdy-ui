@@ -151,15 +151,16 @@
   }
 
   &--checked {
-    color: @primary-color;
+    color: #fff;
     border-color: @primary-color;
-    background-color: @primary-color-light;
+    background-color: @primary-color;
     z-index: 1;
     font-weight: 500;
 
-    &:hover {
-      color: @primary-color;
-      border-color: @primary-color;
+    &:hover:not(.zdy-radio-button--disabled) {
+      color: #fff;
+      border-color: @primary-color-hover;
+      background-color: @primary-color-hover;
     }
   }
 
@@ -188,6 +189,13 @@
   border-color: @primary-color;
   box-shadow: 0 0 0 3px var(--selected-bg-hover);
   z-index: 1;
+}
+
+// 选中项聚焦时保持白字，避免焦点样式覆盖主色背景后的文字颜色
+.zdy-radio-button--checked:has(.zdy-radio-button-input:focus-visible) {
+  color: #fff;
+  border-color: @primary-color;
+  background-color: @primary-color;
 }
 
 // ============================================================
